@@ -54,8 +54,7 @@ export default function ComingSoon() {
                     </ul>
 
                     <p className="mt-8 text-lg md:text-xl text-foreground/85 max-w-xl leading-relaxed">
-                        I&apos;ve been cooking up a brand new home for my meal prep, cakes and desserts. I can&apos;t
-                        wait to show you!
+                        I&apos;ve been cooking up a brand new home for my meal prep, cakes and desserts.
                     </p>
                     <a
                         href="https://www.instagram.com/ashscravings"
