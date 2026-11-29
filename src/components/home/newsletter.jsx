@@ -8,7 +8,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // Joining twice is harmless (the list keeps each email once), so if the
 // server is still waking up, quietly try again for about a minute.
-async function join(email, website) {
+async function join(email, website, source) {
     const delays = [2000, 4000, 6000, 8000, 10000, 15000, 15000]
     for (let attempt = 0; ; attempt++) {
         let res
@@ -16,7 +16,7 @@ async function join(email, website) {
             res = await fetch(`${BACKEND}/email-list`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, source: "home", website }),
+                body: JSON.stringify({ email, source, website }),
             })
         } catch {
             res = null
@@ -31,7 +31,7 @@ async function join(email, website) {
     }
 }
 
-const Newsletter = () => {
+const Newsletter = ({ source = "home" }) => {
     const [email, setEmail] = useState("")
     const [website, setWebsite] = useState("")
     const [state, setState] = useState("idle") // idle | sending | done
@@ -43,7 +43,7 @@ const Newsletter = () => {
         setError("")
         setState("sending")
         try {
-            await join(email.trim(), website)
+            await join(email.trim(), website, source)
             setState("done")
         } catch (err) {
             setError(err.message)
