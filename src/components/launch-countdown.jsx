@@ -16,7 +16,7 @@ const LaunchCountdown = ({ className = "" }) => {
         else if (days === 0) setText("Opening today at 9 AM")
     }, [])
     return (
-        <p className={`inline-block rounded-full bg-brand-matcha-light px-5 py-1.5 font-serif italic text-lg md:text-xl text-brand-espresso ${className}`}>
+        <p className={`inline-block rounded-full bg-[#F3EADB] border border-brand-tobacco/45 px-5 py-1.5 font-serif italic text-lg md:text-xl text-brand-espresso ${className}`}>
             {text}
         </p>
     )

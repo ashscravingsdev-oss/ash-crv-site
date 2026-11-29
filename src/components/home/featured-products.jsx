@@ -35,7 +35,7 @@ export default function FeaturedProducts() {
                         Order by Sunday, and I&apos;ll cook it fresh for Tuesday, delivery or pickup.
                     </p>
                 </div>
-                <p className="font-serif italic text-lg text-brand-espresso bg-brand-matcha-light rounded-full px-4 py-1.5">
+                <p className="font-serif italic text-lg text-brand-espresso bg-[#F3EADB] border border-brand-tobacco/45 rounded-full px-4 py-1.5">
                     $17 each · 5 for $80 · 10 for $160
                 </p>
             </div>
