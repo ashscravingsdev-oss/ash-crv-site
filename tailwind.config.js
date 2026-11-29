@@ -22,7 +22,7 @@ module.exports = {
 					heading: '#5C3D28',
 					espresso: '#2B1C14',
 					matcha: '#93A85F',
-					'matcha-light': '#DCE5BC',
+					'matcha-light': '#DDE3C6',
 					'matcha-dark': '#4E6127',
 				},
 				background: 'hsl(var(--background))',
