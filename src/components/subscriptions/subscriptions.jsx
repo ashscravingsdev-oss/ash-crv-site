@@ -93,7 +93,7 @@ const MealCard = ({ b }) => (
                 <p className="text-sm text-muted-foreground mt-2 flex flex-wrap items-center gap-2">
                     a delivery
                     {perMeal(b) > 0 && (
-                        <span className="rounded-full bg-brand-matcha-light px-2.5 py-0.5 text-brand-espresso">
+                        <span className="rounded-full bg-[#F3EADB] border border-brand-tobacco/45 px-2.5 py-0.5 text-brand-espresso">
                             {money(perMeal(b))} a meal
                         </span>
                     )}
@@ -145,7 +145,7 @@ const PerkList = ({ className = "" }) => (
     <ul className={className}>
         {perks.map((p) => (
             <li key={p} className="flex items-start gap-3 text-lg text-foreground/85">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-matcha-light">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#F3EADB] border border-brand-tobacco/45">
                     <Check className="h-3.5 w-3.5 text-brand-espresso" strokeWidth={3} />
                 </span>
                 <span>{p}</span>
@@ -229,7 +229,7 @@ const Page = ({ meals, others, fromPerMeal, menu }) => (
                 <div className="relative">
                     <Photo className="aspect-[4/3] md:aspect-[5/4] rounded-[18px]">
                         {fromPerMeal > 0 && (
-                            <p className="absolute top-4 right-4 rounded-full bg-brand-matcha-light px-4 py-2 shadow-md font-serif italic text-lg text-brand-espresso">
+                            <p className="absolute top-4 right-4 rounded-full bg-[#F3EADB] border border-brand-tobacco/45 px-4 py-2 shadow-md font-serif italic text-lg text-brand-espresso">
                                 from {money(fromPerMeal)} a meal
                             </p>
                         )}
