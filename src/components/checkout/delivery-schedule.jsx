@@ -177,7 +177,7 @@ const DeliverySchedule = ({
         return (
             <Card>
                 <CardHeader>
-                    <CardTitle>{How} Schedule</CardTitle>
+                    <CardTitle>{How} schedule</CardTitle>
                 </CardHeader>
                 <CardContent className="flex justify-center py-8">
                     <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
@@ -191,7 +191,7 @@ const DeliverySchedule = ({
         return (
             <Card>
                 <CardHeader>
-                    <CardTitle>{How} Schedule</CardTitle>
+                    <CardTitle>{How} schedule</CardTitle>
                 </CardHeader>
                 <CardContent className="py-8 text-center">
                     <AlertTriangle className="mx-auto h-8 w-8 text-yellow-500 mb-2" />
@@ -221,7 +221,7 @@ const DeliverySchedule = ({
     return (
         <Card>
             <CardHeader>
-                <CardTitle>{How} Schedule</CardTitle>
+                <CardTitle>{How} schedule</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
                 {cutoffDisplay}

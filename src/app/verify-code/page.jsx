@@ -9,7 +9,7 @@ export default function VerifyCodePage() {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Verify Your Account - Ash's Cravings | Enter Verification Code"
+        title="Verify your email - Ash's Cravings"
         description="Enter the 6-digit code I sent you to finish setting up your Ash's Cravings account."
         keywords={[
           "verify account Ash's Cravings",

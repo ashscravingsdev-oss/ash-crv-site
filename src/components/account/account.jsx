@@ -159,7 +159,7 @@ const Account = () => {
                         {/* All Subscriptions */}
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between">
-                                <CardTitle>Your Subscriptions</CardTitle>
+                                <CardTitle>Your subscriptions</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 {subsLoading ? (
@@ -188,7 +188,7 @@ const Account = () => {
                         {/* Recent Orders */}
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between">
-                                <CardTitle>Recent Orders</CardTitle>
+                                <CardTitle>Recent orders</CardTitle>
                                 <Button variant="ghost" size="sm" asChild>
                                     <Link href="/account/orders">View All</Link>
                                 </Button>

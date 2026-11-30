@@ -138,7 +138,7 @@ const CakeInquiryForm = () => {
                                 <Label htmlFor="cakeName">Name</Label>
                                 <Input
                                     id="cakeName"
-                                    placeholder="Jane Doe"
+                                    placeholder="First and last name"
                                     required
                                     value={form.name}
                                     onChange={updateField("name")}
@@ -170,7 +170,7 @@ const CakeInquiryForm = () => {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="cakeEventDate">{wedding ? "Wedding date" : "Event Date"}</Label>
+                                <Label htmlFor="cakeEventDate">{wedding ? "Wedding date" : "Event date"}</Label>
                                 <Input
                                     id="cakeEventDate"
                                     type="date"

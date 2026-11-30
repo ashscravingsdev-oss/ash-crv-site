@@ -9,7 +9,7 @@ const Prefrences = () => {
     return (
         <Card className="">
             <CardHeader>
-                <CardTitle>Account Preferences</CardTitle>
+                <CardTitle>Account preferences</CardTitle>
                 <CardDescription>
                     Customize your experience and notification settings
                 </CardDescription>

@@ -17,7 +17,7 @@ const ProductNutrition = ({ product }) => {
 
             <Card className='hover:scale-105 transition-transform duration-300'>
                 <CardHeader>
-                    <CardTitle>Allergen Information</CardTitle>
+                    <CardTitle>Allergen information</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-sm text-muted-foreground">

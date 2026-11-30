@@ -270,7 +270,7 @@ const PaymentMethod = ({
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Secure Payment</CardTitle>
+                <CardTitle>Secure payment</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
                 {/* Loading State */}

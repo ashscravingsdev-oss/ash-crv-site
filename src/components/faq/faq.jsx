@@ -68,7 +68,7 @@ const faqs = [
         questions: [
             {
                 q: "How far ahead should I order a cake?",
-                a: "At least 1 week ahead. The sooner you reach out, the better, so I can save your date.",
+                a: "At least 1 week ahead, and wedding cakes need at least 6 weeks. The sooner you reach out, the better, so I can save your date.",
             },
             {
                 q: "How much are custom cakes?",

@@ -16,11 +16,11 @@ import { CheckCircle2 } from "lucide-react";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 
 const eventTypeLabels = {
-    birthday: "Birthday / Celebration",
-    private: "Private Event / Shower",
-    corporate: "Corporate / Office Event",
-    privatechef: "Private Chef Dinner",
-    other: "Other",
+    birthday: "Birthday or celebration",
+    private: "Shower or private party",
+    corporate: "Office or work event",
+    privatechef: "Private chef dinner",
+    other: "Something else",
 };
 
 const budgetLabels = {
@@ -70,7 +70,7 @@ const InquiryForm = () => {
         e.preventDefault();
 
         if (!form.eventType || !form.budget) {
-            setErrorMessage("Please select an Event Type and Budget Range.");
+            setErrorMessage("Please choose what kind of event it is and a budget.");
             setStatus("error");
             return;
         }
@@ -148,20 +148,19 @@ const InquiryForm = () => {
 
                         <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="contactName">Contact Name</Label>
+                                <Label htmlFor="contactName">Your name</Label>
                                 <Input
                                     id="contactName"
-                                    placeholder="John Doe"
+                                    placeholder="First and last name"
                                     required
                                     value={form.contactName}
                                     onChange={updateField("contactName")}
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="company">Company/Organization</Label>
+                                <Label htmlFor="company">Company <span className="text-muted-foreground font-normal">(if it&apos;s for work)</span></Label>
                                 <Input
                                     id="company"
-                                    placeholder="Acme Corp"
                                     value={form.company}
                                     onChange={updateField("company")}
                                 />
@@ -195,7 +194,7 @@ const InquiryForm = () => {
 
                         <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="eventType">Event Type</Label>
+                                <Label htmlFor="eventType">What kind of event?</Label>
                                 <Select
                                     required
                                     value={form.eventType}
@@ -204,27 +203,19 @@ const InquiryForm = () => {
                                     }
                                 >
                                     <SelectTrigger id="eventType">
-                                        <SelectValue placeholder="Select type" />
+                                        <SelectValue placeholder="Choose one" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="birthday">
-                                            Birthday / Celebration
-                                        </SelectItem>
-                                        <SelectItem value="private">
-                                            Private Event / Shower
-                                        </SelectItem>
-                                        <SelectItem value="corporate">
-                                            Corporate / Office Event
-                                        </SelectItem>
-                                        <SelectItem value="privatechef">
-                                            Private Chef Dinner
-                                        </SelectItem>
-                                        <SelectItem value="other">Other</SelectItem>
+                                        {Object.entries(eventTypeLabels).map(([value, label]) => (
+                                            <SelectItem key={value} value={value}>
+                                                {label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="guests">Number of Guests</Label>
+                                <Label htmlFor="guests">How many guests?</Label>
                                 <Input
                                     id="guests"
                                     type="number"
@@ -238,7 +229,7 @@ const InquiryForm = () => {
 
                         <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="eventDate">Event Date</Label>
+                                <Label htmlFor="eventDate">Event date</Label>
                                 <Input
                                     id="eventDate"
                                     type="date"
@@ -248,7 +239,7 @@ const InquiryForm = () => {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="budget">Budget Range</Label>
+                                <Label htmlFor="budget">Budget</Label>
                                 <Select
                                     required
                                     value={form.budget}
@@ -257,7 +248,7 @@ const InquiryForm = () => {
                                     }
                                 >
                                     <SelectTrigger id="budget">
-                                        <SelectValue placeholder="Select range" />
+                                        <SelectValue placeholder="Choose a range" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="1000">$500 - $1,000</SelectItem>
@@ -271,11 +262,11 @@ const InquiryForm = () => {
 
                         <div className="space-y-2">
                             <Label htmlFor="details">
-                                Event Details & Special Requirements
+                                What are you craving?
                             </Label>
                             <Textarea
                                 id="details"
-                                placeholder="Tell me about your event, dietary restrictions, etc."
+                                placeholder="Dishes you love, the vibe you want, and any allergies or dietary needs"
                                 rows={5}
                                 value={form.details}
                                 onChange={updateField("details")}
