@@ -140,7 +140,7 @@ const Profile = () => {
                 {/* Header with verify button on the right */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <CardTitle>Personal Information</CardTitle>
+                        <CardTitle>Personal information</CardTitle>
                         <CardDescription>
                             Update your personal details and contact information
                         </CardDescription>
@@ -198,7 +198,7 @@ const Profile = () => {
 
                     {/* ── Email ── */}
                     <div className="space-y-2">
-                        <Label htmlFor="email">Email Address</Label>
+                        <Label htmlFor="email">Email</Label>
                         <Input
                             id="email"
                             type="email"
@@ -216,7 +216,7 @@ const Profile = () => {
 
                     {/* ── Phone ── */}
                     <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number</Label>
+                        <Label htmlFor="phone">Phone</Label>
                         <Input
                             id="phone"
                             type="tel"

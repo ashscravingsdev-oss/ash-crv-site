@@ -9,7 +9,7 @@ export default function ResetPasswordPage() {
     return (
         <div className="min-h-screen">
             <SEO
-                title="Reset Your Password - Ash's Cravings | Forgot Password Help"
+                title="Reset your password - Ash's Cravings"
                 description="Forgot your Ash's Cravings password? Reset it quickly and securely. Enter your email to receive a password reset link for your meal delivery account."
                 keywords={[
                     "forgot password Ash's Cravings",

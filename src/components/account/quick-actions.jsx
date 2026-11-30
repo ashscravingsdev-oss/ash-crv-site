@@ -6,7 +6,7 @@ const QuickActions = () => {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle>Quick actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
                 <Button

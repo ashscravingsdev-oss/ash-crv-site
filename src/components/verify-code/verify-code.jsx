@@ -143,26 +143,26 @@ function VerifyCodeContent() {
     if (isSuccess) {
         return (
             <div className="container mx-auto px-4 pt-16">
-                <Card className="max-w-md mx-auto">
+                <Card className="max-w-md mx-auto rounded-2xl">
                     <CardHeader className="text-center">
                         <div className="flex justify-center mb-4">
-                            <CheckCircle2 className="h-16 w-16 text-green-500" />
+                            <CheckCircle2 className="h-14 w-14 text-primary" />
                         </div>
-                        <CardTitle className="text-3xl">Email Verified</CardTitle>
+                        <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">You&apos;re <em className="italic font-medium text-brand-tobacco">verified</em></CardTitle>
                         <CardDescription>
-                            Your email has been verified successfully.
+                            Thanks for confirming your email.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="text-center space-y-4">
                         <p className="text-muted-foreground">
-                            Your account is now fully activated.
+                            Your account is all set.
                         </p>
                         <Button
                             onClick={() => router.push("/account")}
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             size="lg"
                         >
-                            Go to Account
+                            Go to my account
                         </Button>
                     </CardContent>
                 </Card>
@@ -172,11 +172,11 @@ function VerifyCodeContent() {
 
     return (
         <div className="container mx-auto px-4 pt-16">
-            <Card className="max-w-md mx-auto">
+            <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl">Verify Your Account</CardTitle>
+                    <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Check your <em className="italic font-medium text-brand-tobacco">email</em></CardTitle>
                     <CardDescription>
-                        Enter the verification code sent to
+                        Enter the code I sent to
                         {email && (
                             <span className="block text-sm font-medium text-primary mt-1">
                                 {email}
@@ -199,7 +199,7 @@ function VerifyCodeContent() {
 
                         {/* Verification Code Input */}
                         <div className="space-y-2">
-                            <Label htmlFor="code">Verification Code</Label>
+                            <Label htmlFor="code">Verification code</Label>
                             <Input
                                 id="code"
                                 type="text"
@@ -247,10 +247,10 @@ function VerifyCodeContent() {
 
                         <Button
                             type="submit"
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             disabled={isLoading || isResending}
                         >
-                            {isLoading ? "Verifying..." : "Verify Email"}
+                            {isLoading ? "Verifying..." : "Verify my email"}
                         </Button>
                     </form>
                 </CardContent>
@@ -280,7 +280,7 @@ export default function VerifyCodePage() {
         <Suspense
             fallback={
                 <div className="container mx-auto px-4 pt-16">
-                    <Card className="max-w-md mx-auto">
+                    <Card className="max-w-md mx-auto rounded-2xl">
                         <CardContent className="p-12 text-center">
                             <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-3" />
                             <p className="text-muted-foreground">Loading...</p>

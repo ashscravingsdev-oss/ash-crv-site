@@ -93,11 +93,11 @@ function ForgotPassword() {
 
     return (
         <div className="container mx-auto px-4 pt-16">
-            <Card className="max-w-md mx-auto">
+            <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl">Forgot Password</CardTitle>
+                    <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Forgot your <em className="italic font-medium text-brand-tobacco">password?</em></CardTitle>
                     <CardDescription>
-                        Enter your email to reset your password
+                        No worries. Enter the email on your account and I&apos;ll send you a code to reset it.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -113,7 +113,7 @@ function ForgotPassword() {
                         )}
 
                         <div className="space-y-2">
-                            <Label htmlFor="email">Email Address</Label>
+                            <Label htmlFor="email">Email</Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -136,18 +136,12 @@ function ForgotPassword() {
                             <Button
                                 type="submit"
                                 size="lg"
-                                className="w-full"
+                                className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                                 disabled={isLoading}
                             >
-                                {isLoading ? "Sending Code..." : "Send Reset Code"}
+                                {isLoading ? "Sending..." : "Send my code"}
                             </Button>
 
-                            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                                <p className="text-sm text-gray-600">
-                                    Enter the email address associated with your Ash's Cravings account,
-                                    and I'll send you a code to reset your password.
-                                </p>
-                            </div>
                         </div>
                     </form>
                     {/* Back to login link */}

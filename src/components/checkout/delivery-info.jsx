@@ -19,7 +19,7 @@ const DeliveryInfo = ({
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Delivery or Pickup</CardTitle>
+                <CardTitle>Delivery or pickup</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
                 {/* Delivery or pickup */}

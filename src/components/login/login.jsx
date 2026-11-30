@@ -75,7 +75,7 @@ export default function LoginPage() {
     useEffect(() => {
         if (signinError) {
             // Parse error message
-            let errorMessage = "Login failed. Please check your credentials.";
+            let errorMessage = "That didn't work. Please check your email and password.";
 
             if (typeof signinError === 'string') {
                 errorMessage = signinError;
@@ -149,9 +149,9 @@ export default function LoginPage() {
 
     return (
         <div className="container mx-auto px-4 pt-16">
-            <Card className="max-w-md mx-auto">
+            <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl">Welcome Back</CardTitle>
+                    <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Welcome <em className="italic font-medium text-brand-tobacco">back</em></CardTitle>
                     <CardDescription>Sign in to your Ash's Cravings account</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -246,10 +246,10 @@ export default function LoginPage() {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             disabled={signinLoading}
                         >
-                            {signinLoading ? "Signing in..." : "Sign In"}
+                            {signinLoading ? "Signing in..." : "Sign in"}
                         </Button>
                     </form>
 

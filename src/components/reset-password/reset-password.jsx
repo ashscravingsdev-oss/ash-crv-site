@@ -143,14 +143,14 @@ function ResetPasswordContent() {
     if (isSuccess) {
         return (
             <div className="container mx-auto px-4 pt-16">
-                <Card className="max-w-md mx-auto">
+                <Card className="max-w-md mx-auto rounded-2xl">
                     <CardHeader className="text-center">
                         <div className="flex justify-center mb-4">
-                            <CheckCircle2 className="h-16 w-16 text-green-500" />
+                            <CheckCircle2 className="h-14 w-14 text-primary" />
                         </div>
-                        <CardTitle className="text-3xl">Password Reset Successful</CardTitle>
+                        <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">You&apos;re all <em className="italic font-medium text-brand-tobacco">set</em></CardTitle>
                         <CardDescription>
-                            Your password has been updated successfully.
+                            Your password has been updated.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="text-center space-y-4">
@@ -159,10 +159,10 @@ function ResetPasswordContent() {
                         </p>
                         <Button
                             onClick={() => router.push("/login")}
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             size="lg"
                         >
-                            Go to Login
+                            Sign in
                         </Button>
                     </CardContent>
                 </Card>
@@ -172,11 +172,11 @@ function ResetPasswordContent() {
 
     return (
         <div className="container mx-auto px-4 pt-16">
-            <Card className="max-w-md mx-auto">
+            <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl">Reset Password</CardTitle>
+                    <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Reset your <em className="italic font-medium text-brand-tobacco">password</em></CardTitle>
                     <CardDescription>
-                        Enter the verification code sent to your email
+                        Enter the code I sent to your email
                         {email && (
                             <span className="block text-sm font-medium text-primary mt-1">
                                 {email}
@@ -198,7 +198,7 @@ function ResetPasswordContent() {
 
                         {/* Verification Code */}
                         <div className="space-y-2">
-                            <Label htmlFor="code">Verification Code</Label>
+                            <Label htmlFor="code">Verification code</Label>
                             <Input
                                 id="code"
                                 type="text"
@@ -221,7 +221,7 @@ function ResetPasswordContent() {
 
                         {/* New Password */}
                         <div className="space-y-2">
-                            <Label htmlFor="password">New Password</Label>
+                            <Label htmlFor="password">New password</Label>
                             <PasswordInput
                                 id="password"
                                 placeholder="Enter new password"
@@ -241,7 +241,7 @@ function ResetPasswordContent() {
 
                         {/* Confirm Password */}
                         <div className="space-y-2">
-                            <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                            <Label htmlFor="confirmPassword">Confirm new password</Label>
                             <PasswordInput
                                 id="confirmPassword"
                                 placeholder="Confirm new password"
@@ -275,10 +275,10 @@ function ResetPasswordContent() {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             disabled={isLoading}
                         >
-                            {isLoading ? "Resetting Password..." : "Reset Password"}
+                            {isLoading ? "Saving..." : "Save my new password"}
                         </Button>
                     </form>
 
@@ -308,7 +308,7 @@ export default function ResetPasswordPage() {
         <Suspense
             fallback={
                 <div className="container mx-auto px-4 pt-16">
-                    <Card className="max-w-md mx-auto">
+                    <Card className="max-w-md mx-auto rounded-2xl">
                         <CardContent className="p-12 text-center">
                             <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-3" />
                             <p className="text-muted-foreground">Loading...</p>

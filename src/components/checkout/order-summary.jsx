@@ -22,7 +22,7 @@ const OrderSummary = ({
         <div className="lg:col-span-1">
             <Card className="sticky top-24 lg:top-32">
                 <CardHeader>
-                    <CardTitle>Order Summary</CardTitle>
+                    <CardTitle>Order summary</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="space-y-3">

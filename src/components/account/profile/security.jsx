@@ -109,7 +109,7 @@ const Security = () => {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Password & Security</CardTitle>
+                <CardTitle>Password & security</CardTitle>
                 <CardDescription>
                     Change your password and manage security settings
                 </CardDescription>
@@ -135,7 +135,7 @@ const Security = () => {
 
                     {/* Current Password */}
                     <div className="space-y-2">
-                        <Label htmlFor="oldPassword">Current Password</Label>
+                        <Label htmlFor="oldPassword">Current password</Label>
                         <div className="relative">
                             <Input
                                 id="oldPassword"
@@ -173,7 +173,7 @@ const Security = () => {
 
                     {/* New Password */}
                     <div className="space-y-2">
-                        <Label htmlFor="newPassword">New Password</Label>
+                        <Label htmlFor="newPassword">New password</Label>
                         <div className="relative">
                             <Input
                                 id="newPassword"
@@ -222,7 +222,7 @@ const Security = () => {
 
                     {/* Confirm New Password */}
                     <div className="space-y-2">
-                        <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                        <Label htmlFor="confirmPassword">Confirm new password</Label>
                         <div className="relative">
                             <Input
                                 id="confirmPassword"

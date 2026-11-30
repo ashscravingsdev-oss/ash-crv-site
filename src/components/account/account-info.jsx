@@ -11,7 +11,7 @@ const AccountInfo = ({ user }) => {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Account Information</CardTitle>
+                <CardTitle>Account information</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
                 <div>

@@ -204,9 +204,9 @@ const Register = () => {
 
     return (
         <div className="container mx-auto px-4 pt-16">
-            <Card className="max-w-md mx-auto">
+            <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl">Create Account</CardTitle>
+                    <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Create an <em className="italic font-medium text-brand-tobacco">account</em></CardTitle>
                     <CardDescription>Order faster and keep track of your orders</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -220,10 +220,10 @@ const Register = () => {
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                         {/* Full Name */}
                         <div className="space-y-2">
-                            <Label htmlFor="name">Full Name</Label>
+                            <Label htmlFor="name">Your name</Label>
                             <Input
                                 id="name"
-                                placeholder="John Doe"
+                                placeholder="First and last name"
                                 {...register("name", {
                                     onChange: () => {
                                         handleInputChange("name");
@@ -269,11 +269,11 @@ const Register = () => {
 
                         {/* Phone Number (NEW) */}
                         <div className="space-y-2">
-                            <Label htmlFor="phone">Phone Number</Label>
+                            <Label htmlFor="phone">Phone</Label>
                             <Input
                                 id="phone"
                                 type="tel"
-                                placeholder="+1 (555) 123-4567"
+                                placeholder="(555) 123-4567"
                                 {...register("phone", {
                                     onChange: () => {
                                         handleInputChange("phone");
@@ -324,7 +324,7 @@ const Register = () => {
 
                         {/* Confirm Password */}
                         <div className="space-y-2">
-                            <Label htmlFor="confirmPassword">Confirm Password</Label>
+                            <Label htmlFor="confirmPassword">Confirm password</Label>
                             <PasswordInput
                                 id="confirmPassword"
                                 placeholder="Confirm your password"
@@ -389,10 +389,10 @@ const Register = () => {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full"
+                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
                             disabled={signupLoading}
                         >
-                            {signupLoading ? "Creating Account..." : "Create Account"}
+                            {signupLoading ? "Creating your account..." : "Create my account"}
                         </Button>
                     </form>
 
