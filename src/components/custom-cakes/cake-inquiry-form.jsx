@@ -12,21 +12,27 @@ const initialFormState = {
     name: "",
     email: "",
     phone: "",
+    occasion: "",
     eventDate: "",
+    venueCity: "",
+    setupTime: "",
     servings: "",
     details: "",
 };
 
-// Cakes need at least a week's notice
-const earliestDate = () => {
+const OCCASIONS = ["Birthday", "Wedding", "Shower", "Something else"];
+
+// Cakes need at least a week's notice; wedding cakes need 6 weeks
+const earliestDate = (days) => {
     const d = new Date();
-    d.setDate(d.getDate() + 7);
+    d.setDate(d.getDate() + days);
     return d.toISOString().split("T")[0];
 };
 
 const CakeInquiryForm = () => {
     const [form, setForm] = useState(initialFormState);
     const [status, setStatus] = useState("idle"); // idle | sending | success | error
+    const wedding = form.occasion === "Wedding";
 
     const updateField = (field) => (e) => {
         setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -38,12 +44,16 @@ const CakeInquiryForm = () => {
 
         try {
             await submitToWeb3Forms({
-                subject: "New Cake & Dessert Request — Ash's Cravings Website",
+                subject: wedding
+                    ? "New Wedding Cake Request — Ash's Cravings Website"
+                    : "New Cake & Dessert Request — Ash's Cravings Website",
                 replyto: form.email,
                 Name: form.name,
                 Email: form.email,
                 Phone: form.phone,
+                "What it's for": form.occasion || "Not given",
                 "Event Date": form.eventDate,
+                ...(wedding ? { "Venue city": form.venueCity, "Setup time": form.setupTime || "Not given" } : {}),
                 "Number of Servings": form.servings,
                 "Cake / Dessert Details": form.details,
             });
@@ -81,7 +91,7 @@ const CakeInquiryForm = () => {
                     </CardTitle>
                     <p className="text-muted-foreground">
                         Tell me your idea and I&apos;ll send you a private link with your price, so you can order in a minute.
-                        Cakes need at least 1 week&apos;s notice. Need it sooner? Message me!
+                        Cakes need at least 1 week&apos;s notice, and wedding cakes need 6 weeks. Need it sooner? Message me!
                     </p>
                 </CardHeader>
                 <CardContent>
@@ -95,6 +105,33 @@ const CakeInquiryForm = () => {
                             tabIndex={-1}
                             autoComplete="off"
                         />
+
+                        <fieldset className="space-y-2">
+                            <legend className="text-sm font-medium leading-none mb-2">What&apos;s it for?</legend>
+                            <div className="flex flex-wrap gap-2">
+                                {OCCASIONS.map((o) => (
+                                    <label key={o} className="cursor-pointer">
+                                        <input
+                                            type="radio"
+                                            name="occasion"
+                                            value={o}
+                                            checked={form.occasion === o}
+                                            onChange={updateField("occasion")}
+                                            className="peer sr-only"
+                                        />
+                                        <span className="inline-block rounded-full border border-brand-tobacco/40 bg-background px-4 py-1.5 text-[15px] text-brand-espresso transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                                            {o}
+                                        </span>
+                                    </label>
+                                ))}
+                            </div>
+                            {wedding && (
+                                <p className="pt-1 font-serif italic text-lg text-brand-tobacco">
+                                    Congratulations! Wedding cakes need at least 6 weeks&apos; notice, and I deliver and set
+                                    up at your venue.
+                                </p>
+                            )}
+                        </fieldset>
 
                         <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -133,24 +170,50 @@ const CakeInquiryForm = () => {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="cakeEventDate">Event Date</Label>
+                                <Label htmlFor="cakeEventDate">{wedding ? "Wedding date" : "Event Date"}</Label>
                                 <Input
                                     id="cakeEventDate"
                                     type="date"
                                     required
-                                    min={earliestDate()}
+                                    min={earliestDate(wedding ? 42 : 7)}
                                     value={form.eventDate}
                                     onChange={updateField("eventDate")}
                                 />
                             </div>
                         </div>
 
+                        {wedding && (
+                            <div className="grid md:grid-cols-2 gap-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="cakeVenueCity">Venue city</Label>
+                                    <Input
+                                        id="cakeVenueCity"
+                                        placeholder="Temecula"
+                                        required
+                                        value={form.venueCity}
+                                        onChange={updateField("venueCity")}
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="cakeSetupTime">
+                                        Setup time <span className="text-muted-foreground font-normal">(if you know it)</span>
+                                    </Label>
+                                    <Input
+                                        id="cakeSetupTime"
+                                        type="time"
+                                        value={form.setupTime}
+                                        onChange={updateField("setupTime")}
+                                    />
+                                </div>
+                            </div>
+                        )}
+
                         <div className="space-y-2">
-                            <Label htmlFor="cakeServings">How many people (or dozens)?</Label>
+                            <Label htmlFor="cakeServings">{wedding ? "How many guests?" : "How many people (or dozens)?"}</Label>
                             <Input
                                 id="cakeServings"
                                 type="text"
-                                placeholder="25 people, or 3 dozen"
+                                placeholder={wedding ? "120 guests" : "25 people, or 3 dozen"}
                                 required
                                 value={form.servings}
                                 onChange={updateField("servings")}
@@ -161,7 +224,11 @@ const CakeInquiryForm = () => {
                             <Label htmlFor="cakeDetails">Tell me your idea</Label>
                             <Textarea
                                 id="cakeDetails"
-                                placeholder="Cake size, flavor, theme, colors, inspiration, or which desserts you'd like"
+                                placeholder={
+                                    wedding
+                                        ? "Tiers, flavors, colors, flowers, inspiration photos (links), and anything else you're dreaming of"
+                                        : "Cake size, flavor, theme, colors, inspiration, or which desserts you'd like"
+                                }
                                 rows={8}
                                 value={form.details}
                                 onChange={updateField("details")}
