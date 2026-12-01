@@ -130,8 +130,9 @@ const About = () => {
                             couple of years ago, and I graduated in 2024.
                         </p>
                         <p className="text-lg text-foreground/85 leading-relaxed">
-                            I also worked in the pastry kitchen at the Mission Inn in Riverside and was the lead
-                            baker at Casey&apos;s Cupcakes. Now I get to cook for you every week.
+                            I also worked in the pastry kitchen at the historic Mission Inn in Riverside, where I
+                            learned even more about pastry and desserts, and I was the lead baker at Casey&apos;s
+                            Cupcakes. Now I get to cook for you every week.
                         </p>
                     </motion.div>
                     <motion.figure {...reveal} className="max-w-md w-full mx-auto md:mr-0 aspect-[4/5] rounded-[18px] overflow-hidden bg-muted">
