@@ -22,9 +22,26 @@ const DESSERTS = "Desserts"
 // adds, and Desserts (ordered for a date, checked out on their own) always last
 const TAB_ORDER = ["Meals", "Snacks", TREATS, "Sweet Bites", "Juices", "Wellness Shots"]
 const TAB_LABELS = { Meals: "Meal Prep" }
-// Juices are paused for the winter. While none are on the menu, a small note says
-// they're coming back; it goes away on its own once Ash turns them back on (or Feb 1).
+// Juices are paused for the winter. While none are on the menu, the Juices tab
+// stays and shows a note that they're coming back; it goes back to normal on its
+// own once Ash turns a juice back on (or Feb 1).
 const JUICE_NOTE_UNTIL = new Date("2027-02-01T08:00:00Z")
+
+const JuiceBreak = ({ onBack }) => (
+    <div className="rounded-[22px] border border-border bg-card px-6 py-12 md:py-16 text-center">
+        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+            <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
+            Juices
+        </p>
+        <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-heading mt-3">
+            My juices are taking a winter <em className="italic font-medium text-brand-tobacco">break</em>
+        </h2>
+        <p className="text-lg text-foreground/80 mt-3">They&apos;ll be back in the new year!</p>
+        <Button variant="outline" className="mt-7" onClick={onBack}>
+            See this week&apos;s menu
+        </Button>
+    </div>
+)
 
 const Menu = () => {
     const dispatch = useDispatch()
@@ -63,8 +80,10 @@ const Menu = () => {
     // Only show categories that have something on this week's menu (dessert
     // flavors live under their own categories and are shopped in the Desserts tab)
     const menuCategories = categories.filter((c) => products.some((p) => p.is_active && p.category?.name === c.name))
+    // On the winter break the Juices tab stays, with the note inside it
+    const juicesOnBreak = !menuCategories.some((c) => c.name === "Juices") && new Date() < JUICE_NOTE_UNTIL
     const tabNames = [
-        ...TAB_ORDER.filter((n) => menuCategories.some((c) => c.name === n)),
+        ...TAB_ORDER.filter((n) => menuCategories.some((c) => c.name === n) || (n === "Juices" && juicesOnBreak)),
         ...menuCategories.map((c) => c.name).filter((n) => !TAB_ORDER.includes(n) && n !== DESSERTS),
         DESSERTS,
     ]
@@ -73,6 +92,7 @@ const Menu = () => {
     const browsingAll = selectedCategory === "All" && !searchQuery
     const showTreats = browsingAll && treats.length > 0
     const treatsTab = selectedCategory === TREATS && !searchQuery && treats.length > 0
+    const juiceBreakTab = selectedCategory === "Juices" && !searchQuery && juicesOnBreak
 
     // Filter products based on search and category
     const filteredProducts = products.filter((product) => {
@@ -166,11 +186,6 @@ const Menu = () => {
                     The <em className="italic font-medium text-brand-tobacco">menu</em>
                 </h1>
                 <p className="text-lg md:text-xl text-foreground/85">Fresh meals, made from scratch. Delivery or pickup every Tuesday.</p>
-                {!loading && !tabNames.includes("Juices") && new Date() < JUICE_NOTE_UNTIL && (
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        My juices are taking a winter break. They&apos;ll be back in the new year!
-                    </p>
-                )}
             </motion.div>
 
             {/* Search and Sort */}
@@ -266,6 +281,8 @@ const Menu = () => {
                 </div>
             ) : treatsTab ? (
                 <SweetCravings treats={sortBy === "popular" ? treats : sortedProducts} />
+            ) : juiceBreakTab ? (
+                <JuiceBreak onBack={() => setSelectedCategory("All")} />
             ) : (
             <>
             {/* Product Grid */}
