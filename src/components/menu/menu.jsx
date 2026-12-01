@@ -22,6 +22,12 @@ const DESSERTS = "Desserts"
 // adds, and Desserts (ordered for a date, checked out on their own) always last
 const TAB_ORDER = ["Meals", "Snacks", TREATS, "Sweet Bites", "Juices", "Wellness Shots"]
 const TAB_LABELS = { Meals: "Meal Prep" }
+// "Most Popular" on the full menu: after the best sellers, meal prep comes first,
+// then the rest in tab order (anything new goes after)
+const categoryRank = (p) => {
+    const i = TAB_ORDER.indexOf(p.category?.name)
+    return i === -1 ? TAB_ORDER.length : i
+}
 // Juices are paused for the winter. While none are on the menu, the Juices tab
 // stays and shows a note that they're coming back; it goes back to normal on its
 // own once Ash turns a juice back on (or Feb 1).
@@ -123,11 +129,11 @@ const Menu = () => {
                 const protB = b.nutrition_info?.protein || 0
                 return protB - protA
             default: {
-                // "Most Popular": best sellers first, everything else keeps its order
+                // "Most Popular": best sellers first, then meal prep, snacks, sweets and drinks
                 const ra = bestSellerRank(a)
                 const rb = bestSellerRank(b)
-                if (ra === rb) return 0
-                return ra < rb ? -1 : 1
+                if (ra !== rb) return ra < rb ? -1 : 1
+                return categoryRank(a) - categoryRank(b)
             }
         }
     })
