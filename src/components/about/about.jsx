@@ -99,15 +99,19 @@ const About = () => {
                     <motion.div {...reveal} className="order-1 md:order-2 max-w-xl space-y-6">
                         <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Where it all started</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading text-balance">
-                            In the kitchen with <em className="italic text-brand-tobacco">my grandma</em>
+                            In the kitchen with <em className="italic text-brand-tobacco">my grandmas</em>
                         </h2>
                         <p className="text-lg text-foreground/85 leading-relaxed">
-                            I grew up in the kitchen, right beside my grandma, the best chef I know.
-                            Everything I know about cooking, I learned from her.
+                            I grew up in the kitchen beside two of the best chefs I know, my grandma Maria Elena
+                            and my grandma Alicia. Everything I know about cooking, I learned from them.
                         </p>
                         <p className="text-lg text-foreground/85 leading-relaxed">
-                            She taught me that food is how you show love, and that love goes into everything
-                            I make.
+                            I&apos;m so blessed I grew up with two loving, perfect grandmas who spoiled me, fed me
+                            and did everything for me.
+                        </p>
+                        <p className="text-lg text-foreground/85 leading-relaxed">
+                            More than any recipe, they taught me that food is how you show love, and that love
+                            goes into everything I make.
                         </p>
                     </motion.div>
                 </div>
