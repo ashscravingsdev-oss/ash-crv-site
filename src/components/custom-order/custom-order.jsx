@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import PaymentMethod from "@/components/checkout/payment-method"
+import TipChoice from "@/components/checkout/tip-choice"
 import WakingNote from "@/components/ui/waking-note"
 import { money, prettyDate } from "@/lib/special-orders"
 
@@ -52,6 +53,7 @@ const CustomOrder = ({ token }) => {
     const [address, setAddress] = useState("")
     const [notes, setNotes] = useState("")
     const [agree, setAgree] = useState(false)
+    const [tip, setTip] = useState("0")
     const [square, setSquare] = useState(null)
     const [submitting, setSubmitting] = useState(false)
     const busy = useRef(false)
@@ -146,7 +148,11 @@ const CustomOrder = ({ token }) => {
     // ---------- Open: review and pay ----------
     const delivery = order.fulfillment_method === "delivery"
     const deposit = order.payment_plan === "deposit"
+    // The order's own amount due today; a tip goes on top, paid in full today
     const dueToday = Number(order.due_today) || 0
+    const tipAmount = Number.parseFloat(tip) || 0
+    const payToday = Math.round((dueToday + tipAmount) * 100) / 100
+    const totalWithTip = Math.round((Number(order.total) + tipAmount) * 100) / 100
     const firstName = String(order.customer_name || "").trim().split(/\s+/)[0]
     const date = prettyDate(order.delivery_date)
 
@@ -179,6 +185,7 @@ const CustomOrder = ({ token }) => {
             // The order on screen: if I changed it since it loaded, nothing is charged
             due_today: dueToday,
             version: order.version,
+            tip: tipAmount,
         }
         const r = await fetch(`${BACKEND}/custom-orders/${encodeURIComponent(token)}/pay`, {
             method: "POST",
@@ -345,17 +352,23 @@ const CustomOrder = ({ token }) => {
                                     <dd>{money(order.tax_total)}</dd>
                                 </div>
                             )}
+                            {tipAmount > 0 && (
+                                <div className="flex justify-between gap-4">
+                                    <dt className="text-muted-foreground">Tip</dt>
+                                    <dd>{money(tipAmount)}</dd>
+                                </div>
+                            )}
                             <div className="flex justify-between gap-4 pt-1 text-base font-semibold">
                                 <dt>Total</dt>
-                                <dd>{money(order.total)}</dd>
+                                <dd>{money(totalWithTip)}</dd>
                             </div>
                         </dl>
 
                         {deposit && (
                             <div className="rounded-xl bg-muted p-4 space-y-1.5 text-sm">
                                 <div className="flex justify-between gap-4 font-semibold text-brand-espresso">
-                                    <span>Due today (50%)</span>
-                                    <span>{money(dueToday)}</span>
+                                    <span>Due today (50%{tipAmount > 0 ? " + tip" : ""})</span>
+                                    <span>{money(payToday)}</span>
                                 </div>
                                 <div className="flex justify-between gap-4">
                                     <span>Charged on {date}</span>
@@ -444,11 +457,23 @@ const CustomOrder = ({ token }) => {
                         </CardContent>
                     </Card>
 
+                    {/* Tip */}
+                    <Card>
+                        <CardContent className="pt-6">
+                            <TipChoice
+                                value={tip}
+                                onChange={setTip}
+                                idPrefix="co-tip"
+                                note={deposit ? "Totally optional. A tip is paid today, in full." : "Totally optional, and so appreciated."}
+                            />
+                        </CardContent>
+                    </Card>
+
                     {/* Pay */}
                     <PaymentMethod
                         onSquareReady={setSquare}
                         onPaymentError={(m) => toast.error(m || "Payment system error")}
-                        amount={dueToday}
+                        amount={payToday}
                         walletsEnabled={!deposit}
                         walletNote={deposit ? "Apple Pay and Google Pay work for orders paid in full. With a deposit, the rest is charged to your card on your date." : undefined}
                         beforeWallet={walletCheck}
@@ -464,7 +489,7 @@ const CustomOrder = ({ token }) => {
                                 onChange={(e) => setAgree(e.target.checked)}
                             />
                             <span>
-                                I&apos;m paying a 50% deposit today ({money(dueToday)}). I agree the remaining{" "}
+                                I&apos;m paying a 50% deposit today ({money(dueToday)}{tipAmount > 0 ? `, plus a ${money(tipAmount)} tip` : ""}). I agree the remaining{" "}
                                 {money(order.balance_later)} will be charged to this card on {date}. If anything changes, Ash
                                 will refund the difference.
                             </span>
@@ -476,9 +501,9 @@ const CustomOrder = ({ token }) => {
                                 <Loader2 className="h-4 w-4 animate-spin" /> Placing your order…
                             </span>
                         ) : deposit ? (
-                            `Pay ${money(dueToday)} deposit`
+                            tipAmount > 0 ? `Pay ${money(payToday)} today` : `Pay ${money(payToday)} deposit`
                         ) : (
-                            `Pay ${money(dueToday)}`
+                            `Pay ${money(payToday)}`
                         )}
                     </Button>
                     <p className="text-center text-sm text-muted-foreground">

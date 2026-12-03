@@ -59,7 +59,7 @@ const DeliverySchedule = ({
     const [timeSlots, setTimeSlots] = useState([])
 
     const tipOptions = [
-        { value: "0", label: "No Tip" },
+        { value: "0", label: "No tip" },
         { value: "2", label: "$2" },
         { value: "5", label: "$5" },
         { value: "10", label: "$10" },
@@ -400,7 +400,7 @@ const DeliverySchedule = ({
 
                 {/* Tip */}
                 <div className="space-y-3">
-                    <Label>{pickup ? "Add a Tip" : "Add a Tip for Your Driver"}</Label>
+                    <Label>{pickup ? "Add a tip" : "Add a tip for your driver"}</Label>
                     <RadioGroup value={tip} onValueChange={setTip}>
                         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                             {tipOptions.map((option) => (
