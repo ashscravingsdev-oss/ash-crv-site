@@ -15,6 +15,7 @@ import { apiRequest } from "@/lib/apiRequest"
 import MapPicker from "./map-picker"
 import { useDayRoom } from "@/lib/use-day-room"
 import PaymentMethod from "./payment-method"
+import TipChoice from "./tip-choice"
 import { Choice, PICKUP_ADDRESS } from "./fulfillment-choice"
 import {
     christmasOpenDays,
@@ -75,6 +76,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
     const [timeSlot, setTimeSlot] = useState(TIME_WINDOWS[1].value)
     const [notes, setNotes] = useState("")
     const [agree, setAgree] = useState(false)
+    const [tip, setTip] = useState("0")
     const [square, setSquare] = useState(null)
     const [submitting, setSubmitting] = useState(false)
 
@@ -97,10 +99,15 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
     // Delivery uses Ash's delivery zones (the order server works out the real fee again when the order is placed)
     const freeDeliveryCoupon = useSelector((state) => state.cart.coupon)?.type === "free_delivery"
     const deliveryFee = method === "delivery" && quote?.deliverable && !freeDeliveryCoupon ? Number(quote.fee) || 0 : 0
-    const total = Math.max(0, subtotal + taxTotal - (couponDiscount || 0) + deliveryFee)
+    const cents = (n) => Math.round(n * 100) / 100
+    const tipAmount = Number.parseFloat(tip) || 0
+    const orderTotal = Math.max(0, subtotal + taxTotal - (couponDiscount || 0) + deliveryFee)
+    const total = cents(orderTotal + tipAmount)
     const deposit = cartHasDeposit(items)
-    const dueToday = deposit ? Math.round(total * DEPOSIT_RATE * 100) / 100 : total
-    const dueLater = Math.round((total - dueToday) * 100) / 100
+    // A tip is paid in full today; the deposit and the balance are halves of the order
+    const depositPart = cents(orderTotal * DEPOSIT_RATE)
+    const dueToday = deposit ? cents(depositPart + tipAmount) : total
+    const dueLater = deposit ? cents(orderTotal - depositPart) : 0
 
     // As soon as an address is picked, ask if I deliver there and what the fee is
     useEffect(() => {
@@ -167,7 +174,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
             order_notes: notes.trim() || undefined,
             frequency: "one-time",
             cardToken,
-            totals: { subtotal, tax: taxTotal, discount: couponDiscount || 0, tipAmount: 0, deliveryFee, total },
+            totals: { subtotal, tax: taxTotal, discount: couponDiscount || 0, tipAmount, deliveryFee, total },
         }
         const result = await apiRequest("/checkout/create-order", { method: "POST", body: JSON.stringify(body) })
         const key = result.order?.viewKey ? `&key=${encodeURIComponent(result.order.viewKey)}` : ""
@@ -394,6 +401,18 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                         </CardContent>
                     </Card>
 
+                    {/* Tip */}
+                    <Card>
+                        <CardContent className="pt-6">
+                            <TipChoice
+                                value={tip}
+                                onChange={setTip}
+                                idPrefix="s-tip"
+                                note={deposit ? "Totally optional. A tip is paid today, in full." : "Totally optional, and so appreciated."}
+                            />
+                        </CardContent>
+                    </Card>
+
                     {/* 3. Pay */}
                     <div className="space-y-3">
                         <PaymentMethod
@@ -409,7 +428,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                             <label className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm cursor-pointer">
                                 <input type="checkbox" className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
                                 <span>
-                                    I&apos;m paying a 50% deposit today ({money(dueToday)}). I agree the remaining {money(dueLater)} will be
+                                    I&apos;m paying a 50% deposit today ({money(depositPart)}{tipAmount > 0 ? `, plus a ${money(tipAmount)} tip` : ""}). I agree the remaining {money(dueLater)} will be
                                     charged to this card on {date ? prettyDate(date) : "my date"}. If anything changes, Ash will refund the difference.
                                 </span>
                             </label>
@@ -451,11 +470,17 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                         <span className="text-muted-foreground">{quote ? "Not available" : "Add your address"}</span>
                                     )}
                                 </div>
+                                {tipAmount > 0 && (
+                                    <div className="flex justify-between"><span className="text-muted-foreground">Tip</span><span>{money(tipAmount)}</span></div>
+                                )}
                                 <div className="flex justify-between font-semibold text-base pt-1"><span>Total</span><span>{money(total)}</span></div>
                             </div>
                             {deposit && (
                                 <div className="rounded-xl bg-muted p-4 space-y-1.5 text-sm">
-                                    <div className="flex justify-between font-semibold text-brand-espresso"><span>Due today (50%)</span><span>{money(dueToday)}</span></div>
+                                    <div className="flex justify-between font-semibold text-brand-espresso">
+                                        <span>Due today (50%{tipAmount > 0 ? " + tip" : ""})</span>
+                                        <span>{money(dueToday)}</span>
+                                    </div>
                                     <div className="flex justify-between text-muted-foreground">
                                         <span>On {date ? prettyDate(date) : "your date"}</span>
                                         <span>{money(dueLater)}</span>
@@ -466,7 +491,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                 {submitting ? (
                                     <span className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Placing order…</span>
                                 ) : deposit ? (
-                                    `Pay ${money(dueToday)} deposit`
+                                    tipAmount > 0 ? `Pay ${money(dueToday)} today` : `Pay ${money(dueToday)} deposit`
                                 ) : (
                                     `Pay ${money(dueToday)}`
                                 )}
