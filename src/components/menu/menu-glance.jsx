@@ -50,7 +50,7 @@ const MenuGlance = ({ products = [], showDesserts = true, onDesserts, className 
 
     return (
         <div className={className}>
-            <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-16 gap-y-8 md:grid-cols-2 max-w-4xl">
                 {groups.map((g) => (
                     <div key={g.name}>
                         <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-brand-tobacco">{g.label}</h3>
@@ -71,7 +71,7 @@ const MenuGlance = ({ products = [], showDesserts = true, onDesserts, className 
                                             {soldOut ? (
                                                 <span className="italic text-base text-muted-foreground whitespace-nowrap">sold out</span>
                                             ) : (
-                                                <span className="whitespace-nowrap tabular-nums">{money(p.price)}</span>
+                                                <span className="whitespace-nowrap lining-nums tabular-nums">{money(p.price)}</span>
                                             )}
                                         </Link>
                                     </li>
