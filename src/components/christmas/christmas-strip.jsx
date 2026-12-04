@@ -26,7 +26,7 @@ const ChristmasStrip = ({ className = "" }) => {
                 spot="home.christmas"
                 px={400}
                 alt=""
-                className="w-28 h-28 md:w-36 md:h-36 object-cover shrink-0"
+                className="w-28 md:w-36 self-stretch min-h-[7rem] md:min-h-[9rem] object-cover shrink-0"
             />
             <span className="flex-1 min-w-0 py-3">
                 <span className="block font-serif italic text-base md:text-lg text-brand-tobacco">
