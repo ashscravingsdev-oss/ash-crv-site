@@ -4,8 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import { SpotImg } from "@/components/site-photos"
+import WeekMeals from "@/components/menu/week-meals"
 
-const HeroSection = () => {
+const HeroSection = ({ meals = [] }) => {
     return (
         <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
             <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -37,6 +38,12 @@ const HeroSection = () => {
                         Homemade meal prep delivered every week, plus custom cakes, desserts, events and private chef nights,{" "}
                         <span className="border-b-2 border-dashed border-brand-tobacco">made fresh, with love</span>.
                     </motion.p>
+
+                    {meals.length > 0 && (
+                        <motion.div variants={fadeUp}>
+                            <WeekMeals meals={meals} />
+                        </motion.div>
+                    )}
 
                     <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-2">
                         <Link

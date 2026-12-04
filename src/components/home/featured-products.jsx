@@ -6,7 +6,7 @@ import { fetchProducts } from "@/store/productSlice"
 import { isMenuProduct } from "@/lib/special-orders"
 import { isTreat } from "@/lib/treats"
 import ProductItem from "@/components/menu/product-item"
-import MenuGlance from "@/components/menu/menu-glance"
+import { isMeal } from "@/lib/week-meals"
 import Link from "next/link";
 
 export default function FeaturedProducts() {
@@ -19,8 +19,10 @@ export default function FeaturedProducts() {
         }
     }, [dispatch, products.length])
 
-    // Only what's on the menu right now (a product that's turned off never shows)
-    const featuredProducts = products.filter((p) => p.is_active !== false && isMenuProduct(p) && !isTreat(p)).slice(0, 3)
+    // Only what's on the menu right now (a product that's turned off never shows),
+    // this week's meals first, then anything else to fill the row
+    const onMenu = products.filter((p) => p.is_active !== false && isMenuProduct(p) && !isTreat(p))
+    const featuredProducts = [...onMenu.filter(isMeal), ...onMenu.filter((p) => !isMeal(p))].slice(0, 3)
     // Show placeholders until the first fetch finishes, instead of flashing "no products"
     const showSkeleton = loading || (products.length === 0 && !error)
 
@@ -40,9 +42,6 @@ export default function FeaturedProducts() {
                     $17 each · 5 for $80 · 10 for $160
                 </p>
             </div>
-
-            {/* Everything on this week's menu, names and prices, before the photos */}
-            {!showSkeleton && <MenuGlance products={products} showNotes={false} className="mb-12 md:mb-14" />}
 
             {showSkeleton ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
