@@ -9,7 +9,7 @@ import WeekMeals from "@/components/menu/week-meals"
 const HeroSection = ({ meals = [] }) => {
     return (
         <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center md:items-start">
                 <motion.div
                     className="space-y-6"
                     initial="initial"
