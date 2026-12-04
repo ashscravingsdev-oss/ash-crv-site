@@ -15,6 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
+import { christmasOpenDays } from "@/lib/special-orders";
 import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCart } from "@/store/cartSlice";
@@ -39,9 +40,14 @@ export function Navigation() {
     setToken(tokenCookie || null);
   }, [isAuthenticated]); // Re-run when Redux auth state changes
 
+  // Seasonal: the Christmas link shows while Christmas orders are open
+  const [christmasOpen, setChristmasOpen] = useState(true);
+  useEffect(() => setChristmasOpen(christmasOpenDays().length > 0), []);
+
   const menuItems = [
     { label: "Home", href: "/" },
     { label: "Menu", href: "/menu" },
+    ...(christmasOpen ? [{ label: "Christmas", href: "/christmas" }] : []),
     { label: "Bundles", href: "/bundles" },
     { label: "Events", href: "/events" },
     { label: "Cakes & Desserts", href: "/custom-cakes" },
@@ -113,12 +119,12 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8 mt-2">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8 mt-2">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-[13px] lg:text-[15px] font-medium uppercase tracking-[0.12em] transition-colors ${pathname === item.href || pathname.startsWith(item.href + "/")
+                className={`whitespace-nowrap text-[13px] lg:text-[14px] xl:text-[15px] font-medium uppercase tracking-[0.12em] transition-colors ${pathname === item.href || pathname.startsWith(item.href + "/")
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
                   }`}
