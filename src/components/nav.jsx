@@ -119,12 +119,12 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8 mt-2">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8 mt-2">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-[13px] lg:text-[15px] font-medium uppercase tracking-[0.12em] transition-colors ${pathname === item.href || pathname.startsWith(item.href + "/")
+                className={`whitespace-nowrap text-[13px] lg:text-[14px] xl:text-[15px] font-medium uppercase tracking-[0.12em] transition-colors ${pathname === item.href || pathname.startsWith(item.href + "/")
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
                   }`}
