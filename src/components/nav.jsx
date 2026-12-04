@@ -15,6 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
+import { christmasOpenDays } from "@/lib/special-orders";
 import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCart } from "@/store/cartSlice";
@@ -39,9 +40,14 @@ export function Navigation() {
     setToken(tokenCookie || null);
   }, [isAuthenticated]); // Re-run when Redux auth state changes
 
+  // Seasonal: the Christmas link shows while Christmas orders are open
+  const [christmasOpen, setChristmasOpen] = useState(true);
+  useEffect(() => setChristmasOpen(christmasOpenDays().length > 0), []);
+
   const menuItems = [
     { label: "Home", href: "/" },
     { label: "Menu", href: "/menu" },
+    ...(christmasOpen ? [{ label: "Christmas", href: "/christmas" }] : []),
     { label: "Bundles", href: "/bundles" },
     { label: "Events", href: "/events" },
     { label: "Cakes & Desserts", href: "/custom-cakes" },
