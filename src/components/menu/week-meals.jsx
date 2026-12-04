@@ -1,7 +1,6 @@
-import { Fragment } from "react"
 import Link from "next/link"
 
-/** A short line with this week's meals, each opening its page */
+/** A short list of this week's meals, each opening its page */
 const WeekMeals = ({ meals = [], className = "" }) => {
     if (!meals.length) return null
 
@@ -11,17 +10,13 @@ const WeekMeals = ({ meals = [], className = "" }) => {
                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                 This week&apos;s meals
             </p>
-            <p className="font-serif text-xl md:text-2xl leading-snug text-brand-espresso mt-1">
-                {meals.map((m, i) => (
-                    <Fragment key={m.id || m.slug}>
-                        <span className="whitespace-nowrap">
-                            <Link href={`/menu/${m.slug}`} className="hover:text-brand-tobacco transition-colors">{m.name}</Link>
-                            {i < meals.length - 1 && <span aria-hidden="true" className="text-brand-tobacco mx-2">·</span>}
-                        </span>
-                        {i < meals.length - 1 && " "}
-                    </Fragment>
+            <ul className="mt-1 font-serif text-xl md:text-2xl leading-snug text-brand-espresso">
+                {meals.map((m) => (
+                    <li key={m.id || m.slug}>
+                        <Link href={`/menu/${m.slug}`} className="hover:text-brand-tobacco transition-colors">{m.name}</Link>
+                    </li>
                 ))}
-            </p>
+            </ul>
         </div>
     )
 }
