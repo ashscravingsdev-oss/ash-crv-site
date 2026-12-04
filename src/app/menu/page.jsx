@@ -3,14 +3,9 @@ import { Navigation } from "@/components/nav";
 import Menu from "@/components/menu/menu";
 import { Footer } from "@/components/footer";
 import SEO from "@/components/seo";
-import WithSitePhotos from "@/components/with-site-photos";
-
-// Ash's picks from the admin's Website photos page show within a minute
-export const revalidate = 60
 
 export default function MenuPage() {
   return (
-    <WithSitePhotos>
     <div className="min-h-screen">
       <SEO
         title="Menu - Ash's Cravings | Fresh Meal Prep in Eastvale, CA"
@@ -33,6 +28,5 @@ export default function MenuPage() {
       <Menu />
       <Footer />
     </div>
-    </WithSitePhotos>
   )
 }

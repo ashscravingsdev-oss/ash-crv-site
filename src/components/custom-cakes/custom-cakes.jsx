@@ -9,7 +9,6 @@ import FactStrip from "@/components/ui/fact-strip";
 import CheesecakeCard from "@/components/desserts/cheesecake-card";
 import PhotoRow from "@/components/ui/photo-row";
 import { SpotImg, useSpot } from "@/components/site-photos";
-import ChristmasStrip from "@/components/christmas/christmas-strip";
 import { sized } from "@/lib/site-photos";
 
 // Cake flavors, in Ash's words
@@ -85,8 +84,6 @@ const CustomCakes = () => {
         <>
             {/* Hero */}
             <section className="container mx-auto px-4 pt-10 pb-14 md:pt-14 md:pb-20">
-                {/* Seasonal: hides itself once Christmas orders close */}
-                <ChristmasStrip className="mb-10 md:mb-14" />
                 <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 8 }}

@@ -16,7 +16,6 @@ import { TREATS, isTreat, sortTreats } from "@/lib/treats"
 import DessertGrid from "@/components/desserts/dessert-grid"
 import SweetCravings from "./sweet-cravings"
 import WeekMeals from "./week-meals"
-import ChristmasStrip from "@/components/christmas/christmas-strip"
 import { pickWeekMeals } from "@/lib/week-meals"
 import WakingNote from "@/components/ui/waking-note"
 
@@ -201,9 +200,6 @@ const Menu = () => {
             <motion.div variants={fadeUp}>
                 <WeekMeals meals={pickWeekMeals(allProducts)} className="mb-10" />
             </motion.div>
-
-            {/* Seasonal: hides itself once Christmas orders close */}
-            <ChristmasStrip className="mb-10" />
 
             {/* Search and Sort */}
             <motion.div
