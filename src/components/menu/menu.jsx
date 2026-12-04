@@ -15,6 +15,8 @@ import { isMenuProduct } from "@/lib/special-orders"
 import { TREATS, isTreat, sortTreats } from "@/lib/treats"
 import DessertGrid from "@/components/desserts/dessert-grid"
 import SweetCravings from "./sweet-cravings"
+import WeekMeals from "./week-meals"
+import { pickWeekMeals } from "@/lib/week-meals"
 import WakingNote from "@/components/ui/waking-note"
 
 const DESSERTS = "Desserts"
@@ -192,6 +194,11 @@ const Menu = () => {
                     The <em className="italic font-medium text-brand-tobacco">menu</em>
                 </h1>
                 <p className="text-lg md:text-xl text-foreground/85">Fresh meals, made from scratch. Delivery or pickup every Tuesday.</p>
+            </motion.div>
+
+            {/* This week's meals at a glance, so nobody has to scroll to find them */}
+            <motion.div variants={fadeUp}>
+                <WeekMeals meals={pickWeekMeals(allProducts)} className="mb-10" />
             </motion.div>
 
             {/* Search and Sort */}

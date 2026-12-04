@@ -12,12 +12,14 @@ import { Footer } from "@/components/footer";
 import SEO from "@/components/seo";
 import BusinessSchema from "@/components/business-schema";
 import WithSitePhotos from "@/components/with-site-photos";
+import { getWeekMeals } from "@/lib/week-meals-server";
 
 
 // Ash's picks from the admin's Website photos page show within a minute
 export const revalidate = 60
 
-export default function HomePage() {
+export default async function HomePage() {
+  const meals = await getWeekMeals()
   return (
     <WithSitePhotos>
     <div className="min-h-screen">
@@ -29,7 +31,7 @@ export default function HomePage() {
       <BusinessSchema />
       <AnnouncementBar />
       <Navigation />
-      <HeroSection />
+      <HeroSection meals={meals} />
       <Cravings />
       <FeaturedProducts />
       <Reviews />
