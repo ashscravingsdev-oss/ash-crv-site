@@ -6,6 +6,7 @@ import { fetchProducts } from "@/store/productSlice"
 import { isMenuProduct } from "@/lib/special-orders"
 import { isTreat } from "@/lib/treats"
 import ProductItem from "@/components/menu/product-item"
+import MenuGlance from "@/components/menu/menu-glance"
 import Link from "next/link";
 
 export default function FeaturedProducts() {
@@ -39,6 +40,9 @@ export default function FeaturedProducts() {
                     $17 each · 5 for $80 · 10 for $160
                 </p>
             </div>
+
+            {/* Everything on this week's menu, names and prices, before the photos */}
+            {!showSkeleton && <MenuGlance products={products} className="mb-12 md:mb-14" />}
 
             {showSkeleton ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

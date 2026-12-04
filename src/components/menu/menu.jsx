@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Search, SlidersHorizontal } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import ProductItem from './product-item'
 import { motion } from "framer-motion"
 import { fadeUp, fadeIn } from "@/lib/animations"
@@ -15,6 +15,7 @@ import { isMenuProduct } from "@/lib/special-orders"
 import { TREATS, isTreat, sortTreats } from "@/lib/treats"
 import DessertGrid from "@/components/desserts/dessert-grid"
 import SweetCravings from "./sweet-cravings"
+import MenuGlance from "./menu-glance"
 import WakingNote from "@/components/ui/waking-note"
 
 const DESSERTS = "Desserts"
@@ -67,6 +68,7 @@ const Menu = () => {
     const [selectedCategory, setSelectedCategory] = useState("All")
     const [searchQuery, setSearchQuery] = useState("")
     const [sortBy, setSortBy] = useState("popular")
+    const tabsRef = useRef(null)
  
     useEffect(() => {
         dispatch(fetchProducts({ order_type: 'meal_prep', limit: 100 }))
@@ -194,6 +196,21 @@ const Menu = () => {
                 <p className="text-lg md:text-xl text-foreground/85">Fresh meals, made from scratch. Delivery or pickup every Tuesday.</p>
             </motion.div>
 
+            {/* Everything on the menu this week as a short list, so nobody has to scroll to see it */}
+            <motion.div variants={fadeUp} className="mb-12">
+                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco mb-5">
+                    <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
+                    At a glance
+                </p>
+                <MenuGlance
+                    products={allProducts}
+                    onDesserts={() => {
+                        setSelectedCategory(DESSERTS)
+                        tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }}
+                />
+            </motion.div>
+
             {/* Search and Sort */}
             <motion.div
                 variants={fadeUp}
@@ -234,10 +251,11 @@ const Menu = () => {
 
             {/* Category Tabs */}
             <motion.div
+                ref={tabsRef}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="flex items-center gap-2 mb-8 overflow-x-auto pb-2"
+                className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scroll-mt-24"
             >
                 {/* All Categories Button */}
                 <motion.div
