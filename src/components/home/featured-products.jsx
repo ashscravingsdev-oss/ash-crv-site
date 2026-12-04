@@ -42,7 +42,7 @@ export default function FeaturedProducts() {
             </div>
 
             {/* Everything on this week's menu, names and prices, before the photos */}
-            {!showSkeleton && <MenuGlance products={products} className="mb-12 md:mb-14" />}
+            {!showSkeleton && <MenuGlance products={products} showNotes={false} className="mb-12 md:mb-14" />}
 
             {showSkeleton ? (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
