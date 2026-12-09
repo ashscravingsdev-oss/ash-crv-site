@@ -39,7 +39,7 @@ const TIME_WINDOWS = [
 ]
 
 /**
- * Checkout for desserts, cakes and custom items. No account needed: guests give
+ * Checkout for desserts, cakes, charcuterie boards and custom items. No account needed: guests give
  * their name, email and phone. 50% today, the rest charged on the date they pick.
  */
 const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, currentUser }) => {
@@ -90,9 +90,9 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
               : `I only have ${dayRoom.christmas} mini ${dayRoom.christmas === 1 ? "cake" : "cakes"} left that day.`
           : need.desserts > dayRoom.desserts
             ? dayRoom.desserts === 0
-                ? "I'm fully booked for desserts that day. Please pick another day."
+                ? "I'm fully booked that day. Please pick another day."
                 : `That day is almost full: I only have room for ${dayRoom.desserts} more${
-                      need.whole ? " (each dozen or cheesecake counts as one)" : " dozen"
+                      need.whole ? " (each dozen, cheesecake or board counts as one)" : " dozen"
                   }. Please pick another day, or take ${need.desserts - dayRoom.desserts} out of your cart.`
             : null
 

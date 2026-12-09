@@ -10,6 +10,7 @@ import { Minus, Plus, ShoppingCart, Heart, LoaderCircle, Check, ShoppingBag } fr
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { isMenuProduct } from "@/lib/special-orders"
+import { isBoard } from "@/lib/charcuterie"
 import { isTreat } from "@/lib/treats"
 import ProductImages from './product-images'
 import ProductNutrition from './product-nutrition'
@@ -73,10 +74,11 @@ const Product = ({ slug }) => {
         dispatch(fetchProducts({ status: 'active', order_type: 'meal_prep', limit: 100 }))
     }, [dispatch])
 
-    // Dessert flavors are ordered by the dozen from the Desserts shop
+    // Dessert flavors are ordered by the dozen from the Desserts shop, and
+    // charcuterie boards by size on the Events page
     useEffect(() => {
         if (product?.slug === slug && product?.order_type === 'special_order') {
-            router.replace('/menu?tab=desserts')
+            router.replace(isBoard(product) ? '/events#charcuterie' : '/menu?tab=desserts')
         }
     }, [product, slug, router])
 

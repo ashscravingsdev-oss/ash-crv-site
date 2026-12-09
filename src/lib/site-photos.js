@@ -202,6 +202,15 @@ export const SPOTS = [
         ],
     },
     {
+        key: "events.charcuterie",
+        page: "Events",
+        label: "Charcuterie boards card",
+        newAlt: "Charcuterie board by Ash's Cravings",
+        hint: "Until you pick one, the card shows just the words and the sizes.",
+        shapes: ["4:3"],
+        photos: [],
+    },
+    {
         key: "events.private-chef",
         page: "Events",
         label: "Private chef photo",
