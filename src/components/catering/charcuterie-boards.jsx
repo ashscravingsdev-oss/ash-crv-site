@@ -7,7 +7,7 @@ import { motion } from "framer-motion"
 import { Check, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { addToCart, fetchCart } from "@/store/cartSlice"
-import { boardServes, boardSize, useBoards } from "@/lib/charcuterie"
+import { boardIncludes, boardServes, boardSize, useBoards } from "@/lib/charcuterie"
 import { money } from "@/lib/special-orders"
 import { sized } from "@/lib/site-photos"
 import { useSpot } from "@/components/site-photos"
@@ -51,9 +51,12 @@ const SizeRow = ({ board }) => {
         <li className="flex items-center justify-between gap-4 border-b border-brand-tobacco/15 py-4">
             <div className="min-w-0">
                 <p className="font-serif text-[1.75rem] leading-tight text-brand-espresso">{size}</p>
-                {boardServes(board) && <p className="text-[15px] text-foreground/75">{boardServes(board)}</p>}
+                {boardServes(board) && <p className="text-[15px] text-foreground/80">{boardServes(board)}</p>}
+                {boardIncludes(board) && (
+                    <p className="mt-1 text-sm leading-snug text-muted-foreground">{boardIncludes(board)}</p>
+                )}
             </div>
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex items-center gap-4 shrink-0 self-start pt-1">
                 <span className="font-serif text-2xl text-brand-espresso">{money(board.price)}</span>
                 <button
                     type="button"
@@ -97,8 +100,9 @@ const CharcuterieBoards = () => {
                 Charcuterie <em className="italic text-brand-tobacco">boards</em>
             </h2>
             <p className="text-foreground/85 leading-relaxed">
-                Cheeses, cured meats, fresh fruit, nuts and crackers, styled and ready to set out. Pick your size here and
-                your day at checkout.
+                Creamy brie and garlic herb cheese, sharp cheddar, peppered salami and prosciutto, with juicy berries,
+                grapes, blood oranges, kiwi, crisp veggies, nuts, berry jam and crackers. I build every one by hand,
+                ready to set out.
             </p>
         </div>
     )

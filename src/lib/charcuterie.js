@@ -17,8 +17,15 @@ export const boardSize = (p) => {
     return i === -1 ? name : name.slice(i + 3)
 }
 
-// "Serves 12–15" (the item's description in the admin)
-export const boardServes = (p) => String(p?.description || "").trim()
+// The item's description in the admin: "Serves 12–15 · 4 cheeses, 2 meats, ..."
+// → who it feeds, and what's on it
+const descParts = (p) => {
+    const text = String(p?.description || "").trim()
+    const i = text.indexOf(" · ")
+    return i === -1 ? [text, ""] : [text.slice(0, i).trim(), text.slice(i + 3).trim()]
+}
+export const boardServes = (p) => descParts(p)[0]
+export const boardIncludes = (p) => descParts(p)[1]
 
 /** The board sizes Ash has on, smallest first. null while loading. */
 export function useBoards() {
