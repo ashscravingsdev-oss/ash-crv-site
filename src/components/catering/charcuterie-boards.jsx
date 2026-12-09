@@ -7,7 +7,7 @@ import { motion } from "framer-motion"
 import { Check, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { addToCart, fetchCart } from "@/store/cartSlice"
-import { boardIncludes, boardServes, boardSize, useBoards } from "@/lib/charcuterie"
+import { boardAllergens, boardIncludes, boardServes, boardSize, useBoards } from "@/lib/charcuterie"
 import { money } from "@/lib/special-orders"
 import { sized } from "@/lib/site-photos"
 import { useSpot } from "@/components/site-photos"
@@ -83,6 +83,7 @@ const CharcuterieBoards = () => {
     if (!boards || boards.length === 0) return null
 
     const notice = Math.max(0, ...boards.map((b) => parseInt(b.lead_time_days, 10) || 0))
+    const allergens = boardAllergens(boards)
     const deposit = boards.some((b) => b.payment_plan === "deposit")
     const terms = [
         notice ? `${notice} days’ notice` : null,
@@ -114,6 +115,11 @@ const CharcuterieBoards = () => {
                 ))}
             </ul>
             <p className="mt-4 text-sm text-muted-foreground">{terms.join(" · ")}</p>
+            {allergens && (
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                    Contains {allergens}. Tell me about any allergies at checkout.
+                </p>
+            )}
             <p className="mt-3">
                 <a
                     href="#request-a-quote"

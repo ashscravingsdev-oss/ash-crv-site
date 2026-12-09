@@ -27,6 +27,21 @@ const descParts = (p) => {
 export const boardServes = (p) => descParts(p)[0]
 export const boardIncludes = (p) => descParts(p)[1]
 
+// Every allergen across the sizes, from the items' allergens in the admin:
+// "Milk, wheat, soy, tree nuts, sesame" → "milk, wheat, soy, tree nuts and sesame"
+export const boardAllergens = (boards) => {
+    const seen = new Map()
+    for (const b of boards || []) {
+        for (const raw of String(b?.allergens_text || "").split(/,|\band\b/i)) {
+            const a = raw.trim().replace(/\.$/, "")
+            if (a && !seen.has(a.toLowerCase())) seen.set(a.toLowerCase(), a.toLowerCase())
+        }
+    }
+    const list = [...seen.values()]
+    if (list.length < 2) return list.join("")
+    return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`
+}
+
 /** The board sizes Ash has on, smallest first. null while loading. */
 export function useBoards() {
     const [boards, setBoards] = useState(null)
