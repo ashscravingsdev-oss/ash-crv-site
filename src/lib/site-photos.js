@@ -202,6 +202,14 @@ export const SPOTS = [
         ],
     },
     {
+        key: "events.charcuterie",
+        page: "Events",
+        label: "Charcuterie boards card",
+        newAlt: "Charcuterie board by Ash's Cravings",
+        shapes: ["4:3"],
+        photos: [{ url: "/gallery/charcuterie/board-01.jpg", alt: "Charcuterie board with brie, berries, blood oranges, kiwi and prosciutto" }],
+    },
+    {
         key: "events.private-chef",
         page: "Events",
         label: "Private chef photo",

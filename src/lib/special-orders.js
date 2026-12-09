@@ -143,7 +143,8 @@ export const groupDesserts = (products = []) => {
 }
 
 // What a cart uses up of Ash's day (same counting as the order server):
-// dozens of desserts (a whole cheesecake counts as one; add-ons don't count) and
+// dozens of desserts (a whole cheesecake or a charcuterie board counts as one;
+// add-ons don't count) and
 // Christmas mini cakes (the 2-pack counts as two)
 export const cartDayUnits = (items = []) => {
     let desserts = 0
@@ -156,10 +157,11 @@ export const cartDayUnits = (items = []) => {
         if (/^christmas-mini-cake/.test(String(p.slug || ""))) christmas += qty * (/set-of-2/.test(p.slug) ? 2 : 1)
         else if (!isExtra(p)) {
             desserts += qty
-            if (soldWhole(p.category?.name)) whole = true
+            if (!(parseInt(p.min_quantity, 10) > 1)) whole = true
         }
     }
-    // whole: the cart has cheesecakes (counted one each, not by the dozen)
+    // whole: the cart has something sold one at a time, like a cheesecake or a
+    // charcuterie board (counted one each, not by the dozen)
     return { desserts, christmas, whole }
 }
 

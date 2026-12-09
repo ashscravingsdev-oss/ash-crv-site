@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import InquiryForm from "./inquiry-form";
 import CateringGallery from "./catering-gallery";
+import CharcuterieBoards from "./charcuterie-boards";
 import FactStrip from "@/components/ui/fact-strip";
 import { SpotImg } from "@/components/site-photos";
 
@@ -217,6 +218,9 @@ const Catering = () => {
                     <Favorites />
                 </div>
             </section>
+
+            {/* Charcuterie boards: order online by size (hidden until they're on in the admin) */}
+            <CharcuterieBoards />
 
             {/* Private chef (new, trying it out) */}
             <section className="container mx-auto px-4 pb-16 md:pb-20">
