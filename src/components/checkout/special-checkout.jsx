@@ -317,7 +317,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                         <p className="text-xs text-muted-foreground">
                                             {christmas
                                                 ? "My Christmas mini cakes are ready on these days. Pick the one you'd like."
-                                                : <>{lead} days&apos; notice, so {prettyDate(earliest)} or later. Need it sooner? Message me!</>}
+                                                : <>{lead} {lead === 1 ? "day’s" : "days’"} notice, so {prettyDate(earliest)} or later. Need it sooner? Message me!</>}
                                         </p>
                                     )}
                                 </div>
