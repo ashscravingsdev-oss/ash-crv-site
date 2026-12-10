@@ -82,11 +82,10 @@ const CharcuterieBoards = () => {
     const photo = useSpot("events.charcuterie")[0] || null
     if (!boards || boards.length === 0) return null
 
-    const notice = Math.max(0, ...boards.map((b) => parseInt(b.lead_time_days, 10) || 0))
     const allergens = boardAllergens(boards)
     const deposit = boards.some((b) => b.payment_plan === "deposit")
+    // No notice line: boards only need a day, and checkout shows the first day you can pick
     const terms = [
-        notice ? `${notice} days’ notice` : null,
         deposit ? "50% deposit holds your date" : null,
         "Delivery or pickup",
     ].filter(Boolean)
