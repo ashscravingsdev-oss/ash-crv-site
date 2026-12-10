@@ -6,7 +6,7 @@ const WeekMeals = ({ meals = [], className = "" }) => {
 
     return (
         <div className={className}>
-            <p className="font-serif italic text-lg md:text-xl text-brand-tobacco">
+            <p className="font-serif italic text-lg md:text-xl text-brand-tobacco-deep">
                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                 This week&apos;s meals
             </p>

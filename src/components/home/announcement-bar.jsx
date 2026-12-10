@@ -15,7 +15,7 @@ const AnnouncementBar = () => {
 
     return (
         <div className="bg-brand-sand text-brand-heading border-b border-border">
-            <div className="container mx-auto px-4 py-2 flex flex-wrap justify-center gap-x-8 gap-y-1 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-center">
+            <div className="container mx-auto px-4 py-2 flex flex-wrap justify-center gap-x-8 gap-y-1 font-mono text-xs sm:text-[13px] uppercase tracking-[0.16em] text-center">
                 {christmas && (
                     <Link href="/christmas" className="hover:underline underline-offset-4"><span className="text-brand-matcha">■</span> Christmas mini cakes now booking →</Link>
                 )}

@@ -85,7 +85,7 @@ const CakeInquiryForm = () => {
         <div className="max-w-3xl mx-auto">
             <Card className="rounded-2xl">
                 <CardHeader className="space-y-2">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Request a cake or desserts</p>
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Request a cake or desserts</p>
                     <CardTitle className="font-serif text-4xl font-medium text-brand-heading">
                         Tell me about your <em className="italic text-brand-tobacco">celebration</em>
                     </CardTitle>
@@ -126,7 +126,7 @@ const CakeInquiryForm = () => {
                                 ))}
                             </div>
                             {wedding && (
-                                <p className="pt-1 font-serif italic text-lg text-brand-tobacco">
+                                <p className="pt-1 font-serif italic text-lg text-brand-tobacco-deep">
                                     Congratulations! Wedding cakes need at least 6 weeks&apos; notice, and I deliver and set
                                     up at your venue.
                                 </p>
@@ -253,7 +253,7 @@ const CakeInquiryForm = () => {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             disabled={status === "sending"}
                         >
                             {status === "sending" ? "Sending..." : "Send my request"}

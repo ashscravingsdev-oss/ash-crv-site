@@ -94,7 +94,7 @@ const CustomItem = ({ token }) => {
                 <p className="text-muted-foreground">
                     This link may have been mistyped. Message me and I&apos;ll send it again!
                 </p>
-                <Link href="/contact" className="inline-block underline text-brand-tobacco">Contact me →</Link>
+                <Link href="/contact" className="inline-block underline text-brand-tobacco-deep">Contact me →</Link>
             </section>
         )
     }
@@ -136,7 +136,7 @@ const CustomItem = ({ token }) => {
                     {/* Details */}
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                            <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                                 Made just for you
                             </p>
@@ -148,7 +148,7 @@ const CustomItem = ({ token }) => {
 
                         {item.description && (
                             <div className="rounded-2xl border border-border bg-card p-5">
-                                <p className="font-serif italic text-lg text-brand-tobacco mb-2">The details</p>
+                                <p className="font-serif italic text-lg text-brand-tobacco-deep mb-2">The details</p>
                                 <p className="text-foreground/85 leading-relaxed whitespace-pre-line">{item.description}</p>
                             </div>
                         )}
@@ -208,7 +208,7 @@ const CustomItem = ({ token }) => {
                                         type="button"
                                         onClick={handleOrder}
                                         disabled={adding}
-                                        className="inline-flex w-full items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors disabled:opacity-50"
+                                        className="inline-flex w-full items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors disabled:opacity-50"
                                     >
                                         {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : inCart ? <>In your cart <Check className="h-4 w-4" /> Check out →</> : <>Order mine <span aria-hidden="true">→</span></>}
                                     </button>
@@ -234,7 +234,7 @@ const CustomItem = ({ token }) => {
             {/* Explore: the link is a way in to the rest of the site */}
             <section className="bg-muted">
                 <div className="container mx-auto px-4 py-16 md:py-20">
-                    <p className="text-center mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="text-center mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         While you&apos;re here
                     </p>
@@ -248,10 +248,10 @@ const CustomItem = ({ token }) => {
                                 href={e.href}
                                 className="group bg-background rounded-2xl p-6 border border-transparent hover:border-brand-tobacco transition-colors"
                             >
-                                <p className="font-serif italic text-base text-brand-tobacco">{e.eyebrow}</p>
+                                <p className="font-serif italic text-base text-brand-tobacco-deep">{e.eyebrow}</p>
                                 <p className="font-serif text-2xl font-semibold text-brand-espresso mt-1">{e.title}</p>
                                 <p className="text-sm text-muted-foreground mt-2">{e.text}</p>
-                                <p className="font-serif italic text-lg text-brand-tobacco mt-4 group-hover:underline underline-offset-4">
+                                <p className="font-serif italic text-lg text-brand-tobacco-deep mt-4 group-hover:underline underline-offset-4">
                                     Take a look →
                                 </p>
                             </Link>

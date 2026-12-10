@@ -75,7 +75,7 @@ const DessertCard = ({ group, highlight }) => {
                 <h3 className="font-serif text-2xl md:text-[1.7rem] leading-tight text-brand-espresso">{group.name}</h3>
                 <p className="text-right shrink-0">
                     <span className="font-serif text-xl text-brand-espresso">{priceRange(group.items)}</span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{whole ? "each" : "a dozen"}</span>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{whole ? "each" : "a dozen"}</span>
                 </p>
             </div>
             <FlavorList items={group.items} className="mt-2 text-sm flex-1" />
@@ -195,7 +195,7 @@ const DessertGrid = () => {
             <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center space-y-3">
                 <p className="font-serif text-2xl text-brand-espresso">My dessert menu is almost ready!</p>
                 <p className="text-muted-foreground">In the meantime, tell me what you&apos;d like and I&apos;ll send you a quote.</p>
-                <Link href="/custom-cakes#request" className="inline-block underline font-medium text-brand-tobacco">
+                <Link href="/custom-cakes#request" className="inline-block underline font-medium text-brand-tobacco-deep">
                     Request desserts →
                 </Link>
             </div>
@@ -213,10 +213,10 @@ const DessertGrid = () => {
             {lines.length > 0 && (
                 <div className="rounded-2xl bg-muted px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <p className="text-sm text-foreground/85">
-                        <span className="font-serif italic text-base text-brand-tobacco mr-2">In your cart</span>
+                        <span className="font-serif italic text-base text-brand-tobacco-deep mr-2">In your cart</span>
                         {lines.map((l) => `${l.quantity}${l.product?.min_quantity > 1 ? " dozen" : " ×"} ${l.product?.name}`).join(" · ")}
                     </p>
-                    <Link href="/cart" className="shrink-0 font-serif italic text-lg text-brand-tobacco underline underline-offset-4">
+                    <Link href="/cart" className="shrink-0 font-serif italic text-lg text-brand-tobacco-deep underline underline-offset-4">
                         Checkout →
                     </Link>
                 </div>

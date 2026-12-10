@@ -122,7 +122,7 @@ const InquiryForm = () => {
         <div className="max-w-3xl mx-auto">
             <Card className="rounded-2xl">
                 <CardHeader className="space-y-2">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         Plan your event
                     </p>
@@ -282,7 +282,7 @@ const InquiryForm = () => {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             disabled={status === "sending"}
                         >
                             {status === "sending" ? "Sending..." : "Send my request"}

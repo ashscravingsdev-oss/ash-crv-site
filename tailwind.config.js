@@ -18,6 +18,8 @@ module.exports = {
 					sand: '#EFE4D2',
 					latte: '#E4D5BE',
 					tobacco: '#9C7A54',
+					// Small text in tobacco (labels, links): the same brown a shade deeper so it's easy to read
+					'tobacco-deep': '#7E5F3E',
 					mocha: '#6B4A33',
 					heading: '#5C3D28',
 					espresso: '#2B1C14',

@@ -65,8 +65,8 @@ function OrderConfirmationContent() {
         <SEO title="Order Confirmation - Ash's Cravings" description="Confirming your order..." />
         <Navigation />
         <div className="container mx-auto px-4 py-24 text-center">
-          <Loader2 className="h-8 w-8 text-brand-tobacco mx-auto mb-4 animate-spin" />
-          <p className="font-serif italic text-xl text-brand-tobacco">Loading your order…</p>
+          <Loader2 className="h-8 w-8 text-brand-tobacco-deep mx-auto mb-4 animate-spin" />
+          <p className="font-serif italic text-xl text-brand-tobacco-deep">Loading your order…</p>
         </div>
         <Footer />
       </div>
@@ -80,7 +80,7 @@ function OrderConfirmationContent() {
         <SEO title="Order Confirmation - Ash's Cravings" description="Order confirmation" />
         <Navigation />
         <section className="container mx-auto px-4 py-16 md:py-24 text-center max-w-xl space-y-4">
-          <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+          <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
             Your order
           </p>
@@ -135,7 +135,7 @@ function OrderConfirmationContent() {
           {/* Thank you + what happens next */}
           <div className="space-y-6">
             <div className="space-y-3">
-              <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+              <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                 Order #{order_number || orderId}
               </p>
@@ -150,7 +150,7 @@ function OrderConfirmationContent() {
             <ol className="border-t border-border">
               {steps.map((s, i) => (
                 <li key={s.title} className="flex gap-5 py-4 border-b border-border">
-                  <span className="font-mono text-xs tracking-[0.14em] text-brand-tobacco pt-1">0{i + 1}</span>
+                  <span className="font-mono text-xs tracking-[0.14em] text-brand-tobacco-deep pt-1">0{i + 1}</span>
                   <div>
                     <p className="font-serif text-2xl font-semibold leading-tight text-brand-espresso">{s.title}</p>
                     <p className="text-muted-foreground mt-0.5">{s.text}</p>
@@ -167,7 +167,7 @@ function OrderConfirmationContent() {
 
           {/* Receipt */}
           <div className="rounded-[18px] bg-muted p-6 md:p-8">
-            <p className="font-serif italic text-xl text-brand-tobacco mb-4">Your order</p>
+            <p className="font-serif italic text-xl text-brand-tobacco-deep mb-4">Your order</p>
             {items.length > 0 && (
               <ul className="space-y-2.5 pb-4 border-b border-dashed border-brand-tobacco/30">
                 {items.map((it) => (
@@ -206,7 +206,7 @@ function OrderConfirmationContent() {
             )}
 
             <div className="mt-6 pt-5 border-t border-border/70 space-y-1 text-sm">
-              <p className="font-serif italic text-base text-brand-tobacco">
+              <p className="font-serif italic text-base text-brand-tobacco-deep">
                 {pickup ? "Pickup in Eastvale" : "Delivering to"}
               </p>
               <p className="text-foreground/85">
@@ -237,9 +237,9 @@ function OrderConfirmationContent() {
 }
 
 const primaryBtn =
-  "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors";
+  "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors";
 const outlineBtn =
-  "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors";
+  "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors";
 
 function Row({ label, value, strong = false }) {
   return (
@@ -261,8 +261,8 @@ export default function OrderConfirmationPage() {
           <SEO title="Order Confirmation - Ash's Cravings" description="Confirming your order..." />
           <Navigation />
           <div className="container mx-auto px-4 py-24 text-center">
-            <Loader2 className="h-8 w-8 text-brand-tobacco mx-auto mb-4 animate-spin" />
-            <p className="font-serif italic text-xl text-brand-tobacco">Loading your order…</p>
+            <Loader2 className="h-8 w-8 text-brand-tobacco-deep mx-auto mb-4 animate-spin" />
+            <p className="font-serif italic text-xl text-brand-tobacco-deep">Loading your order…</p>
           </div>
           <Footer />
         </div>

@@ -2,11 +2,11 @@
 
 import React, { useEffect, useState } from 'react'
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
-import { Minus, Plus, ShoppingCart, Heart, LoaderCircle, Check, ShoppingBag } from "lucide-react"
+import { Minus, Plus, ShoppingCart, LoaderCircle, Check, ShoppingBag } from "lucide-react"
+import SuggestionList, { pickSuggestions } from "@/components/shared/suggestion-list"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { isMenuProduct } from "@/lib/special-orders"
@@ -179,7 +179,7 @@ const Product = ({ slug }) => {
     }
 
     const relatedProducts = products
-        ? products.filter(p => p.id !== product?.id && isMenuProduct(p) && !isTreat(p)).slice(0, 3)
+        ? products.filter(p => p.id !== product?.id && p.is_active && isMenuProduct(p) && !isTreat(p))
         : []
 
     if (productLoading) {
@@ -293,7 +293,7 @@ const Product = ({ slug }) => {
                         {/* Quantity and Price */}
                         <div className="space-y-4">
                             <div className="flex items-center gap-4">
-                                <span className="font-semibold">Quantity:</span>
+                                <span className="font-medium">Quantity</span>
                                 <div className="flex items-center border border-border rounded-lg">
                                     <Button
                                         variant="ghost"
@@ -324,29 +324,29 @@ const Product = ({ slug }) => {
                                 )}
                             </div>
 
-                            {/* Price Breakdown */}
-                            <div className="bg-muted/30 rounded-lg p-4 space-y-2">
-                                <div className="flex justify-between text-sm">
-                                    <span>Base Price ({product.name})</span>
-                                    <span>${(product.price * quantity).toFixed(2)}</span>
-                                </div>
-
-                                {selectedAddons.map(addonId => {
-                                    const addon = product.addons?.find(a => a.id === addonId)
-                                    if (!addon) return null
-                                    return (
-                                        <div key={addonId} className="flex justify-between text-sm text-muted-foreground">
-                                            <span className="pl-4">+ {addon.name} (x{quantity})</span>
-                                            <span>+${(addon.price * quantity).toFixed(2)}</span>
+                            {/* Price: the breakdown only shows when add-ons are picked */}
+                            <div className="space-y-1.5">
+                                {selectedAddons.length > 0 && (
+                                    <>
+                                        <div className="flex justify-between text-sm text-muted-foreground">
+                                            <span>{product.name} × {quantity}</span>
+                                            <span>${(product.price * quantity).toFixed(2)}</span>
                                         </div>
-                                    )
-                                })}
-
-                                <Separator className="my-2" />
-
-                                <div className="flex items-center justify-between text-2xl font-bold">
-                                    <span>Total:</span>
-                                    <span className="text-primary">${getTotalPrice()}</span>
+                                        {selectedAddons.map(addonId => {
+                                            const addon = product.addons?.find(a => a.id === addonId)
+                                            if (!addon) return null
+                                            return (
+                                                <div key={addonId} className="flex justify-between text-sm text-muted-foreground">
+                                                    <span>+ {addon.name} × {quantity}</span>
+                                                    <span>+${(addon.price * quantity).toFixed(2)}</span>
+                                                </div>
+                                            )
+                                        })}
+                                    </>
+                                )}
+                                <div className="flex items-baseline justify-between font-serif text-brand-espresso">
+                                    <span className="text-2xl font-medium">Total</span>
+                                    <span className="text-3xl font-medium">${getTotalPrice()}</span>
                                 </div>
                             </div>
 
@@ -359,7 +359,7 @@ const Product = ({ slug }) => {
                                     <Button
                                         size="lg"
                                         className={`
-                        w-full relative
+                        w-full relative h-12 font-mono text-[13px] uppercase tracking-[0.12em]
                          ${showSuccess ? 'bg-green-600 hover:bg-green-700' : ''}
                          `}
                                         onClick={isInCart ? handleUpdateCart : handleAddToCart}
@@ -388,52 +388,8 @@ const Product = ({ slug }) => {
                                         )}
                                     </Button>
                                 </motion.div>
-                                <Button
-                                    size="lg"
-                                    variant="outline"
-                                    disabled={isAdding}
-                                >
-                                    <Heart className={`h-5 w-5 ${false ? 'fill-red-500 text-red-500' : ''}`} />
-                                </Button>
                             </div>
 
-                            {/* Quick Actions */}
-                            {!isInCart && (
-                                <div className="flex gap-2 pt-2">
-                                    {[1, 2, 3].map((qty) => (
-                                        <Button
-                                            key={qty}
-                                            variant="outline"
-                                            size="sm"
-                                            className="flex-1"
-                                            onClick={async () => {
-                                                setQuantity(qty)
-                                                if (cart?.id) {
-                                                    setIsAdding(true)
-                                                    try {
-                                                        await dispatch(addToCart({
-                                                            cart_id: cart.id,
-                                                            product_id: product.id,
-                                                            addon_ids: selectedAddons,
-                                                            quantity: qty
-                                                        })).unwrap()
-                                                        toast.success(`${qty} × ${product.name} added!`)
-                                                        setShowSuccess(true)
-                                                        setTimeout(() => setShowSuccess(false), 2000)
-                                                    } catch (error) {
-                                                        toast.error(error?.message)
-                                                    } finally {
-                                                        setIsAdding(false)
-                                                    }
-                                                }
-                                            }}
-                                            disabled={isAdding}
-                                        >
-                                            {qty}
-                                        </Button>
-                                    ))}
-                                </div>
-                            )}
                         </div>
                     </div>
                 </div>
@@ -444,36 +400,8 @@ const Product = ({ slug }) => {
                 {/* Ingredients & Allergens */}
                 <ProductNutrition product={product} />
 
-                {/* Related Products - Static for now */}
-                <div className="mt-16">
-                    <h2 className="text-3xl font-bold mb-8">You might also like</h2>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {relatedProducts.map((relatedProduct) => (
-                            <Link key={relatedProduct.id} href={`/menu/${relatedProduct.slug}`}>
-                                <Card className="overflow-hidden hover:shadow-lg transition-shadow group h-full">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img
-                                            src={relatedProduct.image_url || "/placeholder.svg"}
-                                            alt={relatedProduct.name}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                        />
-                                    </div>
-                                    <CardContent className="p-6 flex flex-col">
-                                        <h3 className="text-xl font-semibold mb-2">{relatedProduct.name}</h3>
-                                        <div className="mt-auto flex items-center justify-between">
-                                            <span className="text-2xl font-bold">
-                                                ${parseFloat(relatedProduct.price).toFixed(2)}
-                                            </span>
-                                            <Button variant="outline" size="sm">
-                                                View Details
-                                            </Button>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
+                {/* Other things from the menu */}
+                <SuggestionList products={pickSuggestions(relatedProducts, 4)} className="mt-12 mb-4" />
             </div >
         </>
     )

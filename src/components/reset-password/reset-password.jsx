@@ -159,7 +159,7 @@ function ResetPasswordContent() {
                         </p>
                         <Button
                             onClick={() => router.push("/login")}
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             size="lg"
                         >
                             Sign in
@@ -275,7 +275,7 @@ function ResetPasswordContent() {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             disabled={isLoading}
                         >
                             {isLoading ? "Saving..." : "Save my new password"}

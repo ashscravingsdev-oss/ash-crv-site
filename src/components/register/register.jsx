@@ -314,7 +314,7 @@ const Register = () => {
                                     {errors.password.message}
                                 </p>
                             )}
-                            <div className="text-xs text-gray-500 mt-1 space-y-1">
+                            <div className="text-[13px] text-muted-foreground mt-1 space-y-1">
                                 <p className={password?.length >= 8 ? "text-green-600" : ""}>• At least 8 characters</p>
                                 <p className={/[A-Z]/.test(password) ? "text-green-600" : ""}>• One uppercase letter</p>
                                 <p className={/[0-9]/.test(password) ? "text-green-600" : ""}>• One number</p>
@@ -389,7 +389,7 @@ const Register = () => {
                         <Button
                             type="submit"
                             size="lg"
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             disabled={signupLoading}
                         >
                             {signupLoading ? "Creating your account..." : "Create my account"}

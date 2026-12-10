@@ -49,7 +49,7 @@ const ContactForm = () => {
                     <button
                         type="button"
                         onClick={() => setStatus("idle")}
-                        className="mt-2 font-serif italic text-lg text-brand-tobacco border-b border-dashed border-brand-tobacco"
+                        className="mt-2 font-serif italic text-lg text-brand-tobacco-deep border-b border-dashed border-brand-tobacco"
                     >
                         Send another message
                     </button>
@@ -107,7 +107,7 @@ const ContactForm = () => {
                     <button
                         type="submit"
                         disabled={status === "sending"}
-                        className="inline-flex w-full items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors disabled:opacity-70"
+                        className="inline-flex w-full items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors disabled:opacity-70"
                     >
                         {status === "sending" ? (
                             <>

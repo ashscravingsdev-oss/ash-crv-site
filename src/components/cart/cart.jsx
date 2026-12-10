@@ -1,5 +1,6 @@
 "use client"
 
+import SuggestionList, { pickSuggestions } from "@/components/shared/suggestion-list"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -202,9 +203,9 @@ const Cart = () => {
                                     transition={{ duration: 0.2 }}
                                 >
                                     <Card>
-                                        <CardContent className="p-6">
-                                            <div className="flex gap-4">
-                                                <div className="w-24 h-24 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+                                        <CardContent className="p-4 sm:p-6">
+                                            <div className="flex gap-3 sm:gap-4">
+                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-muted flex-shrink-0">
                                                     <img
                                                         src={item.product?.image_url || item.bundle?.image_url || "/placeholder.svg"}
                                                         alt={item.product?.name || item.bundle?.name}
@@ -214,7 +215,7 @@ const Cart = () => {
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex justify-between gap-4 mb-2">
                                                         <div>
-                                                            <h3 className="font-semibold text-lg">
+                                                            <h3 className="font-serif text-xl font-medium leading-snug text-brand-espresso">
                                                                 {item.product?.name || item.bundle?.name}
                                                             </h3>
                                                             {item.product ? (
@@ -283,7 +284,7 @@ const Cart = () => {
                                                                 <Plus className="h-4 w-4" />
                                                             </Button>
                                                         </div>
-                                                        <span className="text-xl font-bold">
+                                                        <span className="font-serif text-xl font-medium text-brand-espresso">
                                                             ${itemTotal.toFixed(2)}
                                                         </span>
                                                     </div>
@@ -296,44 +297,16 @@ const Cart = () => {
                         })}
                     </AnimatePresence>
 
-                    {/* Upsell Suggestions (meal prep only; desserts check out on their own) */}
+                    {/* Suggestions (meal prep only; desserts check out on their own) */}
                     {!cartIsSpecial(items) && (
-                    <Card className="bg-muted border-none">
-                        <CardContent className="p-6">
-                            <h3 className="font-semibold mb-4">You might also like</h3>
-                            <div className="grid grid-cols-2 gap-4">
-                                {products
-                                    ?.filter(p => p.is_active && isMenuProduct(p) && !isTreat(p) && !items.some(item => item.product_id === p.id))
-                                    .slice(0, 4)
-                                    .map((product) => (
-                                        <Link
-                                            key={product.id}
-                                            href={`/menu/${product.slug}`}
-                                            className="flex gap-3 items-center group p-2 rounded-xl hover:bg-background/50 transition-colors"
-                                        >
-                                            <div className="w-16 h-16 rounded-lg overflow-hidden bg-background flex-shrink-0">
-                                                <img
-                                                    src={product.image_url || "/placeholder.svg"}
-                                                    alt={product.name}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <p className="font-medium text-sm group-hover:underline">
-                                                    {product.name}
-                                                </p>
-                                                <p className="text-sm text-muted-foreground">
-                                                    ${parseFloat(product.price).toFixed(2)}
-                                                </p>
-                                            </div>
-                                            <Button size="sm" variant="outline" className="flex-shrink-0">
-                                                View
-                                            </Button>
-                                        </Link>
-                                    ))}
-                            </div>
-                        </CardContent>
-                    </Card>
+                        <SuggestionList
+                            tone="muted"
+                            className="rounded-2xl bg-muted p-4 sm:p-6"
+                            products={pickSuggestions(
+                                products?.filter((p) => p.is_active && isMenuProduct(p) && !isTreat(p) && !items.some((item) => item.product_id === p.id)),
+                                4
+                            )}
+                        />
                     )}
                 </div>
 
@@ -341,7 +314,7 @@ const Cart = () => {
                 <div className="lg:col-span-1">
                     <Card className="sticky top-24 lg:top-32">
                         <CardContent className="p-6 space-y-4">
-                            <h3 className="text-xl font-bold">Order Summary</h3>
+                            <h3 className="font-serif text-2xl font-medium text-brand-heading">Order summary</h3>
 
                             <Separator />
 
@@ -421,7 +394,7 @@ const Cart = () => {
 
                             <Separator />
 
-                            <div className="flex justify-between text-lg font-bold">
+                            <div className="flex items-baseline justify-between font-serif text-2xl font-medium text-brand-espresso">
                                 <span>Total</span>
                                 <span>${total.toFixed(2)}</span>
                             </div>

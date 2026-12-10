@@ -53,7 +53,7 @@ const Option = ({ option, product }) => {
                 <h3 className="font-serif text-2xl md:text-[1.7rem] leading-tight text-brand-espresso">{option.title}</h3>
                 <p className="font-serif text-2xl text-brand-espresso">{money(product.price)}</p>
             </div>
-            <p className="mt-0.5 font-serif italic text-base text-brand-tobacco">{option.note}</p>
+            <p className="mt-0.5 font-serif italic text-base text-brand-tobacco-deep">{option.note}</p>
             <div className="mt-5 flex items-center gap-3">
                 <div className="inline-flex items-center rounded-lg border border-border bg-background">
                     <button
@@ -107,7 +107,7 @@ const monthName = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", 
 const ChristmasDays = ({ days, leftFor }) => (
     <div className="max-w-md">
         <div className="flex items-center gap-3">
-            <p className="font-serif italic text-xl text-brand-tobacco">Christmas days</p>
+            <p className="font-serif italic text-xl text-brand-tobacco-deep">Christmas days</p>
             <span aria-hidden="true" className="h-px flex-1 bg-brand-tobacco/30" />
         </div>
         <ul aria-label="Christmas cake days" className="mt-1">
@@ -125,7 +125,7 @@ const ChristmasDays = ({ days, leftFor }) => (
                                 {weekday(d.date)}
                                 <em className="italic text-brand-tobacco">, {monthName(d.date)}</em>
                             </span>
-                            <span className={`text-[14.5px] ${urgent ? "font-medium text-brand-tobacco" : "text-foreground/70"}`}>
+                            <span className={`text-[14.5px] ${urgent ? "font-medium text-brand-tobacco-deep" : "text-foreground/70"}`}>
                                 {left === 0 ? "All spoken for" : urgent ? `Only ${left} left!` : `Order by ${shortDate(d.closes)}`}
                             </span>
                         </span>
@@ -170,7 +170,7 @@ const Christmas = () => {
                     transition={{ duration: 0.25 }}
                     className="space-y-5"
                 >
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         This season only
                     </p>
@@ -192,7 +192,7 @@ const Christmas = () => {
                             <p className="font-serif text-2xl text-brand-espresso">Christmas orders are closed</p>
                             <p className="text-muted-foreground">
                                 Thank you for all the love this season! Craving something sweet?{" "}
-                                <Link href="/custom-cakes" className="underline font-medium text-brand-tobacco">
+                                <Link href="/custom-cakes" className="underline font-medium text-brand-tobacco-deep">
                                     See my cakes &amp; desserts
                                 </Link>
                                 .
@@ -214,7 +214,7 @@ const Christmas = () => {
                             <p className="font-serif text-2xl text-brand-espresso">Booking opens very soon!</p>
                             <p className="text-muted-foreground">
                                 Want to save yours now?{" "}
-                                <Link href="/custom-cakes#request" className="underline font-medium text-brand-tobacco">
+                                <Link href="/custom-cakes#request" className="underline font-medium text-brand-tobacco-deep">
                                     Send me a request
                                 </Link>
                                 .

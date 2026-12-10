@@ -63,7 +63,7 @@ const SizeRow = ({ board }) => {
                     onClick={add}
                     disabled={adding}
                     aria-label={`Add a ${size.toLowerCase()} charcuterie board to your cart`}
-                    className="inline-flex items-center justify-center gap-2 h-10 min-w-[4.75rem] px-4 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 h-10 min-w-[4.75rem] px-4 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 disabled:opacity-60 transition-colors"
                 >
                     {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : added ? <Check className="h-4 w-4" /> : "Add"}
                 </button>
@@ -93,7 +93,7 @@ const CharcuterieBoards = () => {
 
     const words = (
         <div className="space-y-3 max-w-3xl">
-            <p className="font-serif italic text-lg md:text-xl text-brand-tobacco">
+            <p className="font-serif italic text-lg md:text-xl text-brand-tobacco-deep">
                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                 Order online
             </p>
@@ -112,7 +112,7 @@ const CharcuterieBoards = () => {
             <p>
                 <a
                     href="#request-a-quote"
-                    className="font-serif italic text-base text-brand-tobacco hover:text-brand-espresso transition-colors"
+                    className="font-serif italic text-base text-brand-tobacco-deep hover:text-brand-espresso transition-colors"
                 >
                     Feeding a bigger crowd? Ask me about a grazing&nbsp;spread&nbsp;<span aria-hidden="true">→</span>
                 </a>

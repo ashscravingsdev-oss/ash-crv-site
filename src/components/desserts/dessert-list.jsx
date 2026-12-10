@@ -26,7 +26,7 @@ const DessertList = () => {
                         >
                             <span className="flex items-baseline justify-between gap-4">
                                 <span className="font-serif text-2xl md:text-[1.7rem] leading-tight text-brand-espresso">{g.name}</span>
-                                <span className="shrink-0 text-sm text-brand-tobacco md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
+                                <span className="shrink-0 text-sm text-brand-tobacco-deep md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
                                     Order <span aria-hidden="true">→</span>
                                 </span>
                             </span>
@@ -39,13 +39,13 @@ const DessertList = () => {
             <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                     href="/menu?tab=desserts"
-                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                 >
                     See prices &amp; order <span aria-hidden="true">→</span>
                 </Link>
                 <a
                     href="#request"
-                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                 >
                     Plan a dessert table <span aria-hidden="true">→</span>
                 </a>

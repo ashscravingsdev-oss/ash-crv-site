@@ -1,8 +1,5 @@
 
 import React from 'react'
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { Flame, Drumstick } from "lucide-react"
 
 const ProductInfo = ({ product }) => {
     const n = product.nutrition_info || {}
@@ -13,56 +10,37 @@ const ProductInfo = ({ product }) => {
         <>
             <div>
                 {product.category?.name && (
-                    <Badge variant="secondary" className="mb-3">
+                    <p className="mb-2 font-serif italic text-lg text-brand-tobacco-deep">
+                        <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         {product.category.name}
-                    </Badge>
+                    </p>
                 )}
-                <h1 className="text-4xl font-semibold mb-4 text-balance">{product.name}</h1>
+                <h1 className="font-serif text-4xl font-medium mb-3 text-balance text-brand-heading">{product.name}</h1>
                 <p className="text-lg text-muted-foreground leading-relaxed">{product.description}</p>
             </div>
 
             {hasNutrition && (
-                <>
-                    <div className="flex items-center gap-4 text-sm">
-                        <div className="flex items-center gap-2">
-                            <Flame className="h-4 w-4 text-primary" />
-                            <span>{n.calories} cal</span>
-                        </div>
-                        {Number(n.protein) > 0 && (
-                            <div className="flex items-center gap-2">
-                                <Drumstick className="h-4 w-4 text-primary" />
-                                <span>{n.protein}g protein</span>
+                <div>
+                    <p className="font-serif italic text-lg text-brand-tobacco-deep">
+                        <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
+                        Per serving
+                    </p>
+                    <dl className="mt-3 grid grid-cols-4 border-y border-border">
+                        {[
+                            ["Calories", n.calories],
+                            ["Protein", `${n.protein ?? 0}g`],
+                            ["Carbs", `${n.carbs ?? 0}g`],
+                            ["Fat", `${n.fat ?? 0}g`],
+                        ].map(([label, value], i) => (
+                            <div key={label} className={`py-3 text-center ${i ? "border-l border-border" : ""}`}>
+                                <dd className="font-serif text-2xl text-brand-espresso">{value}</dd>
+                                <dt className="text-[13px] text-muted-foreground">{label}</dt>
                             </div>
-                        )}
-                    </div>
-
-                    <Separator />
-
-                    <div>
-                        <h3 className="font-semibold mb-3">Nutritional Information</h3>
-                        <div className="grid grid-cols-4 gap-4">
-                            <div className="text-center p-3 bg-muted rounded-lg">
-                                <p className="text-2xl font-bold">{n.calories}</p>
-                                <p className="text-sm text-muted-foreground">Calories</p>
-                            </div>
-                            <div className="text-center p-3 bg-muted rounded-lg">
-                                <p className="text-2xl font-bold">{n.protein ?? 0}g</p>
-                                <p className="text-sm text-muted-foreground">Protein</p>
-                            </div>
-                            <div className="text-center p-3 bg-muted rounded-lg">
-                                <p className="text-2xl font-bold">{n.carbs ?? 0}g</p>
-                                <p className="text-sm text-muted-foreground">Carbs</p>
-                            </div>
-                            <div className="text-center p-3 bg-muted rounded-lg">
-                                <p className="text-2xl font-bold">{n.fat ?? 0}g</p>
-                                <p className="text-sm text-muted-foreground">Fat</p>
-                            </div>
-                        </div>
-                    </div>
-                </>
+                        ))}
+                    </dl>
+                </div>
             )}
 
-            <Separator />
         </>
     )
 }

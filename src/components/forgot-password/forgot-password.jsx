@@ -136,7 +136,7 @@ function ForgotPassword() {
                             <Button
                                 type="submit"
                                 size="lg"
-                                className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                                className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                                 disabled={isLoading}
                             >
                                 {isLoading ? "Sending..." : "Send my code"}
