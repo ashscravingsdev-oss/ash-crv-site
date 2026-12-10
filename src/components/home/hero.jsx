@@ -18,7 +18,7 @@ const HeroSection = ({ meals = [] }) => {
                 >
                     <motion.p
                         variants={fadeUp}
-                        className="font-serif italic text-xl md:text-2xl text-brand-tobacco"
+                        className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"
                     >
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         Fresh meal prep, delivered weekly
@@ -48,13 +48,13 @@ const HeroSection = ({ meals = [] }) => {
                     <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-2">
                         <Link
                             href="/menu"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                         >
                             Order meal prep <span aria-hidden="true">→</span>
                         </Link>
                         <Link
                             href="/custom-cakes"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                         >
                             Request a cake <span aria-hidden="true">→</span>
                         </Link>
@@ -82,7 +82,7 @@ const HeroSection = ({ meals = [] }) => {
                     >
                         <SpotImg spot="home.christmas" px={200} alt="" className="w-[68px] h-[68px] rounded-lg object-cover shrink-0" />
                         <span className="flex flex-col">
-                            <span className="font-serif italic text-base text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.6em] align-[0.15em] mr-1.5">■</span>New this season</span>
+                            <span className="font-serif italic text-base text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.6em] align-[0.15em] mr-1.5">■</span>New this season</span>
                             <span className="font-serif text-xl font-semibold leading-tight text-brand-espresso">Christmas Mini Cakes</span>
                             <span className="text-sm font-medium text-brand-espresso border-b border-dashed border-brand-tobacco self-start">Order yours →</span>
                         </span>

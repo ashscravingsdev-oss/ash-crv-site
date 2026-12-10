@@ -7,7 +7,7 @@ const SweetCravings = ({ treats = [], className = "" }) => {
     return (
         <section aria-labelledby="sweet-cravings-heading" className={className}>
             <div className="mb-6">
-                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     Always on the menu
                 </p>

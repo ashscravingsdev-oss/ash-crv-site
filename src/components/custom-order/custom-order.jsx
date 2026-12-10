@@ -32,7 +32,7 @@ const Notice = ({ title, children }) => (
 const ContactLink = ({ children = "Contact me →", inline = false }) => (
     <Link
         href="/contact"
-        className={`${inline ? "inline-block py-3 -my-3" : "inline-flex min-h-11 items-center"} underline underline-offset-4 text-brand-tobacco`}
+        className={`${inline ? "inline-block py-3 -my-3" : "inline-flex min-h-11 items-center"} underline underline-offset-4 text-brand-tobacco-deep`}
     >
         {children}
     </Link>
@@ -278,22 +278,22 @@ const CustomOrder = ({ token }) => {
                     <CardContent className="space-y-5">
                         <ul className="space-y-2.5 text-sm">
                             <li className="flex items-center gap-3">
-                                <CalendarDays className="h-4 w-4 shrink-0 text-brand-tobacco" aria-hidden="true" />
+                                <CalendarDays className="h-4 w-4 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
                                 <span className="font-medium">{date}</span>
                             </li>
                             <li className="flex items-center gap-3">
-                                <Clock className="h-4 w-4 shrink-0 text-brand-tobacco" aria-hidden="true" />
+                                <Clock className="h-4 w-4 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
                                 <span>{prettySlot(order.delivery_time_slot)}</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 {delivery ? (
                                     <>
-                                        <Truck className="h-4 w-4 mt-0.5 shrink-0 text-brand-tobacco" aria-hidden="true" />
+                                        <Truck className="h-4 w-4 mt-0.5 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
                                         <span>Delivery to your door</span>
                                     </>
                                 ) : (
                                     <>
-                                        <Store className="h-4 w-4 mt-0.5 shrink-0 text-brand-tobacco" aria-hidden="true" />
+                                        <Store className="h-4 w-4 mt-0.5 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
                                         <span>
                                             Pickup in Eastvale
                                             <span className="block text-muted-foreground">I&apos;ll text you the address</span>
@@ -326,7 +326,7 @@ const CustomOrder = ({ token }) => {
                                             {item.quantity} × {money(item.unit_price)}
                                         </p>
                                         {item.description && (
-                                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground whitespace-pre-line break-words">
+                                            <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground whitespace-pre-line break-words">
                                                 {item.description}
                                             </p>
                                         )}
@@ -374,7 +374,7 @@ const CustomOrder = ({ token }) => {
                                     <span>Charged on {date}</span>
                                     <span>{money(order.balance_later)}</span>
                                 </div>
-                                <p className="pt-1 text-xs text-muted-foreground">
+                                <p className="pt-1 text-[13px] text-muted-foreground">
                                     The rest is charged to the same card on your date, so there&apos;s nothing else to do.
                                 </p>
                             </div>

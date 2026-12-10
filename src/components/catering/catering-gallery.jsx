@@ -22,7 +22,7 @@ const CateringGallery = () => {
             transition={{ duration: 0.35 }}
         >
             <div className="text-center mb-10">
-                <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     Past events
                 </p>
@@ -35,7 +35,7 @@ const CateringGallery = () => {
                 <button
                     type="button"
                     onClick={() => setViewing(0)}
-                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                 >
                     See all spreads
                 </button>

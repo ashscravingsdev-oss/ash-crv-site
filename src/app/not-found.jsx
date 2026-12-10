@@ -13,7 +13,7 @@ export default function NotFound() {
             <Navigation />
             <section className="container mx-auto px-4 py-20 md:py-32">
                 <div className="max-w-2xl mx-auto text-center space-y-4">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         Page not found
                     </p>
@@ -26,13 +26,13 @@ export default function NotFound() {
                     <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
                         <Link
                             href="/menu"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                         >
                             See the menu <span aria-hidden="true">→</span>
                         </Link>
                         <Link
                             href="/"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                         >
                             Go home
                         </Link>

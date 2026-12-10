@@ -71,14 +71,14 @@ const favorites = [
 // Each favorite's little link: drop it into the quote form, or go see the desserts
 const ItemLink = ({ f }) =>
     f.href ? (
-        <Link href={f.href} className="mt-2.5 inline-flex items-center gap-1.5 font-serif italic text-[17px] text-brand-tobacco hover:text-brand-espresso transition-colors">
+        <Link href={f.href} className="mt-2.5 inline-flex items-center gap-1.5 font-serif italic text-[17px] text-brand-tobacco-deep hover:text-brand-espresso transition-colors">
             See my desserts <span aria-hidden="true">→</span>
         </Link>
     ) : (
         <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("ash:want", { detail: f.name }))}
-            className="mt-2.5 inline-flex items-center gap-1.5 font-serif italic text-[17px] text-brand-tobacco hover:text-brand-espresso transition-colors"
+            className="mt-2.5 inline-flex items-center gap-1.5 font-serif italic text-[17px] text-brand-tobacco-deep hover:text-brand-espresso transition-colors"
         >
             Get a quote <span aria-hidden="true">→</span>
         </button>
@@ -125,7 +125,7 @@ const Catering = () => {
                         transition={{ duration: 0.25 }}
                         className="space-y-5"
                     >
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             Events &amp; private chef
                         </p>
@@ -139,13 +139,13 @@ const Catering = () => {
                         <div className="flex flex-col sm:flex-row gap-3 pt-2">
                             <a
                                 href="#request-a-quote"
-                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                             >
                                 Plan my event <span aria-hidden="true">→</span>
                             </a>
                             <a
                                 href="#private-chef"
-                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                             >
                                 Book a chef night <span aria-hidden="true">→</span>
                             </a>
@@ -171,7 +171,7 @@ const Catering = () => {
             <section className="bg-muted">
                 <div className="container mx-auto px-4 py-16 md:py-20">
                     <motion.div {...reveal} className="text-center mb-10 md:mb-12">
-                        <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                        <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             For every occasion
                         </p>
@@ -204,7 +204,7 @@ const Catering = () => {
             <section className="container mx-auto px-4 py-16 md:py-20">
                 <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
                     <motion.div {...reveal} className="space-y-4 lg:sticky lg:top-32 self-start">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             On the menu
                         </p>
@@ -239,7 +239,7 @@ const Catering = () => {
                         />
                     </div>
                     <div className="p-6 md:p-8 lg:px-10 flex flex-col justify-center space-y-3">
-                        <p className="font-serif italic text-lg md:text-xl text-brand-tobacco">
+                        <p className="font-serif italic text-lg md:text-xl text-brand-tobacco-deep">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             New · Private chef
                         </p>
@@ -251,13 +251,13 @@ const Catering = () => {
                             Date nights, birthdays, family dinners, a night in with the girls. Tell me what you&apos;re
                             craving and I&apos;ll build the menu around it.
                         </p>
-                        <p className="font-serif italic text-base md:text-lg text-brand-tobacco leading-relaxed">
+                        <p className="font-serif italic text-base md:text-lg text-brand-tobacco-deep leading-relaxed">
                             Up to 10 guests · I bring the groceries · I clean up after
                         </p>
                         <div className="pt-1">
                             <a
                                 href="#request-a-quote"
-                                className="inline-flex items-center justify-center gap-3 h-11 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-11 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                             >
                                 Book a chef night <span aria-hidden="true">→</span>
                             </a>

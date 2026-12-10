@@ -48,7 +48,7 @@ const About = () => {
             <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
                 <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-center">
                     <motion.div {...reveal} className="space-y-5">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>My story</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>My story</p>
                         <h1 className="font-serif font-semibold text-[3.25rem] leading-[0.98] sm:text-6xl lg:text-7xl text-brand-heading">
                             Hi, I&apos;m <em className="italic font-medium text-brand-tobacco">Ash</em>
                         </h1>
@@ -97,7 +97,7 @@ const About = () => {
                         </figcaption>
                     </motion.figure>
                     <motion.div {...reveal} className="order-1 md:order-2 max-w-xl space-y-6">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Where it all started</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Where it all started</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading text-balance">
                             In the kitchen with <em className="italic text-brand-tobacco">my grandmas</em>
                         </h2>
@@ -121,7 +121,7 @@ const About = () => {
             <section className="container mx-auto px-4">
                 <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center border-t border-brand-tobacco/20 py-14 md:py-20">
                     <motion.div {...reveal} className="max-w-xl space-y-6">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Culinary school</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Culinary school</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading">
                             Class of <em className="italic text-brand-tobacco">2024</em>
                         </h2>
@@ -145,7 +145,7 @@ const About = () => {
             <section className="container mx-auto px-4">
                 <motion.div {...reveal} className="border-t border-brand-tobacco/20 py-16 md:py-24">
                     <div className="max-w-2xl mx-auto text-center space-y-5">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>My why</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>My why</p>
                         <h2 className="font-serif font-medium text-4xl md:text-6xl text-brand-heading">
                             Made to <em className="italic text-brand-tobacco">nourish</em>
                         </h2>
@@ -173,7 +173,7 @@ const About = () => {
                         </figcaption>
                     </motion.figure>
                     <motion.div {...reveal} className="order-1 md:order-2 max-w-xl space-y-6">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Outside the kitchen</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Outside the kitchen</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading">
                             My <em className="italic text-brand-tobacco">little family</em>
                         </h2>
@@ -203,7 +203,7 @@ const About = () => {
             <section className="container mx-auto px-4">
                 <div className="border-t border-brand-tobacco/20 py-14 md:py-20">
                     <motion.div {...reveal} className="text-center space-y-3">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>More about me</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>More about me</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading">
                             Get to know <em className="italic text-brand-tobacco">Ash</em>
                         </h2>
@@ -213,7 +213,7 @@ const About = () => {
                             <details key={item.q} open={i === 0} className="group border-b border-brand-tobacco/20">
                                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-serif text-[1.45rem] md:text-[1.7rem] leading-tight text-brand-espresso [&::-webkit-details-marker]:hidden">
                                     {item.q}
-                                    <Plus aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-tobacco transition-transform duration-200 group-open:rotate-45" />
+                                    <Plus aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-tobacco-deep transition-transform duration-200 group-open:rotate-45" />
                                 </summary>
                                 <p className="-mt-1 pb-6 pr-8 text-lg leading-relaxed text-foreground/80">{item.a}</p>
                             </details>
@@ -231,17 +231,17 @@ const About = () => {
                     <p className="mt-4 mx-auto max-w-xl text-lg text-foreground/85 leading-relaxed">
                         No rice, extra veggies, extra protein, allergies? Just tell me, and I&apos;ll make it work.
                     </p>
-                    <p className="mt-5 font-serif italic text-2xl text-brand-tobacco">With love, Ash</p>
+                    <p className="mt-5 font-serif italic text-2xl text-brand-tobacco-deep">With love, Ash</p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center pt-8">
                         <Link
                             href="/menu"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                         >
                             Order meal prep <span aria-hidden="true">→</span>
                         </Link>
                         <Link
                             href="/custom-cakes"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                         >
                             Request a cake <span aria-hidden="true">→</span>
                         </Link>

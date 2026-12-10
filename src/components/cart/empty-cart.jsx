@@ -7,7 +7,7 @@ export default function EmptyCart() {
         <section className="container mx-auto px-4 pt-12 pb-4 md:pt-20">
             <div className="max-w-4xl mx-auto">
                 <div className="text-center space-y-3 mb-8 md:mb-10">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         Your cart
                     </p>

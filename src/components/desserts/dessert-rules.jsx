@@ -15,7 +15,7 @@ const RULES = [
 // cheesecakes={false} where the cheesecakes have their own card (Cakes & Desserts page)
 const DessertRules = ({ className = "", cheesecakes = true }) => (
     <div className={`rounded-2xl bg-brand-latte/35 px-5 py-4 ${className}`}>
-        <p className="font-serif italic text-lg text-brand-tobacco">Good to know</p>
+        <p className="font-serif italic text-lg text-brand-tobacco-deep">Good to know</p>
         <ul className="mt-1.5 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-[15px] leading-relaxed text-foreground/85">
             {RULES.filter((r) => cheesecakes || r !== CHEESECAKES).map((r) => (
                 <li key={r} className="flex gap-2.5">

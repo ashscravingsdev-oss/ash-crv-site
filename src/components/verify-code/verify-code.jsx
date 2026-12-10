@@ -159,7 +159,7 @@ function VerifyCodeContent() {
                         </p>
                         <Button
                             onClick={() => router.push("/account")}
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             size="lg"
                         >
                             Go to my account
@@ -247,7 +247,7 @@ function VerifyCodeContent() {
 
                         <Button
                             type="submit"
-                            className="w-full h-12 font-mono text-xs uppercase tracking-[0.18em]"
+                            className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             disabled={isLoading || isResending}
                         >
                             {isLoading ? "Verifying..." : "Verify my email"}

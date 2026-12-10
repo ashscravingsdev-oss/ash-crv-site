@@ -54,7 +54,7 @@ export function Footer({ flush = false }) {
 
           {/* Shop */}
           <div>
-            <h3 className="font-serif italic text-xl text-brand-tobacco mb-4">Shop</h3>
+            <h3 className="font-serif italic text-xl text-brand-tobacco-deep mb-4">Shop</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/menu" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -86,7 +86,7 @@ export function Footer({ flush = false }) {
 
           {/* About */}
           <div>
-            <h3 className="font-serif italic text-xl text-brand-tobacco mb-4">Ash&apos;s Cravings</h3>
+            <h3 className="font-serif italic text-xl text-brand-tobacco-deep mb-4">Ash&apos;s Cravings</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -108,7 +108,7 @@ export function Footer({ flush = false }) {
 
           {/* Your account */}
           <div>
-            <h3 className="font-serif italic text-xl text-brand-tobacco mb-4">Your account</h3>
+            <h3 className="font-serif italic text-xl text-brand-tobacco-deep mb-4">Your account</h3>
             <ul className="space-y-3">
               <li>
                 <Link

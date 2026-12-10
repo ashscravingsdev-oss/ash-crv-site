@@ -55,7 +55,7 @@ const Newsletter = ({ source = "home" }) => {
         <section className="bg-muted border-t border-border">
             <div className="container mx-auto px-4 py-16 md:py-20">
                 <div className="max-w-2xl mx-auto text-center space-y-4">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Join the list</p>
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Join the list</p>
                     <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading text-balance">
                         Be the <em className="italic text-brand-tobacco">first</em> to know
                     </h2>
@@ -97,7 +97,7 @@ const Newsletter = ({ source = "home" }) => {
                                 <button
                                     type="submit"
                                     disabled={state === "sending"}
-                                    className="h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors disabled:opacity-70"
+                                    className="h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors disabled:opacity-70"
                                 >
                                     {state === "sending" ? "Joining…" : "Join"}
                                 </button>

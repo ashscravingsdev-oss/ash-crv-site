@@ -103,7 +103,7 @@ const ProductItem = ({ product }) => {
                             transition={{ delay: 0.1 }}
                             className="flex items-center gap-2 mb-2"
                         >
-                            <span className="font-serif italic text-base text-brand-tobacco">
+                            <span className="font-serif italic text-base text-brand-tobacco-deep">
                                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.6em] align-[0.15em] mr-1.5">■</span>
                                 {product.category?.name || "Menu"}
                             </span>
@@ -162,7 +162,7 @@ const ProductItem = ({ product }) => {
                                         product.inventory?.stock_quantity === 0
                                     }
                                     className={`
-                                        relative min-w-[120px] font-mono text-xs uppercase tracking-[0.12em]
+                                        relative min-w-[120px] font-mono text-[13px] uppercase tracking-[0.1em]
                                         ${showSuccess ? 'bg-green-600 hover:bg-green-700' : ''}
                                         ${product.inventory?.stock_quantity === 0 ? 'opacity-50 cursor-not-allowed' : ''}
                                     `}

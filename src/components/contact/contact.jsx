@@ -19,7 +19,7 @@ const Contact = () => (
     <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-start">
             <motion.div initial="initial" animate="animate" variants={fadeUp} className="space-y-6 max-w-xl">
-                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     Contact
                 </p>
@@ -33,7 +33,7 @@ const Contact = () => (
 
                 <dl className="border-t border-brand-tobacco/20">
                     <div className="flex items-baseline justify-between gap-4 border-b border-brand-tobacco/20 py-4">
-                        <dt className="font-serif italic text-lg text-brand-tobacco">Email</dt>
+                        <dt className="font-serif italic text-lg text-brand-tobacco-deep">Email</dt>
                         <dd>
                             <a href={`mailto:${EMAIL}`} className="text-brand-espresso hover:underline underline-offset-4">
                                 {EMAIL}
@@ -41,7 +41,7 @@ const Contact = () => (
                         </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-b border-brand-tobacco/20 py-4">
-                        <dt className="font-serif italic text-lg text-brand-tobacco">Instagram</dt>
+                        <dt className="font-serif italic text-lg text-brand-tobacco-deep">Instagram</dt>
                         <dd>
                             <a
                                 href="https://www.instagram.com/ashscravings"
@@ -54,7 +54,7 @@ const Contact = () => (
                         </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-b border-brand-tobacco/20 py-4">
-                        <dt className="font-serif italic text-lg text-brand-tobacco">Phone</dt>
+                        <dt className="font-serif italic text-lg text-brand-tobacco-deep">Phone</dt>
                         <dd>
                             <a href={`tel:${PHONE}`} className="text-brand-espresso hover:underline underline-offset-4">
                                 {PHONE}
@@ -62,13 +62,13 @@ const Contact = () => (
                         </dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 border-b border-brand-tobacco/20 py-4">
-                        <dt className="font-serif italic text-lg text-brand-tobacco">Serving</dt>
+                        <dt className="font-serif italic text-lg text-brand-tobacco-deep">Serving</dt>
                         <dd className="text-brand-espresso">Eastvale, CA</dd>
                     </div>
                 </dl>
 
                 <div className="space-y-2 pt-2">
-                    <p className="font-serif italic text-lg text-brand-tobacco">Looking for something specific?</p>
+                    <p className="font-serif italic text-lg text-brand-tobacco-deep">Looking for something specific?</p>
                     <ul className="space-y-1.5">
                         {shortcuts.map((s) => (
                             <li key={s.href}>

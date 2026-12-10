@@ -28,7 +28,7 @@ export const FlavorLine = ({ items, className = "" }) => (
                 <span className="whitespace-nowrap">
                     {flavorLabel(p)}
                     {p.is_holiday && <em className="ml-1 text-[13px] text-[#9A3B31]">holiday</em>}
-                    {i < items.length - 1 && <span aria-hidden="true" className="ml-2 text-brand-tobacco/50">·</span>}
+                    {i < items.length - 1 && <span aria-hidden="true" className="ml-2 text-brand-tobacco-deep">·</span>}
                 </span>{" "}
             </span>
         ))}

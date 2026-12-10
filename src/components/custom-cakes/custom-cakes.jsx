@@ -57,7 +57,7 @@ const perks = [
 const FlavorsMenuCard = () => (
     <div className="max-w-4xl mx-auto rounded-md border border-brand-tobacco/30 bg-[#fffaf2] p-2 md:p-2.5">
         <div className="rounded-[3px] border border-brand-tobacco/20 px-6 py-10 md:px-14 md:py-14">
-            <p className="text-center font-serif italic text-xl md:text-2xl text-brand-tobacco">Cake flavors</p>
+            <p className="text-center font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">Cake flavors</p>
             <div aria-hidden="true" className="mx-auto mt-3 h-px w-14 bg-brand-tobacco/40" />
             <ul className="mt-9 md:mt-10 grid md:grid-cols-2 gap-x-14 gap-y-8 md:gap-y-10 text-center">
                 {flavors.map((f) => (
@@ -68,7 +68,7 @@ const FlavorsMenuCard = () => (
                 ))}
             </ul>
             <div aria-hidden="true" className="mx-auto mt-10 h-px w-14 bg-brand-tobacco/40" />
-            <p className="mt-4 text-center font-serif italic text-lg text-brand-tobacco">
+            <p className="mt-4 text-center font-serif italic text-lg text-brand-tobacco-deep">
                 Any flavor, any filling. Tell me what you&apos;re craving.
             </p>
         </div>
@@ -91,7 +91,7 @@ const CustomCakes = () => {
                         transition={{ duration: 0.25 }}
                         className="space-y-5"
                     >
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Cakes &amp; desserts</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Cakes &amp; desserts</p>
                         <h1 className="font-serif font-semibold text-[3.25rem] leading-[0.98] sm:text-6xl lg:text-7xl text-brand-heading">
                             Made to <em className="italic font-medium text-brand-tobacco">wow</em>
                         </h1>
@@ -102,13 +102,13 @@ const CustomCakes = () => {
                         <div className="flex flex-col sm:flex-row gap-3 pt-2">
                             <a
                                 href="#request"
-                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                             >
                                 Request a cake <span aria-hidden="true">→</span>
                             </a>
                             <a
                                 href="#desserts"
-                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                             >
                                 Shop desserts <span aria-hidden="true">→</span>
                             </a>
@@ -146,7 +146,7 @@ const CustomCakes = () => {
             {/* Gallery */}
             <section id="cakes" className="scroll-mt-24 lg:scroll-mt-32 bg-muted">
                 <div className="container mx-auto px-4 py-16 md:py-20">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco text-center mb-2"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Recent cakes</p>
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep text-center mb-2"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Recent cakes</p>
                     <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading text-center mb-8 md:mb-10">
                         Cakes I&apos;ve <em className="italic text-brand-tobacco">loved making</em>
                     </h2>
@@ -156,13 +156,13 @@ const CustomCakes = () => {
                         <button
                             type="button"
                             onClick={() => setViewing(0)}
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                         >
                             See all cakes
                         </button>
                         <a
                             href="#request"
-                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                            className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                         >
                             Request a cake <span aria-hidden="true">→</span>
                         </a>
@@ -186,7 +186,7 @@ const CustomCakes = () => {
                     Desktop: the list on the left, a small photo set that stays in view on the right. */}
                 <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-x-16 gap-y-8">
                     <div className="space-y-4 lg:col-start-1">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Desserts</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>Desserts</p>
                         <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading">
                             Sweets by <em className="italic text-brand-tobacco">the dozen</em>
                         </h2>

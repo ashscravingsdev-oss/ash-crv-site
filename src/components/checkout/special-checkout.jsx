@@ -221,7 +221,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
 
     return (
         <div className="container mx-auto px-4 pt-8 pb-16">
-            <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+            <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                 <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                 Checkout
             </p>
@@ -335,7 +335,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                                 }`}
                                             >
                                                 {w.label}
-                                                <span className="block text-[11px] opacity-80">{w.hint}</span>
+                                                <span className="block text-xs opacity-80">{w.hint}</span>
                                             </button>
                                         ))}
                                     </div>

@@ -46,8 +46,8 @@ const details = [
 
 const START = "/bundles?subscribe=weekly"
 const buttonClass =
-    "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
-const linkClass = "text-brand-tobacco underline underline-offset-4 decoration-brand-tobacco/40 hover:decoration-brand-tobacco"
+    "inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
+const linkClass = "text-brand-tobacco-deep underline underline-offset-4 decoration-brand-tobacco/40 hover:decoration-brand-tobacco"
 
 const Heading = ({ className = "" }) => (
     <h1 className={`font-serif font-semibold text-5xl md:text-6xl xl:text-7xl leading-[0.98] text-brand-heading ${className}`}>
@@ -99,7 +99,7 @@ const MealCard = ({ b }) => (
                     )}
                 </p>
             </div>
-            <span className="text-brand-tobacco whitespace-nowrap transition-transform group-hover:translate-x-1">
+            <span className="text-brand-tobacco-deep whitespace-nowrap transition-transform group-hover:translate-x-1">
                 Start <span aria-hidden="true">→</span>
             </span>
         </div>

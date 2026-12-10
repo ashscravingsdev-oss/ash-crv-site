@@ -30,7 +30,7 @@ export default function FeaturedProducts() {
         <section className="container mx-auto px-4 pt-16 md:pt-24 pb-16 md:pb-24">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-10">
                 <div className="space-y-2">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>This week’s menu</p>
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>This week’s menu</p>
                     <h2 className="font-serif font-medium text-4xl md:text-5xl text-brand-heading">
                         Fresh <em className="italic text-brand-tobacco">picks</em>
                     </h2>
@@ -64,7 +64,7 @@ export default function FeaturedProducts() {
             <div className="text-center mt-10">
                 <Link
                     href="/menu"
-                    className="inline-flex items-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/5 transition-colors"
+                    className="inline-flex items-center gap-3 h-12 px-6 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/5 transition-colors"
                 >
                     View full menu <span aria-hidden="true">→</span>
                 </Link>

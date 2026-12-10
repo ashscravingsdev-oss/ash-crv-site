@@ -21,7 +21,7 @@ const Reviews = () => {
         <section className="bg-muted">
             <div className="container mx-auto px-4 py-16 md:py-20">
                 <div className="text-center mb-10 md:mb-12">
-                    <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                         Kind words
                     </p>

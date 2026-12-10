@@ -19,7 +19,7 @@ export default function ComingSoon() {
                     height={393}
                     className="h-20 md:h-24 w-auto mb-8"
                 />
-                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     Almost ready
                 </p>

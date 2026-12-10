@@ -56,7 +56,7 @@ const CheesecakeCard = () => {
             <div className="pt-1">
                 <Link
                     href="/menu?tab=desserts&d=cheesecakes"
-                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                    className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                 >
                     Order a cheesecake <span aria-hidden="true">→</span>
                 </Link>

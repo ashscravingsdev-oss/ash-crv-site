@@ -2,7 +2,8 @@
 // balls and so on). They're the products in the category with this name, which
 // is made in the admin like any other category. They show in one place only:
 // their own section at the end of the menu (and its tab), never mixed in with
-// the meals, the home page picks or the "You might also like" rows.
+// the meals or the home page picks. (The "You might also like" rows on the cart
+// and item pages do suggest them, along with the other add-ons.)
 
 export const TREATS = "Sweet Cravings"
 

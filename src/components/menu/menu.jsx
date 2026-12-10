@@ -37,7 +37,7 @@ const JUICE_NOTE_UNTIL = new Date("2027-02-01T08:00:00Z")
 
 const JuiceBreak = ({ onBack }) => (
     <div className="rounded-[22px] border border-border bg-card px-6 py-12 md:py-16 text-center">
-        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
             Juices
         </p>
@@ -186,7 +186,7 @@ const Menu = () => {
                 variants={fadeUp}
                 className="mb-8"
             >
-                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco mb-2">
+                <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep mb-2">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     This week
                 </p>
@@ -353,7 +353,7 @@ const Menu = () => {
             {browsingAll && (
                 <div className="mt-10 rounded-[22px] border border-border bg-card p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5 justify-between">
                     <div>
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             Desserts
                         </p>
@@ -370,7 +370,7 @@ const Menu = () => {
                             setSelectedCategory(DESSERTS)
                             window.scrollTo({ top: 0, behavior: "smooth" })
                         }}
-                        className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors shrink-0"
+                        className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors shrink-0"
                     >
                         Shop desserts <span aria-hidden="true">→</span>
                     </button>

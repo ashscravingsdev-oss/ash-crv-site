@@ -168,7 +168,7 @@ const Bundles = () => {
         <div className="pt-10 md:pt-14">
             {/* Header */}
             <motion.div initial="initial" animate="animate" variants={fadeUp} className="container mx-auto px-4 text-center mb-10 md:mb-14">
-                <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                <p className="mb-3 font-serif italic text-xl md:text-2xl text-brand-tobacco-deep">
                     <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                     Meal prep bundles
                 </p>
@@ -191,7 +191,7 @@ const Bundles = () => {
                 ) : (
                     <>
                         {/* Step 1: bundle */}
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco mb-3">Pick your bundle</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep mb-3">Pick your bundle</p>
                         <div className="space-y-6 mb-12">
                             {groups.map(([groupName, list]) => (
                                 <div key={groupName}>
@@ -224,7 +224,7 @@ const Bundles = () => {
                                                     )}
                                                     <p className="font-serif text-3xl md:text-4xl font-semibold text-brand-espresso mt-2">{money(b.price)}</p>
                                                     {slotsFor.length === 1 && req > 0 && (
-                                                        <p className="font-serif italic text-[15px] text-brand-tobacco mt-1">
+                                                        <p className="font-serif italic text-[15px] text-brand-tobacco-deep mt-1">
                                                             {money(Number(b.price) / req)} each
                                                         </p>
                                                     )}
@@ -237,7 +237,7 @@ const Bundles = () => {
                         </div>
 
                         {/* Step 2: meals */}
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco mb-3">Pick your favorites</p>
+                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep mb-3">Pick your favorites</p>
                         {!template || template.loading ? (
                             <div className="flex justify-center py-12">
                                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -281,9 +281,9 @@ const Bundles = () => {
                                                                 <div className="flex-1 min-w-0">
                                                                     <p className="font-serif text-xl font-semibold leading-tight text-brand-espresso">{p.name}</p>
                                                                     {soldOut ? (
-                                                                        <p className="font-serif italic text-[15px] text-brand-tobacco mt-1">Sold out</p>
+                                                                        <p className="font-serif italic text-[15px] text-brand-tobacco-deep mt-1">Sold out</p>
                                                                     ) : p.description ? (
-                                                                        <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{p.description}</p>
+                                                                        <p className="text-[13px] text-muted-foreground line-clamp-1 mt-0.5">{p.description}</p>
                                                                     ) : null}
                                                                 </div>
                                                                 <div className="flex items-center rounded-full border border-border bg-background shrink-0">
@@ -324,7 +324,7 @@ const Bundles = () => {
             {/* Step 3: how often */}
             {sortedBundles.length > 0 && (
                 <div className="container mx-auto px-4 max-w-5xl mt-10">
-                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco mb-3">How often?</p>
+                    <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep mb-3">How often?</p>
                     <div className="grid grid-cols-3 gap-2 md:gap-3">
                         {FREQUENCIES.map((f) => {
                             const active = frequency === f.value
@@ -376,7 +376,7 @@ const Bundles = () => {
                         {justAdded && !complete ? (
                             <Link
                                 href="/cart"
-                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg border border-primary text-primary font-mono text-xs uppercase tracking-[0.14em] shrink-0"
+                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg border border-primary text-primary font-mono text-[13px] uppercase tracking-[0.12em] shrink-0"
                             >
                                 View cart →
                             </Link>
@@ -385,7 +385,7 @@ const Bundles = () => {
                                 type="button"
                                 onClick={handleAdd}
                                 disabled={!complete || adding || itemLoading}
-                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.14em] disabled:opacity-40 shrink-0"
+                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.12em] disabled:opacity-40 shrink-0"
                             >
                                 {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                                 {complete ? "Add to cart" : `Pick ${totalRequired - totalPicked} more`}
@@ -406,7 +406,7 @@ const Bundles = () => {
                     </p>
                     <Link
                         href="/contact"
-                        className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em]"
+                        className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em]"
                     >
                         Message me <span aria-hidden="true">→</span>
                     </Link>
