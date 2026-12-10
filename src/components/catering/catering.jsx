@@ -227,35 +227,37 @@ const Catering = () => {
                 <motion.div
                     id="private-chef"
                     {...reveal}
-                    className="scroll-mt-24 lg:scroll-mt-32 grid md:grid-cols-2 bg-muted rounded-[22px] overflow-hidden"
+                    className="scroll-mt-24 lg:scroll-mt-32 grid md:grid-cols-[5fr_6fr] bg-muted rounded-[22px] overflow-hidden"
                 >
-                    <div className="aspect-[4/3] md:aspect-auto md:min-h-[420px] bg-brand-latte">
+                    {/* The photo matches the height of the words beside it, never taller */}
+                    <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[280px] bg-brand-latte">
                         <SpotImg
                             spot="events.private-chef"
+                            px={1000}
                             loading="lazy"
-                            className="w-full h-full object-cover"
+                            className="absolute inset-0 w-full h-full object-cover"
                         />
                     </div>
-                    <div className="p-6 md:p-10 lg:p-12 flex flex-col justify-center space-y-4">
-                        <p className="font-serif italic text-xl md:text-2xl text-brand-tobacco">
+                    <div className="p-6 md:p-8 lg:px-10 flex flex-col justify-center space-y-3">
+                        <p className="font-serif italic text-lg md:text-xl text-brand-tobacco">
                             <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
                             New · Private chef
                         </p>
-                        <h2 className="font-serif font-medium text-4xl md:text-5xl leading-[1.05] text-brand-heading">
+                        <h2 className="font-serif font-medium text-3xl md:text-4xl leading-[1.05] text-brand-heading">
                             Your own chef, <em className="italic text-brand-tobacco">for the night</em>
                         </h2>
-                        <p className="text-foreground/85 leading-relaxed">
+                        <p className="text-[15px] md:text-base text-foreground/85 leading-relaxed">
                             I come to your home, cook in your kitchen and make a dinner just for you and your people.
                             Date nights, birthdays, family dinners, a night in with the girls. Tell me what you&apos;re
                             craving and I&apos;ll build the menu around it.
                         </p>
-                        <p className="font-serif italic text-lg text-brand-tobacco leading-relaxed">
+                        <p className="font-serif italic text-base md:text-lg text-brand-tobacco leading-relaxed">
                             Up to 10 guests · I bring the groceries · I clean up after
                         </p>
-                        <div className="pt-2">
+                        <div className="pt-1">
                             <a
                                 href="#request-a-quote"
-                                className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
+                                className="inline-flex items-center justify-center gap-3 h-11 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-xs uppercase tracking-[0.18em] hover:bg-primary/90 transition-colors"
                             >
                                 Book a chef night <span aria-hidden="true">→</span>
                             </a>
