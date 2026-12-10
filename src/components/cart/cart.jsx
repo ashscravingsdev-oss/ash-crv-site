@@ -1,6 +1,6 @@
 "use client"
 
-import SuggestionList, { pickSuggestions } from "@/components/shared/suggestion-list"
+import SuggestionList, { isAddOn, pickSuggestions } from "@/components/shared/suggestion-list"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -8,7 +8,6 @@ import { Separator } from "@/components/ui/separator"
 import { Minus, Plus, Trash2, Loader2, Tag, XCircle } from "lucide-react"
 import EmptyCart from "./empty-cart"
 import { cartHasDeposit, cartIsSpecial, isMenuProduct } from "@/lib/special-orders"
-import { isTreat } from "@/lib/treats"
 import Link from "next/link"
 import { useState, useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
@@ -297,13 +296,13 @@ const Cart = () => {
                         })}
                     </AnimatePresence>
 
-                    {/* Suggestions (meal prep only; desserts check out on their own) */}
+                    {/* Add-on suggestions: snacks, sweets and shots (meal prep only; desserts check out on their own) */}
                     {!cartIsSpecial(items) && (
                         <SuggestionList
                             tone="muted"
                             className="rounded-2xl bg-muted p-4 sm:p-6"
                             products={pickSuggestions(
-                                products?.filter((p) => p.is_active && isMenuProduct(p) && !isTreat(p) && !items.some((item) => item.product_id === p.id)),
+                                products?.filter((p) => p.is_active && isMenuProduct(p) && isAddOn(p) && !items.some((item) => item.product_id === p.id)),
                                 4
                             )}
                         />

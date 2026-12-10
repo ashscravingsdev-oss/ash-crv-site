@@ -8,6 +8,10 @@ const price = (p) => {
     return `$${n % 1 === 0 ? n : n.toFixed(2)}`
 }
 
+// Add-ons: the small things people add to an order (snacks, sweets, shots and
+// juices), meaning anything on the menu that isn't a meal
+export const isAddOn = (p) => !/^meals?$/i.test(String(p?.category?.name || "").trim())
+
 // Items with a real photo first, so the list doesn't open on placeholders
 export const pickSuggestions = (products, count) =>
     [...(products || [])].sort((a, b) => Number(!!b.image_url) - Number(!!a.image_url)).slice(0, count)
@@ -36,7 +40,13 @@ const SuggestionList = ({ products, tone = "card", className = "" }) => {
                         >
                             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-muted">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={p.image_url || "/placeholder.svg"} alt="" loading="lazy" className="h-full w-full object-cover" />
+                                <img
+                                    src={p.image_url || "/placeholder.svg"}
+                                    alt=""
+                                    loading="lazy"
+                                    onError={(e) => { if (!e.currentTarget.src.endsWith("/placeholder.svg")) e.currentTarget.src = "/placeholder.svg" }}
+                                    className="h-full w-full object-cover"
+                                />
                             </div>
                             <div className="min-w-0 flex-1">
                                 <p className="font-serif text-lg leading-snug text-brand-espresso group-hover:underline underline-offset-4">{p.name}</p>

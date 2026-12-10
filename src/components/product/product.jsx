@@ -6,12 +6,11 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Minus, Plus, ShoppingCart, LoaderCircle, Check, ShoppingBag } from "lucide-react"
-import SuggestionList, { pickSuggestions } from "@/components/shared/suggestion-list"
+import SuggestionList, { isAddOn, pickSuggestions } from "@/components/shared/suggestion-list"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { isMenuProduct } from "@/lib/special-orders"
 import { isBoard } from "@/lib/charcuterie"
-import { isTreat } from "@/lib/treats"
 import ProductImages from './product-images'
 import ProductNutrition from './product-nutrition'
 import ProductInfo from './product-info'
@@ -179,7 +178,7 @@ const Product = ({ slug }) => {
     }
 
     const relatedProducts = products
-        ? products.filter(p => p.id !== product?.id && p.is_active && isMenuProduct(p) && !isTreat(p))
+        ? products.filter(p => p.id !== product?.id && p.is_active && isMenuProduct(p) && isAddOn(p))
         : []
 
     if (productLoading) {
