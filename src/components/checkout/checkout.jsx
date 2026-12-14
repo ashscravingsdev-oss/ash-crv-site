@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { useState, useRef, useEffect } from "react"
 import { fetchCart, calculateCartTotals } from "@/store/cartSlice"
 import { useDispatch, useSelector } from "react-redux"
-import { cartCanSubscribe, cartExtras, getSavedFrequency } from "@/lib/order-frequency"
+import { cartCanSubscribe, cartExtras, getSavedFrequency, cartHasMealPlan } from "@/lib/order-frequency"
 import Cookies from "js-cookie"
 import DeliveryInfo from './delivery-info'
 import DeliverySchedule from './delivery-schedule'
@@ -77,6 +77,11 @@ const Checkout = () => {
     // with the delivery times (step 2); null until then.
     const [extrasAllowed, setExtrasAllowed] = useState(null)
     const canSubscribe = cartCanSubscribe(cart?.items, extrasAllowed === true)
+    // A meal plan repeats: it starts on Every week, and One time isn't offered
+    const mealPlan = cartHasMealPlan(cart?.items)
+    useEffect(() => {
+        if (mealPlan && frequency === "one-time") setFrequency("weekly")
+    }, [mealPlan, frequency])
     // A subscription needs a bundle in the cart; without one it's a one-time order
     useEffect(() => {
         if (extrasAllowed === null) return
@@ -374,6 +379,7 @@ const Checkout = () => {
                                 frequency={frequency}
                                 setFrequency={setFrequency}
                                 canSubscribe={canSubscribe}
+                                mealPlan={mealPlan}
                                 extras={canSubscribe ? cartExtras(cart?.items) : []}
                                 onExtrasAllowed={setExtrasAllowed}
                                 deliveryFee={fee}

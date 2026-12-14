@@ -36,6 +36,7 @@ const DeliverySchedule = ({
     frequency,
     setFrequency,
     canSubscribe = true,
+    mealPlan = false,
     extras = [],
     onExtrasAllowed,
     deliveryFee,
@@ -355,7 +356,7 @@ const DeliverySchedule = ({
                     <RadioGroup value={frequency} onValueChange={setFrequency}>
                         <div className="grid grid-cols-3 gap-2">
                             {FREQUENCIES.map((option) => {
-                                const disabled = option.value !== "one-time" && !canSubscribe
+                                const disabled = option.value === "one-time" ? mealPlan : !canSubscribe
                                 return (
                                     <Label
                                         key={option.value}
@@ -384,6 +385,15 @@ const DeliverySchedule = ({
                             Subscriptions are for <Link href="/bundles" className="underline">bundles</Link>, so you can pick new
                             meals from my menu each week. Single items can be ordered one time.
                         </p>
+                    ) : mealPlan ? (
+                        <div className="space-y-2 text-sm text-muted-foreground">
+                            <p>
+                                Your meal plan comes {frequencyLabel(frequency)}. Your card is saved and charged
+                                automatically for each delivery, after the Sunday cutoff, so you don&apos;t have to reorder.
+                                {extras.length > 0 && ` With this first order only: ${listNames(extras)}.`}
+                            </p>
+                            <p>Skip a week or pause anytime from your account.</p>
+                        </div>
                     ) : frequency !== "one-time" ? (
                         <div className="space-y-2 text-sm text-muted-foreground">
                             <p>
