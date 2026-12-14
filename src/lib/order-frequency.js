@@ -33,6 +33,12 @@ export const frequencyLabel = (value) => FREQUENCIES.find((f) => f.value === val
 // What repeats: bundles (re-picked each week) and custom meal plans made to repeat
 export const lineRepeats = (item) => !!item?.bundle_id || !!item?.product?.allow_subscription
 
+// A custom meal plan made to repeat (made from Custom orders → Item links). These
+// only come every week or every 2 weeks: "one time" would leave no card on file,
+// so the next week couldn't be charged.
+export const isMealPlanLine = (item) => !item?.bundle_id && !!item?.product?.allow_subscription
+export const cartHasMealPlan = (items) => Array.isArray(items) && items.some(isMealPlanLine)
+
 // A cart can become a subscription if it has something that repeats. Until the
 // order server says it takes one-time extras (`extrasAllowed`), every line has
 // to repeat, which is the rule the server had before.
