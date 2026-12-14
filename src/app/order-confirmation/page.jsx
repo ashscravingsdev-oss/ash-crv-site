@@ -202,7 +202,9 @@ function OrderConfirmationContent() {
                 />
               </dl>
             ) : (
-              <p className="mt-2 text-sm text-muted-foreground">Paid in full</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {(order.payments || []).some((p) => p.payment_method === "cash") ? "Paying with cash" : "Paid in full"}
+              </p>
             )}
 
             <div className="mt-6 pt-5 border-t border-border/70 space-y-1 text-sm">
