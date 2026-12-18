@@ -71,7 +71,11 @@ const CustomOrder = ({ token }) => {
             if (data.status === "closed") setClosedMessage("The date for this order has passed. Please message me and I'll set up a new one.")
             setView(data.status === "open" ? "open" : data.status === "paid" ? "paid" : data.status === "closed" ? "closed" : "cancelled")
             // Fill in what Ash already knows, without wiping anything they typed
-            setGuest((g) => (g.name ? g : { ...g, name: data.customer_name || "" }))
+            setGuest((g) => ({
+                ...g,
+                name: g.name || data.customer_name || "",
+                email: g.email || data.customer_email || "",
+            }))
             setAddress((a) => a || data.delivery_address || "")
             return data
         } catch (err) {

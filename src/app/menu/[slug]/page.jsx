@@ -17,7 +17,7 @@ async function menuItem(slug) {
   if (!API) return null
   try {
     const res = await fetch(`${API}/products/${encodeURIComponent(slug)}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 3600, tags: ["products"] },
       signal: AbortSignal.timeout(4000), // the server may be waking up; don't hold the page for it
     })
     if (!res.ok) return null
