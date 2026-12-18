@@ -12,7 +12,7 @@ export async function getSitePhotos() {
     if (!base) return {}
     try {
         const res = await Promise.race([
-            fetch(`${base}/site-photos`, { next: { revalidate: 60, tags: ["site-photos"] } }),
+            fetch(`${base}/site-photos`, { next: { revalidate: 3600, tags: ["site-photos"] } }),
             new Promise((_, reject) => setTimeout(() => reject(new Error("The order server took too long")), WAIT_MS)),
         ])
         if (!res.ok) throw new Error(`The order server answered ${res.status}`)

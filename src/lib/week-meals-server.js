@@ -13,7 +13,7 @@ export async function getWeekMeals() {
     if (!base) return []
     try {
         const res = await Promise.race([
-            fetch(`${base}/products?order_type=meal_prep&limit=100`, { next: { revalidate: 60, tags: ["products"] } }),
+            fetch(`${base}/products?order_type=meal_prep&limit=100`, { next: { revalidate: 3600, tags: ["products"] } }),
             new Promise((_, reject) => setTimeout(() => reject(new Error("The order server took too long")), WAIT_MS)),
         ])
         if (!res.ok) throw new Error(`The order server answered ${res.status}`)
