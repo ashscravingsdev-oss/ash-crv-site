@@ -279,7 +279,12 @@ const CustomOrder = ({ token }) => {
                         <ul className="space-y-2.5 text-sm">
                             <li className="flex items-center gap-3">
                                 <CalendarDays className="h-4 w-4 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
-                                <span className="font-medium">{date}</span>
+                                <span>
+                                    <span className="font-medium">{date}</span>
+                                    {order.date_passed && (
+                                        <span className="block text-muted-foreground">You can still pay for it here</span>
+                                    )}
+                                </span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Clock className="h-4 w-4 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
