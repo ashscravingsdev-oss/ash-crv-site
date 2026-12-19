@@ -16,6 +16,7 @@ import { TREATS, isTreat, sortTreats } from "@/lib/treats"
 import DessertGrid from "@/components/desserts/dessert-grid"
 import SweetCravings from "./sweet-cravings"
 import WeekMeals from "./week-meals"
+import MealPrepBreak from "./meal-prep-break"
 import { pickWeekMeals } from "@/lib/week-meals"
 import WakingNote from "@/components/ui/waking-note"
 
@@ -198,7 +199,11 @@ const Menu = () => {
 
             {/* This week's meals at a glance, so nobody has to scroll to find them */}
             <motion.div variants={fadeUp}>
-                <WeekMeals meals={pickWeekMeals(allProducts)} className="mb-10" />
+                {pickWeekMeals(allProducts).length > 0 ? (
+                    <WeekMeals meals={pickWeekMeals(allProducts)} className="mb-10" />
+                ) : (
+                    <MealPrepBreak className="mb-10" />
+                )}
             </motion.div>
 
             {/* Search and Sort */}

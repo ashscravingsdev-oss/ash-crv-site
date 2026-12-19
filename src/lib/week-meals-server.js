@@ -10,7 +10,7 @@ const building = () => process.env.NEXT_PHASE === "phase-production-build"
 
 export async function getWeekMeals() {
     const base = process.env.NEXT_PUBLIC_BACKEND_URL
-    if (!base) return []
+    if (!base) return null
     try {
         const res = await Promise.race([
             fetch(`${base}/products?order_type=meal_prep&limit=100`, { next: { revalidate: 3600, tags: ["products"] } }),
@@ -21,7 +21,8 @@ export async function getWeekMeals() {
         if (!Array.isArray(data?.products)) throw new Error("Unexpected answer")
         return pickWeekMeals(data.products)
     } catch (err) {
-        if (building()) return []
+        // null: unknown (not "no meals"), so the home page doesn't say meal prep is on a break
+        if (building()) return null
         throw err
     }
 }
