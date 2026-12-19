@@ -8,6 +8,7 @@ import { Minus, Plus, Loader2, Check } from "lucide-react"
 import { toast } from "sonner"
 import { fadeUp } from "@/lib/animations"
 import { fetchActiveBundles } from "@/store/bundleSlice"
+import MealPrepBreak from "@/components/menu/meal-prep-break"
 import { fetchBundleTemplate, fetchCategoryProducts } from "@/store/subscriptionSelectionSlice"
 import { addToCart } from "@/store/cartSlice"
 import { FREQUENCIES, frequencyLabel, getSavedFrequency, saveFrequency } from "@/lib/order-frequency"
@@ -187,7 +188,7 @@ const Bundles = () => {
                         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
                     </div>
                 ) : sortedBundles.length === 0 ? (
-                    <p className="text-center text-muted-foreground py-16">Bundles are coming soon!</p>
+                    <MealPrepBreak center className="py-12" />
                 ) : (
                     <>
                         {/* Step 1: bundle */}

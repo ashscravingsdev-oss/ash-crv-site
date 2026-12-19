@@ -25,6 +25,8 @@ export default function FeaturedProducts() {
     const featuredProducts = [...onMenu.filter(isMeal), ...onMenu.filter((p) => !isMeal(p))].slice(0, 3)
     // Show placeholders until the first fetch finishes, instead of flashing "no products"
     const showSkeleton = loading || (products.length === 0 && !error)
+    // The meal price line only makes sense while meals are on the menu
+    const mealsOn = onMenu.some(isMeal)
 
     return (
         <section className="container mx-auto px-4 pt-16 md:pt-24 pb-16 md:pb-24">
@@ -38,9 +40,11 @@ export default function FeaturedProducts() {
                         Order by Sunday, and I&apos;ll cook it fresh for Tuesday, delivery or pickup.
                     </p>
                 </div>
-                <p className="font-serif italic text-lg text-brand-espresso bg-[#F3EADB] border border-brand-tobacco/45 rounded-full px-4 py-1.5">
-                    $17 each · 5 for $80 · 10 for $160
-                </p>
+                {!showSkeleton && mealsOn && (
+                    <p className="font-serif italic text-lg text-brand-espresso bg-[#F3EADB] border border-brand-tobacco/45 rounded-full px-4 py-1.5">
+                        $17 each · 5 for $80 · 10 for $160
+                    </p>
+                )}
             </div>
 
             {showSkeleton ? (

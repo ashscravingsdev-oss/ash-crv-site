@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import { SpotImg } from "@/components/site-photos"
 import WeekMeals from "@/components/menu/week-meals"
+import MealPrepBreak from "@/components/menu/meal-prep-break"
 
 const HeroSection = ({ meals = [] }) => {
     return (
@@ -39,10 +40,17 @@ const HeroSection = ({ meals = [] }) => {
                         <span className="border-b-2 border-dashed border-brand-tobacco">made fresh, with love</span>.
                     </motion.p>
 
-                    {meals.length > 0 && (
+                    {/* meals is null when the menu couldn't be read, so nothing shows then */}
+                    {meals?.length > 0 ? (
                         <motion.div variants={fadeUp}>
                             <WeekMeals meals={meals} />
                         </motion.div>
+                    ) : (
+                        Array.isArray(meals) && (
+                            <motion.div variants={fadeUp}>
+                                <MealPrepBreak />
+                            </motion.div>
+                        )
                     )}
 
                     <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -50,7 +58,7 @@ const HeroSection = ({ meals = [] }) => {
                             href="/menu"
                             className="inline-flex items-center justify-center gap-3 h-12 px-6 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 transition-colors"
                         >
-                            Order meal prep <span aria-hidden="true">→</span>
+                            {Array.isArray(meals) && meals.length === 0 ? "See the menu" : "Order meal prep"} <span aria-hidden="true">→</span>
                         </Link>
                         <Link
                             href="/custom-cakes"
@@ -71,9 +79,12 @@ const HeroSection = ({ meals = [] }) => {
                         <SpotImg spot="home.hero" className="w-full h-full object-cover" />
                     </div>
 
-                    <p className="absolute top-4 right-4 rounded-full bg-[#F3EADB] border border-brand-tobacco/45 px-4 py-1.5 font-serif italic text-base sm:text-lg text-brand-espresso shadow-md">
-                        $17 a meal · 10 for $160
-                    </p>
+                    {/* Hidden while meal prep is on a break */}
+                    {!(Array.isArray(meals) && meals.length === 0) && (
+                        <p className="absolute top-4 right-4 rounded-full bg-[#F3EADB] border border-brand-tobacco/45 px-4 py-1.5 font-serif italic text-base sm:text-lg text-brand-espresso shadow-md">
+                            $17 a meal · 10 for $160
+                        </p>
+                    )}
 
                     {/* Seasonal card — remove after the holidays */}
                     <Link
