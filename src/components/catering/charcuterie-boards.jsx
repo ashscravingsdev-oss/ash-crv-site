@@ -1,14 +1,10 @@
 "use client"
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import { useDispatch, useSelector } from "react-redux"
+import Link from "next/link"
 import { motion } from "framer-motion"
-import { Check, Loader2 } from "lucide-react"
-import { toast } from "sonner"
-import { addToCart, fetchCart } from "@/store/cartSlice"
-import { boardAllergens, boardIncludes, boardServes, boardSize, useBoards } from "@/lib/charcuterie"
-import { money } from "@/lib/special-orders"
+import BoardSizes from "@/components/boards/board-sizes"
+import { boardAllergens, boardPlan } from "@/lib/charcuterie"
+import { useBoards } from "@/lib/use-boards"
 import { sized } from "@/lib/site-photos"
 import { useSpot } from "@/components/site-photos"
 
@@ -17,59 +13,6 @@ const reveal = {
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.15 },
     transition: { duration: 0.35 },
-}
-
-/** One size: name, who it feeds, price, and an Add button. */
-const SizeRow = ({ board }) => {
-    const dispatch = useDispatch()
-    const router = useRouter()
-    const { cart } = useSelector((state) => state.cart)
-    const [adding, setAdding] = useState(false)
-    const [added, setAdded] = useState(false)
-    const size = boardSize(board)
-
-    const add = async () => {
-        setAdding(true)
-        try {
-            let cartId = cart?.id
-            if (!cartId) cartId = (await dispatch(fetchCart()).unwrap())?.id
-            await dispatch(addToCart({ cart_id: cartId, product_id: board.id, quantity: 1 })).unwrap()
-            await dispatch(fetchCart())
-            setAdded(true)
-            setTimeout(() => setAdded(false), 2500)
-            toast.success(`${size} charcuterie board added`, {
-                action: { label: "View cart", onClick: () => router.push("/cart") },
-            })
-        } catch (err) {
-            toast.error(typeof err === "string" ? err : err?.message || "Couldn't add that. Please try again.")
-        } finally {
-            setAdding(false)
-        }
-    }
-
-    return (
-        <li className="flex items-start justify-between gap-4 border-b border-brand-tobacco/15 py-3.5 last:border-b-0 md:flex-col md:gap-3 md:border-b-0 md:border-l md:border-brand-tobacco/20 md:px-6 md:py-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0">
-            <div className="min-w-0">
-                <p className="font-serif text-2xl leading-tight text-brand-espresso">{size}</p>
-                {boardServes(board) && <p className="text-[15px] text-foreground/80">{boardServes(board)}</p>}
-                {boardIncludes(board) && (
-                    <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{boardIncludes(board)}</p>
-                )}
-            </div>
-            <div className="flex items-center gap-3 shrink-0 md:mt-auto md:w-full md:justify-between">
-                <span className="font-serif text-xl text-brand-espresso">{money(board.price)}</span>
-                <button
-                    type="button"
-                    onClick={add}
-                    disabled={adding}
-                    aria-label={`Add a ${size.toLowerCase()} charcuterie board to your cart`}
-                    className="inline-flex items-center justify-center gap-2 h-10 min-w-[4.75rem] px-4 rounded-lg bg-primary text-primary-foreground font-mono text-[13px] uppercase tracking-[0.16em] hover:bg-primary/90 disabled:opacity-60 transition-colors"
-                >
-                    {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : added ? <Check className="h-4 w-4" /> : "Add"}
-                </button>
-            </div>
-        </li>
-    )
 }
 
 /**
@@ -83,10 +26,9 @@ const CharcuterieBoards = () => {
     if (!boards || boards.length === 0) return null
 
     const allergens = boardAllergens(boards)
-    const deposit = boards.some((b) => b.payment_plan === "deposit")
     // No notice line: boards only need a day, and checkout shows the first day you can pick
     const terms = [
-        deposit ? "50% deposit holds your date" : null,
+        boardPlan(boards) === "deposit" ? "50% deposit holds your date" : null,
         "Delivery or pickup",
     ].filter(Boolean)
 
@@ -109,6 +51,14 @@ const CharcuterieBoards = () => {
                 {allergens && <p>Contains {allergens}. Tell me about any allergies at checkout.</p>}
             </div>
             <p>
+                <Link
+                    href="/boards"
+                    className="font-serif italic text-base text-brand-tobacco-deep hover:text-brand-espresso transition-colors"
+                >
+                    How ordering a board works&nbsp;<span aria-hidden="true">→</span>
+                </Link>
+            </p>
+            <p>
                 <a
                     href="#request-a-quote"
                     className="font-serif italic text-base text-brand-tobacco-deep hover:text-brand-espresso transition-colors"
@@ -118,15 +68,6 @@ const CharcuterieBoards = () => {
             </p>
         </div>
     )
-    // Phones: one size under the other. Bigger screens: the three side by side.
-    const sizes = (
-        <ul className="grid border-t border-brand-tobacco/30 md:grid-cols-3 md:pt-6">
-            {boards.map((b) => (
-                <SizeRow key={b.id} board={b} />
-            ))}
-        </ul>
-    )
-
     // With a photo (Ash's pick on the Website photos page): the photo next to the
     // words, no taller than they are, and the sizes in a row underneath.
     return (
@@ -141,7 +82,7 @@ const CharcuterieBoards = () => {
                     )}
                     <div className="p-6 md:p-8 lg:px-10 flex flex-col justify-center">{words}</div>
                 </div>
-                <div className="px-6 pb-4 md:px-8 md:pb-8 lg:px-10">{sizes}</div>
+                <div className="px-6 pb-4 md:px-8 md:pb-8 lg:px-10"><BoardSizes boards={boards} /></div>
             </motion.div>
         </section>
     )

@@ -74,10 +74,10 @@ const Product = ({ slug }) => {
     }, [dispatch])
 
     // Dessert flavors are ordered by the dozen from the Desserts shop, and
-    // charcuterie boards by size on the Events page
+    // charcuterie boards by size on the Boards page
     useEffect(() => {
         if (product?.slug === slug && product?.order_type === 'special_order') {
-            router.replace(isBoard(product) ? '/events#charcuterie' : '/menu?tab=desserts')
+            router.replace(isBoard(product) ? '/boards' : '/menu?tab=desserts')
         }
     }, [product, slug, router])
 

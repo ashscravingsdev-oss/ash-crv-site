@@ -3,11 +3,38 @@ import React from 'react'
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
-import { SpotImg } from "@/components/site-photos"
+import { SpotImg, useSpot } from "@/components/site-photos"
+import { boardPhoto } from "@/lib/charcuterie"
+import { NYE } from "@/lib/nye-boards"
+import { sized } from "@/lib/site-photos"
+import { useNye } from "@/lib/use-nye"
 import WeekMeals from "@/components/menu/week-meals"
 import MealPrepBreak from "@/components/menu/meal-prep-break"
 
-const HeroSection = ({ meals = [] }) => {
+/** The little card on the big photo: charcuterie boards, with the New Year's Eve wording while it's on */
+const BoardsCard = ({ nye }) => {
+    const nyeNow = useNye(nye)
+    const photo = boardPhoto(useSpot("events.charcuterie")[0], "square")
+    return (
+        <Link
+            href="/boards"
+            className="absolute left-0 sm:-left-6 bottom-0 w-[270px] flex items-center gap-3 bg-background p-3 shadow-xl [clip-path:polygon(14px_0,calc(100%-14px)_0,100%_14px,100%_calc(100%-14px),calc(100%-14px)_100%,14px_100%,0_calc(100%-14px),0_14px)]"
+        >
+            {photo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={sized(photo.url, 300)} alt="" className="w-[76px] h-[76px] rounded-lg object-cover shrink-0" />
+            )}
+            <span className="flex flex-col">
+                <span className="font-serif italic text-base text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.6em] align-[0.15em] mr-1.5">■</span>{nyeNow ? "For New Year\u2019s Eve" : "Ready to set out"}</span>
+                <span className="font-serif text-xl font-semibold leading-tight text-brand-espresso">Charcuterie Boards</span>
+                <span className="text-sm font-medium text-brand-espresso border-b border-dashed border-brand-tobacco self-start">{nyeNow ? `Order by ${NYE.orderBy}` : "Pick your size"} →</span>
+            </span>
+        </Link>
+    )
+}
+
+// boards: false when no board sizes are on in the admin, so the card hides
+const HeroSection = ({ meals = [], boards = true, nye = false }) => {
     return (
         <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
             <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center md:items-start">
@@ -86,18 +113,7 @@ const HeroSection = ({ meals = [] }) => {
                         </p>
                     )}
 
-                    {/* Seasonal card — remove after the holidays */}
-                    <Link
-                        href="/christmas"
-                        className="absolute left-0 sm:-left-6 bottom-0 w-[250px] flex items-center gap-3 bg-background p-3 shadow-xl [clip-path:polygon(14px_0,calc(100%-14px)_0,100%_14px,100%_calc(100%-14px),calc(100%-14px)_100%,14px_100%,0_calc(100%-14px),0_14px)]"
-                    >
-                        <SpotImg spot="home.christmas" px={200} alt="" className="w-[68px] h-[68px] rounded-lg object-cover shrink-0" />
-                        <span className="flex flex-col">
-                            <span className="font-serif italic text-base text-brand-tobacco-deep"><span aria-hidden="true" className="not-italic text-brand-matcha text-[0.6em] align-[0.15em] mr-1.5">■</span>New this season</span>
-                            <span className="font-serif text-xl font-semibold leading-tight text-brand-espresso">Christmas Mini Cakes</span>
-                            <span className="text-sm font-medium text-brand-espresso border-b border-dashed border-brand-tobacco self-start">Order yours →</span>
-                        </span>
-                    </Link>
+                    {boards && <BoardsCard nye={nye} />}
                 </motion.div>
             </div>
         </section>
