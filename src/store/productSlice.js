@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { withPhoto } from '@/lib/item-photos';
 
 export const fetchProducts = createAsyncThunk(
     'products/fetchProducts',
@@ -106,7 +107,7 @@ const productSlice = createSlice({
                 state.loading = false;
                 state.productsLoading = false;
                 state.productsLoaded = true;
-                state.products = action.payload.products;
+                state.products = (action.payload.products || []).map(withPhoto);
             })
             .addCase(fetchProducts.rejected, (state, action) => {
                 state.loading = false;
@@ -133,7 +134,7 @@ const productSlice = createSlice({
             })
             .addCase(fetchProductBySlug.fulfilled, (state, action) => {
                 state.loading = false;
-                state.product = action.payload;
+                state.product = action.payload?.product ? { ...action.payload, product: withPhoto(action.payload.product) } : withPhoto(action.payload);
             })
             .addCase(fetchProductBySlug.rejected, (state, action) => {
                 state.loading = false;

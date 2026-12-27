@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/nav"
 import { Footer } from "@/components/footer"
 import Product from "@/components/product/product"
+import { withPhoto } from "@/lib/item-photos"
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.ashscravings.com"
 const API = process.env.NEXT_PUBLIC_BACKEND_URL
@@ -23,7 +24,7 @@ async function menuItem(slug) {
     if (!res.ok) return null
     const data = await res.json()
     const item = data?.product || data
-    return item?.name ? item : null
+    return item?.name ? withPhoto(item) : null
   } catch {
     return null
   }

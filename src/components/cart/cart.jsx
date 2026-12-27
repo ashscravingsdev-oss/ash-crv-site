@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Minus, Plus, Trash2, Loader2, Tag, XCircle } from "lucide-react"
 import EmptyCart from "./empty-cart"
+import { withPhoto } from "@/lib/item-photos"
 import { cartHasDeposit, cartIsSpecial, isMenuProduct } from "@/lib/special-orders"
 import Link from "next/link"
 import { useState, useEffect } from "react"
@@ -206,7 +207,7 @@ const Cart = () => {
                                             <div className="flex gap-3 sm:gap-4">
                                                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-muted flex-shrink-0">
                                                     <img
-                                                        src={item.product?.image_url || item.bundle?.image_url || "/placeholder.svg"}
+                                                        src={withPhoto(item.product)?.image_url || item.bundle?.image_url || "/placeholder.svg"}
                                                         alt={item.product?.name || item.bundle?.name}
                                                         className="w-full h-full object-cover"
                                                     />
