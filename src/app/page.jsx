@@ -3,6 +3,7 @@ import AnnouncementBar from "@/components/home/announcement-bar";
 import HeroSection from "@/components/home/hero";
 import Cravings from "@/components/home/cravings";
 import FeaturedProducts from "@/components/home/featured-products";
+import AccountNote from "@/components/home/account-note";
 import CakesFeature from "@/components/home/cakes-feature";
 import OurStory from "@/components/home/our-story";
 import Newsletter from "@/components/home/newsletter";
@@ -39,6 +40,7 @@ export default async function HomePage() {
       <HeroSection meals={meals} {...promo} />
       <Cravings />
       <FeaturedProducts />
+      <AccountNote />
       <Reviews />
       <CakesFeature />
       <OurStory />

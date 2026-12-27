@@ -1,17 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Save, CheckCircle, AlertCircle, ShieldAlert } from "lucide-react";
+import { Save, CheckCircle, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { updateUserProfile } from "@/store/authSlice";
+import EmailCodeNote from "@/components/account/email-code-note";
 import Cookies from "js-cookie";
 
 // ──────────────────────────────────────
@@ -40,7 +40,6 @@ const profileSchema = z.object({
 // ──────────────────────────────────────
 const Profile = () => {
     const dispatch = useDispatch();
-    const router = useRouter();
 
     // Redux state
     const [user, setUser] = useState(null);
@@ -132,34 +131,14 @@ const Profile = () => {
     // ──────────────────────────────────
     if (!user) return null;
 
-    const isVerified = user.is_verified;
-
     return (
         <Card>
             <CardHeader>
-                {/* Header with verify button on the right */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <CardTitle>Personal information</CardTitle>
-                        <CardDescription>
-                            Update your personal details and contact information
-                        </CardDescription>
-                    </div>
-
-                    {!isVerified && (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="gap-2 self-start sm:self-auto"
-                            onClick={() =>
-                                router.push(`/verify-code?email=${encodeURIComponent(user.email)}`)
-                            }
-                        >
-                            <ShieldAlert className="h-4 w-4" />
-                            Verify Your Account
-                        </Button>
-                    )}
-                </div>
+                <CardTitle>Personal information</CardTitle>
+                <CardDescription>
+                    Update your name and phone number
+                </CardDescription>
+                <EmailCodeNote redirect="/account/profile" className="!mt-4 text-sm" />
             </CardHeader>
 
             <CardContent>
@@ -181,10 +160,10 @@ const Profile = () => {
 
                     {/* ── Username ── */}
                     <div className="space-y-2">
-                        <Label htmlFor="username">Username</Label>
+                        <Label htmlFor="username">Your name</Label>
                         <Input
                             id="username"
-                            placeholder="Your username"
+                            placeholder="First and last name"
                             {...register("username", {
                                 onChange: () => handleFieldChange("username"),
                             })}

@@ -12,6 +12,7 @@ import Layout from "./layout";
 import ActiveSubscription from "./active-subscription";
 import QuickActions from "./quick-actions";
 import AccountInfo from "./account-info";
+import EmailCodeNote from "./email-code-note";
 import {
     fetchDashboardStats,
     fetchUserOrders,
@@ -22,6 +23,7 @@ import {
     unskipUserSubscription,
 } from "@/store/dashboardSlice";
 import { toast } from "sonner"
+import { orderStatusLabel } from "@/lib/order-status";
 
 
 const Account = () => {
@@ -36,6 +38,8 @@ const Account = () => {
 
     const userCookie = Cookies.get("user");
     const currentUser = userCookie ? JSON.parse(userCookie) : null;
+
+    const firstName = String(currentUser?.username || "").trim().split(/\s+/)[0];
 
     useEffect(() => {
         dispatch(fetchDashboardStats());
@@ -75,7 +79,7 @@ const Account = () => {
         {
             id: "subscription-status",
             icon: Settings,
-            value: stats?.activeSubscription ? "Active" : "Inactive",
+            value: stats?.activeSubscription ? "Active" : subscriptions?.some((s) => s.status === "paused") ? "Paused" : "None yet",
             label: "Subscription",
             color: "bg-primary/10",
             iconColor: "text-primary",
@@ -127,24 +131,25 @@ const Account = () => {
     };
     return (
         <Layout
-            title="Dashboard"
-            description="Overview of your subscription, upcoming deliveries, and recent activity."
+            title={firstName ? <>Hi, <em className="italic font-medium text-brand-tobacco">{firstName}</em></> : "Your account"}
+            description="Your orders and your subscription, all in one place."
         >
-            <div className="lg:col-span-3">
+            <div className="min-w-0 lg:col-span-3">
+                <EmailCodeNote className="mb-8" />
                 {/* Quick Stats */}
-                <div className="grid md:grid-cols-3 gap-6 mb-8">
+                <div className="grid grid-cols-3 gap-2 md:gap-6 mb-8">
                     {quickStats.map((stat) => {
                         const Icon = stat.icon;
                         return (
                             <Card key={stat.id}>
-                                <CardContent className="pt-6">
+                                <CardContent className="p-3 md:p-6">
                                     <div className="flex items-center gap-4">
-                                        <div className={`w-12 h-12 rounded-lg ${stat.color} flex items-center justify-center`}>
+                                        <div className={`hidden md:flex w-12 h-12 rounded-lg ${stat.color} items-center justify-center`}>
                                             <Icon className={`h-6 w-6 ${stat.iconColor}`} />
                                         </div>
                                         <div>
-                                            <p className="text-2xl font-bold">{stat.value}</p>
-                                            <p className="text-sm text-muted-foreground">{stat.label}</p>
+                                            <p className="text-lg md:text-2xl font-bold whitespace-nowrap">{stat.value}</p>
+                                            <p className="text-[13px] md:text-sm leading-snug text-muted-foreground">{stat.label}</p>
                                         </div>
                                     </div>
                                 </CardContent>
@@ -155,7 +160,7 @@ const Account = () => {
 
                 <div className="grid lg:grid-cols-3 gap-8">
                     {/* Main Content */}
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className="min-w-0 lg:col-span-2 space-y-6">
                         {/* All Subscriptions */}
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -179,7 +184,8 @@ const Account = () => {
                                     ))
                                 ) : (
                                     <div className="text-center py-4 text-muted-foreground">
-                                        No subscriptions yet.
+                                        No subscription yet.{" "}
+                                        <Link href="/subscriptions" className="text-brand-tobacco-deep underline underline-offset-4 decoration-brand-tobacco/40">See how it works</Link>
                                     </div>
                                 )}
                             </CardContent>
@@ -209,7 +215,7 @@ const Account = () => {
                                                         month: "short",
                                                         day: "numeric",
                                                     })}{" "}
-                                                    • {order.items?.length || 0} items
+                                                    • {order.items?.length || 0} item{order.items?.length === 1 ? "" : "s"}
                                                 </p>
                                             </div>
                                             <div className="text-right">
@@ -217,13 +223,16 @@ const Account = () => {
                                                     ${Number(order.total_amount).toFixed(2)}
                                                 </p>
                                                 <Badge variant="secondary" className="mt-1">
-                                                    {order.status}
+                                                    {orderStatusLabel(order.status)}
                                                 </Badge>
                                             </div>
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="text-center py-4 text-muted-foreground">No orders yet.</div>
+                                    <div className="text-center py-4 text-muted-foreground">
+                                        No orders yet.{" "}
+                                        <Link href="/menu" className="text-brand-tobacco-deep underline underline-offset-4 decoration-brand-tobacco/40">See the menu</Link>
+                                    </div>
                                 )}
                             </CardContent>
                         </Card>

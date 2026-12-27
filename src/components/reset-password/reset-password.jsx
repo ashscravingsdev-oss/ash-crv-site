@@ -20,6 +20,7 @@ import { z } from "zod";
 import { useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
 import { resetPasswordWithOtp } from "@/store/authSlice";
+import { useRedirect, withRedirect } from "@/lib/after-login";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
@@ -51,6 +52,7 @@ function ResetPasswordContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const dispatch = useDispatch();
+    const redirect = useRedirect();
     const [isLoading, setIsLoading] = useState(false);
     const [apiError, setApiError] = useState(null);
     const [isSuccess, setIsSuccess] = useState(false);
@@ -158,7 +160,7 @@ function ResetPasswordContent() {
                             You can now sign in with your new password.
                         </p>
                         <Button
-                            onClick={() => router.push("/login")}
+                            onClick={() => router.push(withRedirect("/login", redirect))}
                             className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             size="lg"
                         >
@@ -288,7 +290,7 @@ function ResetPasswordContent() {
                             Remember your password?{" "}
                         </span>
                         <Link
-                            href="/login"
+                            href={withRedirect("/login", redirect)}
                             className="text-primary font-medium hover:underline"
                         >
                             Back to login

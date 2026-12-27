@@ -19,6 +19,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCart } from "@/store/cartSlice";
 import { clearAuthErrors, logout } from "@/store/authSlice";
+import { withRedirect } from "@/lib/after-login";
 
 export function Navigation() {
   const [user, setUser] = useState(null);
@@ -37,7 +38,10 @@ export function Navigation() {
 
     setUser(userCookie ? JSON.parse(userCookie) : null);
     setToken(tokenCookie || null);
-  }, [isAuthenticated]); // Re-run when Redux auth state changes
+  }, [isAuthenticated, loading]); // Re-run when someone signs in or out, or a sign-in runs out
+
+  // Signing in from the cart or checkout comes back there
+  const backTo = pathname === "/cart" || pathname === "/checkout" ? pathname : null;
 
   const menuItems = [
     { label: "Home", href: "/" },
@@ -158,8 +162,14 @@ export function Navigation() {
             {/* Login/User Section */}
             {!user ? (
               <>
-                <Link href="/login" className="hidden md:block">
-                  <Button>Login</Button>
+                <Link
+                  href={withRedirect("/login", backTo)}
+                  className="mt-2 py-2 whitespace-nowrap text-[15px] font-medium text-foreground underline underline-offset-4 decoration-brand-tobacco/50 md:hidden"
+                >
+                  Sign in
+                </Link>
+                <Link href={withRedirect("/login", backTo)} className="hidden md:block">
+                  <Button>Sign in</Button>
                 </Link>
               </>
             ) : (
@@ -290,14 +300,18 @@ export function Navigation() {
                   <div className="border-t border-border pt-4 mt-4">
                     {!user ? (
                       <>
-                        <Link href="/login">
-                          <Button className="w-full mb-3">Login</Button>
+                        <Link href={withRedirect("/register", backTo)}>
+                          <Button className="w-full mb-3">Create my account</Button>
                         </Link>
-                        <Link href="/register">
+                        <Link href={withRedirect("/login", backTo)}>
                           <Button variant="outline" className="w-full">
-                            Sign Up
+                            Sign in
                           </Button>
                         </Link>
+                        <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                          For ordering meals and snacks, and managing your subscription. Cakes, desserts and boards
+                          don&apos;t need one.
+                        </p>
                       </>
                     ) : (
                       <>
