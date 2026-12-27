@@ -42,14 +42,6 @@ export const SPOTS = [
         photos: [{ url: "/brand/home-hero.jpg", alt: "Teriyaki chicken meal prep bowls with rice and broccoli" }],
     },
     {
-        key: "home.christmas",
-        page: "Home",
-        label: "Christmas mini cakes card (at the top)",
-        newAlt: "Christmas mini cakes by Ash's Cravings",
-        shapes: ["1:1"],
-        photos: [{ url: "/gallery/cakes/cake-22.jpg", alt: "" }],
-    },
-    {
         key: "home.cravings",
         page: "Home",
         label: "“Pick your craving” tiles",
@@ -204,7 +196,8 @@ export const SPOTS = [
     {
         key: "events.charcuterie",
         page: "Events",
-        label: "Charcuterie boards card",
+        label: "Charcuterie boards",
+        hint: "Also on the Boards page and the little card at the top of Home.",
         newAlt: "Charcuterie board by Ash's Cravings",
         shapes: ["4:3"],
         photos: [{ url: "/gallery/charcuterie/board-01.jpg", alt: "Charcuterie board with brie, berries, blood oranges, kiwi and prosciutto" }],

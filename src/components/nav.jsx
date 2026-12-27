@@ -44,6 +44,8 @@ export function Navigation() {
     { label: "Menu", href: "/menu" },
     { label: "Bundles", href: "/bundles" },
     { label: "Events", href: "/events" },
+    // Phone menu only, so the top row stays roomy
+    { label: "Charcuterie Boards", href: "/boards", phoneOnly: true },
     { label: "Cakes & Desserts", href: "/custom-cakes" },
     { label: "Subscriptions", href: "/subscriptions" },
   ];
@@ -114,7 +116,7 @@ export function Navigation() {
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center gap-6 xl:gap-8 mt-2">
-            {menuItems.map((item) => (
+            {menuItems.filter((item) => !item.phoneOnly).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

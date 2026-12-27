@@ -31,6 +31,8 @@ import {
     prettyDate,
     weekdayOf,
 } from "@/lib/special-orders"
+import { isBoard } from "@/lib/charcuterie"
+import { NYE, firstBoardDay } from "@/lib/nye-boards"
 
 const TIME_WINDOWS = [
     { value: "9:00 AM - 12:00 PM", label: "Morning", hint: "9 AM – 12 PM" },
@@ -52,7 +54,12 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
     const christmas = cartHasChristmas(items)
     const others = items.filter((i) => !isChristmasItem(i))
     const lead = Math.max(1, leadDaysFor(christmas ? others : items))
-    const earliest = dateFromToday(lead)
+    // After the New Year's Eve cutoff, an order with a board skips those days
+    const hasBoard = items.some((i) => isBoard(i.product))
+    const firstDay = () => (hasBoard ? firstBoardDay(dateFromToday(lead)) : dateFromToday(lead))
+    const earliest = firstDay()
+    const nyeClosed = earliest !== dateFromToday(lead)
+    const nyeNote = `New Year's Eve board orders are closed. The next day I can make one is ${prettyDate(earliest)}.`
     const openDays = christmas ? christmasOpenDays() : []
     const christmasDays = openDays.filter((d) => !others.length || d.date >= earliest)
     const christmasClosed = christmas && christmasDays.length === 0
@@ -144,7 +151,15 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
         if (!date) return "Please pick your date"
         if (christmas) {
             if (!christmasDays.some((d) => d.date === date)) return "Please pick one of my Christmas days"
-        } else if (date < minDate) return `Please pick ${prettyDate(minDate)} or later`
+        } else {
+            // Checked again now, in case the page was open through the cutoff
+            const first = firstDay()
+            if (date < first) {
+                return hasBoard && NYE.days.includes(date)
+                    ? `New Year's Eve board orders are closed. Please pick ${prettyDate(first)} or later.`
+                    : `Please pick ${prettyDate(first)} or later`
+            }
+        }
         if (dayFull) return dayFull
         if (method === "delivery") {
             if (!addressData.address || !addressData.latitude) return "Please choose your delivery address on the map"
@@ -317,7 +332,9 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                         <p className="text-xs text-muted-foreground">
                                             {christmas
                                                 ? "My Christmas mini cakes are ready on these days. Pick the one you'd like."
-                                                : <>{lead} {lead === 1 ? "day’s" : "days’"} notice, so {prettyDate(earliest)} or later. Need it sooner? Message me!</>}
+                                                : nyeClosed
+                                                  ? nyeNote
+                                                  : <>{lead} {lead === 1 ? "day’s" : "days’"} notice, so {prettyDate(earliest)} or later. Need it sooner? Message me!</>}
                                         </p>
                                     )}
                                 </div>
