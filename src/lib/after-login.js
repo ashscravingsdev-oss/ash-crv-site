@@ -3,8 +3,17 @@ import Cookies from "js-cookie"
 
 // Where to go after signing in, making an account or entering an email code.
 // Only pages on this site: anything else in the link is ignored.
-export const safeRedirect = (path) =>
-    typeof path === "string" && /^\/(?![/\\])/.test(path) && !/[\\\s]/.test(path) ? path : null
+export const safeRedirect = (path) => {
+    if (typeof path !== "string" || !/^\/(?![/\\])/.test(path) || /[\\\s]/.test(path)) return null
+    try {
+        // Read it the way a browser would, so "/..//other.com" can't slip through
+        const u = new URL(path, "https://site.invalid")
+        if (u.origin !== "https://site.invalid" || u.pathname.startsWith("//")) return null
+        return u.pathname + u.search + u.hash
+    } catch {
+        return null
+    }
+}
 
 // Add the way back to a sign-in link: withRedirect("/register", "/checkout")
 export const withRedirect = (href, path) => {
