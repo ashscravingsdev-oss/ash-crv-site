@@ -31,10 +31,16 @@ const buildUrl = (endpoint, includeSessionId = true) => {
 // Get or create cart
 export const fetchCart = createAsyncThunk(
     'cart/fetchCart',
-    async (_, { rejectWithValue }) => {
+    async (_, { rejectWithValue, dispatch }) => {
         try {
-            const url = buildUrl('/cart');
-            const data = await apiRequest(url);   // uses cookie token automatically
+            // A sign-in lasts a day or two. When it runs out, someone just browsing keeps
+            // browsing signed out; the cart, checkout and account pages ask them to sign in.
+            const guestOk = !/^\/(cart|checkout|account)(\/|$)/.test(window.location.pathname);
+            const data = await apiRequest(buildUrl('/cart'), { guestOk }).catch((error) => {
+                if (!guestOk || error?.status !== 401) throw error;
+                dispatch({ type: 'auth/manualLogout' });
+                return apiRequest(buildUrl('/cart'));
+            });
             if (data) {
                 Cookies.set('cart', JSON.stringify(data), { expires: 7 });
             }

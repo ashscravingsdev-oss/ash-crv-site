@@ -361,6 +361,8 @@ const authSlice = createSlice({
             state.user = null;
             state.accessToken = null;
             state.isAuthenticated = false;
+            state.signupSuccess = false;
+            state.signinSuccess = false;
             Cookies.remove('accessToken');
             Cookies.remove('user');
         },

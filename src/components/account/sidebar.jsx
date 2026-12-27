@@ -21,8 +21,8 @@ const Sidebar = () => {
 
     return (
         <Card className="lg:col-span-1 ">
-            <CardContent className="p-6">
-                <div className="space-y-1">
+            <CardContent className="p-3 lg:p-6">
+                <div className="grid grid-cols-2 gap-1 lg:grid-cols-1">
                     {/* Dashboard */}
                     <Button
                         asChild

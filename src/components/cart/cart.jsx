@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Minus, Plus, Trash2, Loader2, Tag, XCircle } from "lucide-react"
 import EmptyCart from "./empty-cart"
+import { isSignedIn } from "@/lib/after-login"
 import { cartHasDeposit, cartIsSpecial, isMenuProduct } from "@/lib/special-orders"
 import Link from "next/link"
 import { useState, useEffect } from "react"
@@ -413,6 +414,13 @@ const Cart = () => {
                             >
                                 <Link href="/checkout">Proceed to Checkout</Link>
                             </Button>
+
+                            {!cartIsSpecial(items) && !isSignedIn() && (
+                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                    Next you&apos;ll sign in or make a quick account, so you can check on your order
+                                    anytime. Your cart stays saved.
+                                </p>
+                            )}
 
                             <Button
                                 size="lg"

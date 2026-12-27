@@ -64,6 +64,27 @@ const faqs = [
         ],
     },
     {
+        category: "Your Account",
+        questions: [
+            {
+                q: "Do I need an account to order?",
+                a: "Only for meal prep: meals, snacks, wellness shots and subscriptions. Cakes, desserts and charcuterie boards don't need one. You just check out with your name, email and phone.",
+            },
+            {
+                q: "What is my account for?",
+                a: "It keeps your orders together, so you can see what you ordered, the date and where it stands. If you subscribe, it's also where you pick your meals each week, skip a week, or pause and resume.",
+            },
+            {
+                q: "How do I make an account?",
+                a: "Tap Sign in at the top of the page, then Create my account. Fill in your name, email, phone and a password, and you're signed in. It takes about a minute, and it's free.\n\nYou can also just start shopping. I'll ask you at checkout, and your cart stays saved. I'll email you a code to confirm your email too, but you can order without it.",
+            },
+            {
+                q: "I've ordered before. Why can't I sign in?",
+                a: "If you checked out without an account, your orders are saved under your email, but you haven't picked a password yet. Tap Sign in, then Forgot password, and I'll email you a code to choose one. Your past orders will be there when you sign in.",
+            },
+        ],
+    },
+    {
         category: "Cakes & Desserts",
         questions: [
             {

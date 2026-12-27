@@ -19,6 +19,7 @@ import { z } from "zod";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { clearAuthErrors, signin } from "@/store/authSlice";
+import { isSignedIn, readRedirect, useRedirect, withRedirect } from "@/lib/after-login";
 import { AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert"; // Add this if you have shadcn alert component
 
@@ -41,7 +42,9 @@ export default function LoginPage() {
     const [apiError, setApiError] = useState(null);
 
     // Get auth state from Redux
-    const { signinError, isAuthenticated, signinLoading } = useSelector((state) => state.auth);
+    const { signinError, signinLoading } = useSelector((state) => state.auth);
+    // Where they were headed, like the checkout
+    const redirect = useRedirect();
 
     const {
         register,
@@ -66,10 +69,8 @@ export default function LoginPage() {
 
     // Redirect if already authenticated
     useEffect(() => {
-        if (isAuthenticated) {
-            router.push("/account");
-        }
-    }, [isAuthenticated, router]);
+        if (isSignedIn()) router.replace(readRedirect() || "/account");
+    }, [router]);
 
     // Handle API errors from Redux
     useEffect(() => {
@@ -83,6 +84,13 @@ export default function LoginPage() {
                 errorMessage = signinError.message;
             } else if (signinError?.error) {
                 errorMessage = signinError.error;
+            }
+
+            // The order server's own wording, said plainly
+            if (/user not found/i.test(errorMessage)) {
+                errorMessage = "I don't have an account with that email. Check the spelling, or create one below.";
+            } else if (/invalid password/i.test(errorMessage)) {
+                errorMessage = "That password isn't right. Try again, or tap Forgot password.";
             }
 
             setApiError(errorMessage);
@@ -131,8 +139,8 @@ export default function LoginPage() {
 
             // Check if signin was successful
             if (signin.fulfilled.match(result)) {
-                // Redirect on success
-                router.push("/account");
+                // Back to where they were headed, or their account
+                router.replace(readRedirect() || "/account");
             }
         } catch (error) {
             // Handle unexpected errors
@@ -152,7 +160,11 @@ export default function LoginPage() {
             <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
                     <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Welcome <em className="italic font-medium text-brand-tobacco">back</em></CardTitle>
-                    <CardDescription>Sign in to your Ash's Cravings account</CardDescription>
+                    <CardDescription>
+                        {redirect === "/checkout"
+                            ? "Sign in to finish your order. Your cart is saved."
+                            : "Sign in to see your orders and manage your subscription"}
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -173,6 +185,7 @@ export default function LoginPage() {
                                 id="email"
                                 type="email"
                                 placeholder="you@example.com"
+                                autoComplete="email"
                                 {...register("email", {
                                     onChange: () => {
                                         handleInputChange("email");
@@ -197,6 +210,7 @@ export default function LoginPage() {
                             <PasswordInput
                                 id="password"
                                 placeholder="Enter your password"
+                                autoComplete="current-password"
                                 {...register("password", {
                                     onChange: () => {
                                         handleInputChange("password");
@@ -236,7 +250,7 @@ export default function LoginPage() {
 
                             </div>
                             <Link
-                                href="/forgot-password"
+                                href={withRedirect("/forgot-password", redirect)}
                                 className="text-sm text-primary hover:underline"
                             >
                                 Forgot password?
@@ -255,13 +269,13 @@ export default function LoginPage() {
 
                     <div className="mt-6 text-center text-sm">
                         <span className="text-muted-foreground">
-                            Don't have an account?{" "}
+                            New here?{" "}
                         </span>
                         <Link
-                            href="/register"
+                            href={withRedirect("/register", redirect)}
                             className="text-primary font-medium hover:underline"
                         >
-                            Sign up
+                            Create my account
                         </Link>
                     </div>
                 </CardContent>

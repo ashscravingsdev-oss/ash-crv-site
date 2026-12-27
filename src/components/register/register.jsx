@@ -1,7 +1,7 @@
 ﻿"use client"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import PasswordInput from "@/components/ui/password-input"
 import { Label } from "@/components/ui/label"
@@ -12,17 +12,34 @@ import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { useDispatch, useSelector } from "react-redux"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { signup, clearAuthErrors } from "@/store/authSlice"
+import { isSignedIn, markCodeSent, readRedirect, useRedirect, withRedirect } from "@/lib/after-login"
 import { AlertCircle } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
+const perks = [
+    "Order meals and snacks, and check on them anytime",
+    "Subscribe, then pick your meals, skip a week or pause",
+    "Your name, email and phone are ready at checkout",
+]
+
+// Phones fill in "+1 (951) 555-0100", which is longer than the order server takes
+const tidyPhone = (value) => {
+    const digits = value.replace(/\D/g, "")
+    const us = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits
+    return us.length === 10 ? `(${us.slice(0, 3)}) ${us.slice(3, 6)}-${us.slice(6)}` : `+${us}`
+}
+
+// The rules here match the order server's
 const registerSchema = z.object({
     name: z
         .string()
         .min(1, "Name is required")
-        .min(2, "Name must be at least 2 characters")
-        .regex(/^[A-Za-z\s]+$/, "Name can only contain letters"),
+        .trim()
+        .min(3, "Please enter your first and last name")
+        .max(50, "That name is a little long for my form")
+        .regex(/^[\p{L}\p{M}\s.'’-]+$/u, "Name can only contain letters"),
 
     email: z
         .string()
@@ -32,15 +49,16 @@ const registerSchema = z.object({
     phone: z
         .string()
         .min(1, "Phone number is required")
-        .regex(/^\+?[\d\s\-\(\)]{7,15}$/, "Please enter a valid phone number"),
+        .regex(/^\+?[\d\s\-().]+$/, "Please enter a valid phone number")
+        .refine((v) => /^\d{10,14}$/.test(v.replace(/\D/g, "")), "Please enter your phone number with the area code"),
 
     password: z
         .string()
         .min(1, "Password is required")
         .min(8, "Password must be at least 8 characters")
         .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-        .regex(/[0-9]/, "Password must contain at least one number")
-        .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character"),
+        .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+        .regex(/[0-9]/, "Password must contain at least one number"),
 
     confirmPassword: z.string().min(1, "Please confirm your password"),
 
@@ -56,8 +74,16 @@ const Register = () => {
     const router = useRouter();
     const dispatch = useDispatch();
     const [apiError, setApiError] = useState(null);
+    const [emailTaken, setEmailTaken] = useState(false);
+    // The form is longer than a phone screen: bring the message into view
+    const errorRef = useRef(null);
+    useEffect(() => {
+        if (apiError) errorRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, [apiError]);
 
-    const { signupError, signupLoading, signupSuccess, isAuthenticated } = useSelector((state) => state.auth);
+    const { signupError, signupLoading } = useSelector((state) => state.auth);
+    // Where they were headed, like the checkout
+    const redirect = useRedirect();
 
     const {
         register,
@@ -86,14 +112,10 @@ const Register = () => {
     const passwordValue = watch('password');
     const confirmPasswordValue = watch('confirmPassword');
 
+    // Already signed in: nothing to fill out
     useEffect(() => {
-        if (isAuthenticated) {
-            router.push("/account");
-        }
-        if (signupSuccess) {
-            router.push("/account");
-        }
-    }, [isAuthenticated, signupSuccess, router]);
+        if (isSignedIn()) router.replace(readRedirect() || "/account");
+    }, [router]);
 
     useEffect(() => {
         if (signupError) {
@@ -104,6 +126,14 @@ const Register = () => {
                 errorMessage = signupError;
             } else if (signupError?.message) {
                 errorMessage = signupError.message;
+            }
+
+            // The order server's own wording, said plainly
+            if (/email.*(already|exists)/i.test(errorMessage)) {
+                errorMessage = "You already have an account with this email.";
+                setEmailTaken(true);
+            } else if (/username.*already/i.test(errorMessage)) {
+                errorMessage = "Someone with this exact name already has an account. Please add your middle initial.";
             }
 
             // ── Handle structured express‑validator errors ──
@@ -179,17 +209,19 @@ const Register = () => {
     const onSubmit = async (data) => {
         try {
             setApiError(null);
+            setEmailTaken(false);
             dispatch(clearAuthErrors());
 
             const result = await dispatch(signup({
                 username: data.name,
                 email: data.email,
-                phone: data.phone,
+                phone: tidyPhone(data.phone),
                 password: data.password
             }));
 
             if (signup.fulfilled.match(result)) {
-                console.log("Signup successful");
+                markCodeSent();
+                router.replace(readRedirect() || "/account");
             }
         } catch (error) {
             setApiError("An unexpected error occurred. Please try again.");
@@ -207,13 +239,47 @@ const Register = () => {
             <Card className="max-w-md mx-auto rounded-2xl">
                 <CardHeader className="text-center">
                     <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Create an <em className="italic font-medium text-brand-tobacco">account</em></CardTitle>
-                    <CardDescription>Order faster and keep track of your orders</CardDescription>
+                    <p className="text-muted-foreground">
+                        {redirect === "/checkout"
+                            ? "One short form, then right back to checkout. Your cart is saved."
+                            : "One short form, about a minute, and you're signed in."}
+                    </p>
+                    <p className="text-sm">
+                        <span className="text-muted-foreground">Already have one? </span>
+                        <Link href={withRedirect("/login", redirect)} className="text-primary font-medium underline underline-offset-4">
+                            Sign in
+                        </Link>
+                    </p>
                 </CardHeader>
                 <CardContent>
+                    <div className="mb-6 border-y border-brand-tobacco/30 py-4">
+                        <ul className="space-y-1.5 text-[15px] text-foreground/85">
+                            {perks.map((perk) => (
+                                <li key={perk} className="flex gap-2.5">
+                                    <span aria-hidden="true" className="text-brand-matcha text-[0.6em] leading-[2.6]">■</span>
+                                    {perk}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-3 text-sm text-muted-foreground">
+                            Just want a cake, desserts or a board? You don&apos;t need an account for those.
+                        </p>
+                    </div>
+
                     {apiError && (
-                        <Alert variant="destructive" className="mb-4">
+                        <Alert ref={errorRef} variant="destructive" className="mb-4">
                             <AlertCircle className="h-4 w-4" />
-                            <AlertDescription>{apiError}</AlertDescription>
+                            <AlertDescription>
+                                {apiError}
+                                {emailTaken && (
+                                    <>
+                                        {" "}
+                                        <Link href={withRedirect("/login", redirect)} className="underline underline-offset-4">Sign in</Link>
+                                        , or if you&apos;ve only ordered without a password,{" "}
+                                        <Link href={withRedirect("/forgot-password", redirect)} className="underline underline-offset-4">set one here</Link>.
+                                    </>
+                                )}
+                            </AlertDescription>
                         </Alert>
                     )}
 
@@ -224,6 +290,7 @@ const Register = () => {
                             <Input
                                 id="name"
                                 placeholder="First and last name"
+                                autoComplete="name"
                                 {...register("name", {
                                     onChange: () => {
                                         handleInputChange("name");
@@ -249,6 +316,7 @@ const Register = () => {
                                 id="email"
                                 type="email"
                                 placeholder="you@example.com"
+                                autoComplete="email"
                                 {...register("email", {
                                     onChange: () => {
                                         handleInputChange("email");
@@ -267,13 +335,14 @@ const Register = () => {
                             )}
                         </div>
 
-                        {/* Phone Number (NEW) */}
+                        {/* Phone Number */}
                         <div className="space-y-2">
                             <Label htmlFor="phone">Phone</Label>
                             <Input
                                 id="phone"
                                 type="tel"
                                 placeholder="(555) 123-4567"
+                                autoComplete="tel"
                                 {...register("phone", {
                                     onChange: () => {
                                         handleInputChange("phone");
@@ -298,6 +367,7 @@ const Register = () => {
                             <PasswordInput
                                 id="password"
                                 placeholder="Create a password"
+                                autoComplete="new-password"
                                 {...register("password", {
                                     onChange: () => {
                                         handleInputChange("password");
@@ -317,8 +387,8 @@ const Register = () => {
                             <div className="text-[13px] text-muted-foreground mt-1 space-y-1">
                                 <p className={password?.length >= 8 ? "text-green-600" : ""}>• At least 8 characters</p>
                                 <p className={/[A-Z]/.test(password) ? "text-green-600" : ""}>• One uppercase letter</p>
+                                <p className={/[a-z]/.test(password) ? "text-green-600" : ""}>• One lowercase letter</p>
                                 <p className={/[0-9]/.test(password) ? "text-green-600" : ""}>• One number</p>
-                                <p className={/[^A-Za-z0-9]/.test(password) ? "text-green-600" : ""}>• One special character</p>
                             </div>
                         </div>
 
@@ -328,6 +398,7 @@ const Register = () => {
                             <PasswordInput
                                 id="confirmPassword"
                                 placeholder="Confirm your password"
+                                autoComplete="new-password"
                                 {...register("confirmPassword", {
                                     onChange: () => {
                                         handleInputChange("confirmPassword");
@@ -395,13 +466,6 @@ const Register = () => {
                             {signupLoading ? "Creating your account..." : "Create my account"}
                         </Button>
                     </form>
-
-                    <div className="mt-6 text-center text-sm">
-                        <span className="text-muted-foreground">Already have an account? </span>
-                        <Link href="/login" className="text-primary font-medium hover:underline">
-                            Sign in
-                        </Link>
-                    </div>
                 </CardContent>
             </Card>
         </div>
