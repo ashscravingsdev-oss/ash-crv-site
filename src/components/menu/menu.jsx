@@ -194,7 +194,7 @@ const Menu = () => {
                 <h1 className="font-serif font-semibold text-5xl md:text-6xl leading-[0.98] text-brand-heading mb-3">
                     The <em className="italic font-medium text-brand-tobacco">menu</em>
                 </h1>
-                <p className="text-lg md:text-xl text-foreground/85">Fresh meals, made from scratch. Delivery or pickup every Tuesday.</p>
+                <p className="text-lg md:text-xl text-foreground/85">{pickWeekMeals(allProducts).length > 0 ? "Fresh meals" : "Snacks and sweets"}, made from scratch. Delivery or pickup every Tuesday.</p>
             </motion.div>
 
             {/* This week's meals at a glance, so nobody has to scroll to find them */}

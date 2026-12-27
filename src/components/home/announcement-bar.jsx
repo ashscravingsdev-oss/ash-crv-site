@@ -26,7 +26,7 @@ const AnnouncementBar = ({ boards = true, nye = false }) => {
                     </Link>
                 )}
                 <span className={boards ? "hidden sm:inline" : ""}><span className="text-brand-matcha">■</span> Delivery &amp; pickup every Tuesday</span>
-                <span className="hidden md:inline"><span className="text-brand-matcha">■</span> Meal prep orders close Sunday night</span>
+                <span className="hidden md:inline"><span className="text-brand-matcha">■</span> Order by Sunday at 8 PM</span>
             </div>
         </div>
     )

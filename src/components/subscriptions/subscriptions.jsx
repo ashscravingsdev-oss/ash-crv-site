@@ -55,20 +55,24 @@ const Heading = ({ className = "" }) => (
     </h1>
 )
 
-const Intro = () => (
+const Intro = ({ paused }) => (
     <p className="text-lg md:text-xl text-foreground/85 leading-relaxed">
-        Pick a bundle once. Fresh meals every Tuesday, weekly or every other week, for delivery or pickup.
+        {paused
+            ? "Meal subscriptions are on a little break and will be back with my new menu. Snacks and sweets are still here."
+            : "Pick a bundle once. Fresh meals every Tuesday, weekly or every other week, for delivery or pickup."}
     </p>
 )
 
-const Actions = () => (
+const Actions = ({ paused }) => (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-1">
-        <Link href={START} className={buttonClass}>
-            Start my subscription <span aria-hidden="true">→</span>
+        <Link href={paused ? "/menu" : START} className={buttonClass}>
+            {paused ? "See the menu" : "Start my subscription"} <span aria-hidden="true">→</span>
         </Link>
-        <Link href="/menu" className={linkClass}>
-            See this week&apos;s menu
-        </Link>
+        {!paused && (
+            <Link href="/menu" className={linkClass}>
+                See this week&apos;s menu
+            </Link>
+        )}
     </div>
 )
 
@@ -217,14 +221,14 @@ const ThisWeek = ({ menu }) =>
         </section>
     )
 
-const Page = ({ meals, others, fromPerMeal, menu }) => (
+const Page = ({ meals, others, fromPerMeal, menu, paused }) => (
     <>
         <section className="container mx-auto px-4 pt-8 pb-14 md:pt-14 md:pb-20">
             <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
                 <motion.div initial="initial" animate="animate" variants={fadeUp} className="space-y-6 max-w-2xl">
                     <Heading />
-                    <Intro />
-                    <Actions />
+                    <Intro paused={paused} />
+                    <Actions paused={paused} />
                 </motion.div>
                 <div className="relative">
                     <Photo className="aspect-[4/3] md:aspect-[5/4] rounded-[18px]">
@@ -279,11 +283,13 @@ const Subscriptions = () => {
         const all = [...(bundles || [])].sort((a, b) => Number(a.price) - Number(b.price))
         return { meals: all.filter((b) => mealCount(b) > 0), others: all.filter((b) => !mealCount(b)) }
     }, [bundles])
+    // Only once the bundles have loaded: no meal bundle on means subscriptions are paused
+    const paused = (bundles || []).length > 0 && meals.length === 0
     const fromPerMeal = meals.length ? Math.min(...meals.map(perMeal)) : 0
 
     return (
         <div>
-            <Page meals={meals} others={others} fromPerMeal={fromPerMeal} menu={menu} />
+            <Page paused={paused} meals={meals} others={others} fromPerMeal={fromPerMeal} menu={menu} />
             <Details />
         </div>
     )

@@ -55,6 +55,7 @@ const Bundles = () => {
         () => [...(bundles || [])].sort((a, b) => Number(a.price) - Number(b.price)),
         [bundles]
     )
+    const mealBundlesOn = sortedBundles.some((b) => /\d+\s*meals?/i.test(b.name || ""))
 
     // Load every bundle's template so each size card can say "Pick any 5"
     useEffect(() => {
@@ -183,6 +184,8 @@ const Bundles = () => {
             </motion.div>
 
             <div className="container mx-auto px-4 max-w-5xl">
+                {/* No meal bundles on right now: say so above whatever is left, like ginger shots */}
+                {sortedBundles.length > 0 && !mealBundlesOn && <MealPrepBreak center className="mb-10" />}
                 {loading && sortedBundles.length === 0 ? (
                     <div className="flex justify-center py-16">
                         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />

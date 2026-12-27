@@ -191,7 +191,7 @@ const CustomCakes = () => {
                             Sweets by <em className="italic text-brand-tobacco">the dozen</em>
                         </h2>
                         <p className="text-lg text-foreground/85 leading-relaxed">
-                            For birthdays, showers or just because. Mix and match your favorites.
+                            For birthdays, showers or just because. Pick your flavors, 2 dozen of each.
                         </p>
                         <DessertRules cheesecakes={false} />
                     </div>

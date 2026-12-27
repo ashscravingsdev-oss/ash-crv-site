@@ -37,7 +37,7 @@ export default function FeaturedProducts() {
                         Fresh <em className="italic text-brand-tobacco">picks</em>
                     </h2>
                     <p className="text-lg text-foreground/80 leading-relaxed max-w-xl">
-                        Order by Sunday, and I&apos;ll cook it fresh for Tuesday, delivery or pickup.
+                        Order by Sunday at 8 PM, and I&apos;ll cook it fresh for Tuesday, delivery or pickup.
                     </p>
                 </div>
                 {!showSkeleton && mealsOn && (

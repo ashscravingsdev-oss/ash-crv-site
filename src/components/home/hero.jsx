@@ -35,6 +35,8 @@ const BoardsCard = ({ nye }) => {
 
 // boards: false when no board sizes are on in the admin, so the card hides
 const HeroSection = ({ meals = [], boards = true, nye = false }) => {
+    // null means the menu couldn't be read, so the everyday wording stays
+    const mealsOff = Array.isArray(meals) && meals.length === 0
     return (
         <section className="container mx-auto px-4 pt-10 pb-16 md:pt-14 md:pb-24">
             <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center md:items-start">
@@ -49,7 +51,7 @@ const HeroSection = ({ meals = [], boards = true, nye = false }) => {
                         className="font-serif italic text-xl md:text-2xl text-brand-tobacco-deep"
                     >
                         <span aria-hidden="true" className="not-italic text-brand-matcha text-[0.55em] align-[0.2em] mr-2">■</span>
-                        Fresh meal prep, delivered weekly
+                        {mealsOff ? "Made from scratch in Eastvale" : "Fresh meal prep, delivered weekly"}
                     </motion.p>
 
                     <motion.h1
@@ -63,7 +65,9 @@ const HeroSection = ({ meals = [], boards = true, nye = false }) => {
                         variants={fadeUp}
                         className="text-lg md:text-xl text-foreground/85 leading-relaxed max-w-xl"
                     >
-                        Homemade meal prep delivered every week, plus custom cakes, desserts, events and private chef nights,{" "}
+                        {mealsOff
+                            ? "Snacks, sweets, custom cakes, desserts, events and private chef nights,"
+                            : "Homemade meal prep delivered every week, plus custom cakes, desserts, events and private chef nights,"}{" "}
                         <span className="border-b-2 border-dashed border-brand-tobacco">made fresh, with love</span>.
                     </motion.p>
 
