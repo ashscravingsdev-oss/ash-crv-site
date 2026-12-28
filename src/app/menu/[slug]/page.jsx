@@ -9,7 +9,7 @@ const API = process.env.NEXT_PUBLIC_BACKEND_URL
 // Used when the item can't be looked up in time (the page itself still loads it)
 const GENERAL = {
   title: "Menu - Ash's Cravings | Fresh Meal Prep in Eastvale, CA",
-  description: "See this week's menu from Ash's Cravings: homemade meal prep, made from scratch in Eastvale, CA. Order by Sunday for delivery or pickup on Tuesday.",
+  description: "See this week's menu from Ash's Cravings: homemade meal prep, made from scratch in Eastvale, CA. Order online for weekly delivery or pickup.",
 }
 
 // The item's name, description and photo, for search engines and for the preview

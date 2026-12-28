@@ -29,7 +29,7 @@ const sections = [
                 list: [
                     "Prices are in US dollars and can change. You pay the price shown when you order, plus any delivery fee and tax shown at checkout.",
                     "On the website you pay by card, through Square. For cakes, desserts, events and private chef nights, I also take Zelle or a payment link.",
-                    "Meal prep is made to order for Tuesdays. Order before the Sunday cutoff shown at checkout to get your meals that Tuesday.",
+                    "Meal prep is made to order for the delivery day shown at checkout. Order before orders close to get your meals that day.",
                     "I may change or stop offering any part of what I sell at any time.",
                 ],
             },
@@ -53,8 +53,8 @@ const sections = [
             {
                 list: [
                     "A subscription repeats your bundle every week or every 2 weeks until you pause or stop it.",
-                    "Your card on file is charged automatically for each order, after the Sunday cutoff for that week.",
-                    "To skip a week or pause, do it from your account before the Sunday cutoff and you won't be charged for that week.",
+                    "Your card on file is charged automatically for each order, after the weekly cutoff for that week.",
+                    "To skip a week or pause, do it from your account before the weekly cutoff and you won't be charged for that week.",
                     "Anything else you add when you subscribe, like a treat or a single meal, comes with your first order only.",
                     "If I change what a subscription costs or how it works, I'll let you know at least 30 days ahead.",
                 ],
@@ -80,7 +80,7 @@ const sections = [
         blocks: [
             {
                 list: [
-                    ["Meal prep:", " you can change or cancel before the Sunday cutoff. After that I've already shopped for your meals, so that week can't be refunded."],
+                    ["Meal prep:", " you can change or cancel before the weekly cutoff. After that I've already shopped for your meals, so that week can't be refunded."],
                     ["Cakes, desserts, events and private chef nights:", " see Deposits above."],
                     ["Something wrong with your order?", " Tell me within 24 hours of getting it. I'll look into it and may offer a refund, a credit or a replacement."],
                     "Approved refunds go back to your original payment method, usually within 5 to 10 business days.",

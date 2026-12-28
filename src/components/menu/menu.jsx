@@ -19,6 +19,7 @@ import WeekMeals from "./week-meals"
 import MealPrepBreak from "./meal-prep-break"
 import { pickWeekMeals } from "@/lib/week-meals"
 import WakingNote from "@/components/ui/waking-note"
+import { useOrderDays } from "@/lib/use-order-days"
 
 const DESSERTS = "Desserts"
 // Ash's tab order (by category name): food, then drinks, then anything new she
@@ -54,6 +55,7 @@ const JuiceBreak = ({ onBack }) => (
 
 const Menu = () => {
     const dispatch = useDispatch()
+    const days = useOrderDays()
     const {
         products: allProducts,
         categories,
@@ -194,7 +196,7 @@ const Menu = () => {
                 <h1 className="font-serif font-semibold text-5xl md:text-6xl leading-[0.98] text-brand-heading mb-3">
                     The <em className="italic font-medium text-brand-tobacco">menu</em>
                 </h1>
-                <p className="text-lg md:text-xl text-foreground/85">{pickWeekMeals(allProducts).length > 0 ? "Fresh meals" : "Snacks and sweets"}, made from scratch. Delivery or pickup every Tuesday.</p>
+                <p className="text-lg md:text-xl text-foreground/85">{pickWeekMeals(allProducts).length > 0 ? "Fresh meals" : "Snacks and sweets"}, made from scratch. {days ? `${days.closes ? `Order by ${days.closes} for` : "Next"} delivery or pickup ${days.ready}.` : "Delivery or pickup every week."}</p>
             </motion.div>
 
             {/* This week's meals at a glance, so nobody has to scroll to find them */}

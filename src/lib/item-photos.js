@@ -1,6 +1,7 @@
 // Photos kept with the site for items that don't have one in the admin yet.
 // A photo set in the admin always wins, so uploading one there replaces these.
 const PHOTOS = {
+    "miso-salmon": ["/menu/honey-miso-salmon.jpg"],
     "banana-bread-protein-balls": [
         "/menu/banana-bread-protein-balls.jpg",
         "/menu/banana-bread-protein-balls-2.jpg",

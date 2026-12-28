@@ -59,7 +59,7 @@ const Intro = ({ paused }) => (
     <p className="text-lg md:text-xl text-foreground/85 leading-relaxed">
         {paused
             ? "Meal subscriptions are on a little break and will be back with my new menu. Snacks and sweets are still here."
-            : "Pick a bundle once. Fresh meals every Tuesday, weekly or every other week, for delivery or pickup."}
+            : "Pick a bundle once. Fresh meals every week or every other week, for delivery or pickup."}
     </p>
 )
 
