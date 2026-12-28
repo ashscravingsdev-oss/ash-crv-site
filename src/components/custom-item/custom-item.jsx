@@ -8,10 +8,11 @@ import { Loader2, Check } from "lucide-react"
 import { toast } from "sonner"
 import { addToCart, fetchCart } from "@/store/cartSlice"
 import { DEPOSIT_RATE, money } from "@/lib/special-orders"
+import { useOrderDays } from "@/lib/use-order-days"
 import WakingNote from "@/components/ui/waking-note"
 
 const explore = [
-    { href: "/menu", eyebrow: "Every week", title: "Meal prep", text: "Homemade meals, with delivery or pickup every Tuesday." },
+    { href: "/menu", eyebrow: "Every week", title: "Meal prep", text: "Homemade meals, with delivery or pickup every week." },
     { href: "/menu?tab=desserts", eyebrow: "By the dozen", title: "Desserts", text: "Cookies, cupcakes, cheesecakes, strawberries and more." },
     { href: "/subscriptions", eyebrow: "Set it and forget it", title: "Subscriptions", text: "Your favorites every week or every 2 weeks." },
     { href: "/about", eyebrow: "Hi, I'm Ash!", title: "My story", text: "Why I cook everything from scratch." },
@@ -23,6 +24,7 @@ const explore = [
  */
 const CustomItem = ({ token }) => {
     const dispatch = useDispatch()
+    const days = useOrderDays()
     const router = useRouter()
     const { cart } = useSelector((state) => state.cart)
 
@@ -172,7 +174,7 @@ const CustomItem = ({ token }) => {
                                         <>
                                             <div className="flex justify-between gap-6 py-3">
                                                 <dt className="text-muted-foreground">Delivery</dt>
-                                                <dd>Tuesday, delivery or pickup</dd>
+                                                <dd>{days ? days.ready : "Weekly"}, delivery or pickup</dd>
                                             </div>
                                             {item.allow_subscription && (
                                                 <div className="flex justify-between gap-6 py-3">

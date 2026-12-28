@@ -350,7 +350,7 @@ const Bundles = () => {
                             <p>
                                 <span className="font-semibold text-brand-espresso">How your subscription works:</span> your bundle
                                 repeats {frequencyLabel(frequency)}. My menu changes, so you can pick new favorites from your
-                                account before the Sunday cutoff.
+                                account before the weekly cutoff.
                             </p>
                             <p>
                                 If you don&apos;t pick, I&apos;ll repeat your last picks and swap anything that&apos;s off the

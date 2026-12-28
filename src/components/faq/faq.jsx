@@ -18,7 +18,7 @@ const faqs = [
         questions: [
             {
                 q: "When do you deliver?",
-                a: "I deliver every Tuesday, and you can pick up on Tuesdays too. You'll choose your time window at checkout. Order by Sunday at 8 PM to get your order that Tuesday.",
+                a: "I deliver once a week, and you can pick up that day too. You'll see the exact day and pick a time at checkout, before you pay.",
             },
             {
                 q: "Is there a delivery fee? Can I pick up instead?",
@@ -55,7 +55,7 @@ const faqs = [
         questions: [
             {
                 q: "How do subscriptions work?",
-                a: "Subscriptions are for bundles. Pick a bundle and how often (every week or every 2 weeks), then pick new meals from your account each week before the Sunday cutoff. If you don't pick, I'll repeat your last picks and swap anything that's off the menu for a chef's choice.",
+                a: "Subscriptions are for bundles. Pick a bundle and how often (every week or every 2 weeks), then pick new meals from your account each week before orders close. If you don't pick, I'll repeat your last picks and swap anything that's off the menu for a chef's choice.",
             },
             {
                 q: "Can I skip a week?",

@@ -389,7 +389,7 @@ const DeliverySchedule = ({
                         <div className="space-y-2 text-sm text-muted-foreground">
                             <p>
                                 Your meal plan comes {frequencyLabel(frequency)}. Your card is saved and charged
-                                automatically for each delivery, after the Sunday cutoff, so you don&apos;t have to reorder.
+                                automatically for each delivery, after the weekly cutoff, so you don&apos;t have to reorder.
                                 {extras.length > 0 && ` With this first order only: ${listNames(extras)}.`}
                             </p>
                             <p>Skip a week or pause anytime from your account.</p>
@@ -401,7 +401,7 @@ const DeliverySchedule = ({
                                 {extras.length > 0 && ` With this first order only: ${listNames(extras)}.`}
                             </p>
                             <p>
-                                Pick new meals from your account before the Sunday cutoff, or I&apos;ll repeat your last
+                                Pick new meals from your account before the weekly cutoff, or I&apos;ll repeat your last
                                 picks (with a chef&apos;s choice for anything off the menu). Skip or pause anytime.
                             </p>
                         </div>

@@ -9,7 +9,7 @@ export default function MenuPage() {
     <div className="min-h-screen">
       <SEO
         title="Menu - Ash's Cravings | Fresh Meal Prep in Eastvale, CA"
-        description="See this week's menu from Ash's Cravings: homemade meal prep, made from scratch in Eastvale, CA. Order by Sunday for delivery or pickup on Tuesday."
+        description="See this week's menu from Ash's Cravings: homemade meal prep, made from scratch in Eastvale, CA. Order online for weekly delivery or pickup."
         keywords={[
           "meal prep delivery",
           "healthy food menu",

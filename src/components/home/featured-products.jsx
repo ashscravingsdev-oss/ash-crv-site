@@ -8,9 +8,11 @@ import { isTreat } from "@/lib/treats"
 import ProductItem from "@/components/menu/product-item"
 import { isMeal } from "@/lib/week-meals"
 import Link from "next/link";
+import { useOrderDays } from "@/lib/use-order-days"
 
 export default function FeaturedProducts() {
     const dispatch = useDispatch()
+    const days = useOrderDays()
     const { products, loading, error } = useSelector((state) => state.products)
 
     useEffect(() => {
@@ -37,7 +39,9 @@ export default function FeaturedProducts() {
                         Fresh <em className="italic text-brand-tobacco">picks</em>
                     </h2>
                     <p className="text-lg text-foreground/80 leading-relaxed max-w-xl">
-                        Order by Sunday at 8 PM, and I&apos;ll cook it fresh for Tuesday, delivery or pickup.
+                        {days
+                            ? `${days.closes ? `Order by ${days.closes}, and` : "Order now, and"} I'll cook it fresh for ${days.ready}, delivery or pickup.`
+                            : "Order online, and I'll cook it fresh for you, delivery or pickup."}
                     </p>
                 </div>
                 {!showSkeleton && mealsOn && (

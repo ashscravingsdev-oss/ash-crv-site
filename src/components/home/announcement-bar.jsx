@@ -3,11 +3,13 @@
 import Link from "next/link"
 import { NYE } from "@/lib/nye-boards"
 import { useNye } from "@/lib/use-nye"
+import { useOrderDays } from "@/lib/use-order-days"
 
 // boards: false when no board sizes are on in the admin, so the line hides.
 // nye: whether New Year's Eve orders were open when the page was made.
 const AnnouncementBar = ({ boards = true, nye = false }) => {
     const nyeNow = useNye(nye)
+    const days = useOrderDays()
 
     return (
         <div className="bg-brand-sand text-brand-heading border-b border-border">
@@ -25,8 +27,10 @@ const AnnouncementBar = ({ boards = true, nye = false }) => {
                         )}
                     </Link>
                 )}
-                <span className={boards ? "hidden sm:inline" : ""}><span className="text-brand-matcha">■</span> Delivery &amp; pickup every Tuesday</span>
-                <span className="hidden md:inline"><span className="text-brand-matcha">■</span> Weekly orders close Sunday at 8 PM</span>
+                <span className={boards ? "hidden sm:inline" : ""}><span className="text-brand-matcha">■</span> {days ? `Next delivery & pickup ${days.short}` : "Delivery & pickup every week"}</span>
+                {days?.closes && (
+                    <span className="hidden md:inline"><span className="text-brand-matcha">■</span> Orders close {days.closes}</span>
+                )}
             </div>
         </div>
     )
