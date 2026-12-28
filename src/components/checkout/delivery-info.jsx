@@ -43,7 +43,7 @@ const DeliveryInfo = ({
                 {pickup ? (
                     // Pickup needs no address from the customer
                     <p className="text-sm text-muted-foreground">
-                        Pickup is in Eastvale, CA. I&apos;ll text you the address before your pickup day.
+                        Pickup is in Eastvale, CA. I&apos;ll text you the address as soon as it&apos;s ready.
                     </p>
                 ) : (
                     /* Map / Address */

@@ -315,7 +315,7 @@ const DeliverySchedule = ({
                 <div className="space-y-3">
                     <Label className="flex items-center gap-2">
                         <Clock className="w-4 h-4" />
-                        {How} Time *
+                        What time works best? *
                     </Label>
 
                     {timeSlots.length > 0 ? (
@@ -333,7 +333,7 @@ const DeliverySchedule = ({
                                 </SelectContent>
                             </Select>
                             <p className="text-xs text-muted-foreground">
-                                Choose a one-hour window for your {how}.
+                                {pickup ? "I'll text you as soon as it's ready." : "I'll text you when it's on the way."}
                             </p>
                         </>
                     ) : deliveryDay ? (

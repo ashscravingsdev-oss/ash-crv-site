@@ -305,7 +305,7 @@ const CustomOrder = ({ token }) => {
                                         <Store className="h-4 w-4 mt-0.5 shrink-0 text-brand-tobacco-deep" aria-hidden="true" />
                                         <span>
                                             Pickup in Eastvale
-                                            <span className="block text-muted-foreground">I&apos;ll text you the address</span>
+                                            <span className="block text-muted-foreground">I&apos;ll text you the address as soon as it&apos;s ready</span>
                                         </span>
                                     </>
                                 )}

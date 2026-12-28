@@ -67,7 +67,7 @@ const sections = [
             {
                 list: [
                     "I deliver within my delivery area. The fee depends on your address, and you'll see it at checkout before you pay.",
-                    "Pickup is free and is in Eastvale. I'll text you the address after you order.",
+                    "Pickup is free and is in Eastvale. I'll text you the address as soon as it's ready.",
                     "Delivery windows are my best estimate. Traffic and weather can change them.",
                     "Please give me the right address and be there for your delivery, or tell me where to leave it. I'm not responsible for an order left where you asked, or for an order that goes wrong because the address was wrong.",
                     "If you miss your delivery or pickup, message me within 24 hours. Whether I can refund or redeliver is up to me, and it may cost extra.",

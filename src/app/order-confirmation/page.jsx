@@ -116,8 +116,8 @@ function OrderConfirmationContent() {
 
   const steps = [
     { title: "Check your email", text: email ? `Your receipt is on its way to ${email}.` : "Your receipt is on its way to your inbox." },
-    { title: "I'll text you", text: pickup ? "With the pickup address, and if I have any questions." : "If I have any questions about your order." },
-    { title: pickup ? "Pickup day" : "Delivery day", text: [formatDay(), delivery_time_slot].filter(Boolean).join(" · ") },
+    { title: "I'll text you", text: pickup ? "As soon as it's ready, with the pickup address." : "When it's on the way, and if I have any questions." },
+    { title: pickup ? "Pickup day" : "Delivery day", text: [formatDay(), delivery_time_slot && `you asked for ${delivery_time_slot}`].filter(Boolean).join(", ") },
   ];
 
   return (
