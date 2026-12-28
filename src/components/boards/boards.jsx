@@ -74,14 +74,14 @@ const Boards = ({ sizes, nye }) => {
 
     return (
         <section className="md:container md:mx-auto md:px-4 md:pt-12 md:pb-16">
-            <div className="grid md:grid-cols-[3fr_7fr] md:gap-10 lg:gap-16">
-                {/* Phones: a short strip, so the sizes show right away. Bigger screens: as tall as the words. */}
-                <div className="relative h-[150px] sm:h-[220px] md:h-auto md:min-h-[560px] md:max-h-[760px] md:rounded-[18px] overflow-hidden bg-brand-latte">
+            <div className="grid md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-16">
+                {/* Phones: the board across the top. */}
+                <div className="relative h-[74vw] max-h-[420px] md:h-auto md:max-h-none md:aspect-[4/5] md:self-start md:rounded-[18px] overflow-hidden bg-brand-latte">
                     {photo && (
                         <picture>
                             <source media="(min-width: 768px)" srcSet={sized(tall.url, 1000)} />
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={sized(wide.url, 1000)} alt={photo.alt} className="absolute inset-0 w-full h-full object-cover" />
+                            <img src={sized(wide.url, 1000)} alt={photo.alt} className="absolute inset-0 w-full h-full object-cover object-right-bottom" />
                         </picture>
                     )}
                 </div>

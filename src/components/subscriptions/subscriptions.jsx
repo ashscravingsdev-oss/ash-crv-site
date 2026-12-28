@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { withPhoto } from "@/lib/item-photos"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { useDispatch, useSelector } from "react-redux"
@@ -270,7 +271,7 @@ const Subscriptions = () => {
         fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/products?order_type=meal_prep&limit=100`)
             .then((r) => (r.ok ? r.json() : null))
             .then((d) => {
-                const list = (d?.products || []).filter((p) => p.is_active && p.image_url && p.category?.name === "Meals")
+                const list = (d?.products || []).map(withPhoto).filter((p) => p.is_active && p.image_url && p.category?.name === "Meals")
                 if (alive) setMenu(list)
             })
             .catch(() => {})
