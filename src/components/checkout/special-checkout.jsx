@@ -339,7 +339,7 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                     )}
                                 </div>
                                 <div className="space-y-2">
-                                    <Label>Time</Label>
+                                    <Label>What time works best?</Label>
                                     <div className="flex gap-2">
                                         {TIME_WINDOWS.map((w) => (
                                             <button
@@ -356,6 +356,9 @@ const SpecialCheckout = ({ cart, items, subtotal, taxTotal, couponDiscount, curr
                                             </button>
                                         ))}
                                     </div>
+                                    <p className="text-xs text-muted-foreground">
+                                        {method === "pickup" ? "I'll text you as soon as it's ready." : "I'll text you when it's on the way."}
+                                    </p>
                                 </div>
                             </div>
 
