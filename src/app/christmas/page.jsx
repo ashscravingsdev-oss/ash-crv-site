@@ -14,7 +14,8 @@ export default function ChristmasPage() {
     <div className="min-h-screen">
       <SEO
         title="Christmas Mini Cakes - Ash's Cravings | Eastvale, CA"
-        description="4-inch Christmas mini cakes, each in its own gift box and every design different. $45 each or 2 for $85. Pickup Dec 19 or Dec 23 in Eastvale, CA."
+        description="My 4-inch Christmas mini cakes, each in its own gift box and every design different. Orders are closed for the season."
+        noindex
         keywords={["christmas mini cakes", "christmas cake", "holiday gift", "mini cake gift box", "Eastvale bakery"]}
         url="/christmas"
         type="website"

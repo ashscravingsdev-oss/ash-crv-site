@@ -18,11 +18,15 @@ const faqs = [
         questions: [
             {
                 q: "When do you deliver?",
-                a: "I deliver every Tuesday, and you can pick up on Tuesdays too. You'll choose your time window at checkout. Order by Sunday to get your meals that Tuesday.",
+                a: "I deliver every Tuesday, and you can pick up on Tuesdays too. You'll choose your time window at checkout. Order by Sunday at 8 PM to get your order that Tuesday.",
             },
             {
                 q: "Is there a delivery fee? Can I pick up instead?",
                 a: "Delivery has a fee based on your address, and you'll see it at checkout before you pay. Pickup is free: choose it at checkout and I'll text you the address.",
+            },
+            {
+                q: "Where do you deliver?",
+                a: "In and around Eastvale. Put your address in at checkout and you'll see right away if I can reach you and what delivery costs, before you pay. Pickup in Eastvale is always free.",
             },
             {
                 q: "What if I'm not home for delivery?",
@@ -64,6 +68,27 @@ const faqs = [
         ],
     },
     {
+        category: "Your Account",
+        questions: [
+            {
+                q: "Do I need an account to order?",
+                a: "Only for meal prep: meals, snacks, wellness shots and subscriptions. Cakes, desserts and charcuterie boards don't need one. You just check out with your name, email and phone.",
+            },
+            {
+                q: "What is my account for?",
+                a: "It keeps your orders together, so you can see what you ordered, the date and where it stands. If you subscribe, it's also where you pick your meals each week, skip a week, or pause and resume.",
+            },
+            {
+                q: "How do I make an account?",
+                a: "Tap Sign in at the top of the page, then Create my account. Fill in your name, email, phone and a password, and you're signed in. It takes about a minute, and it's free.\n\nYou can also just start shopping. I'll ask you at checkout, and your cart stays saved. I'll email you a code to confirm your email too, but you can order without it.",
+            },
+            {
+                q: "I've ordered before. Why can't I sign in?",
+                a: "If you checked out without an account, your orders are saved under your email, but you haven't picked a password yet. Tap Sign in, then Forgot password, and I'll email you a code to choose one. Your past orders will be there when you sign in.",
+            },
+        ],
+    },
+    {
         category: "Cakes & Desserts",
         questions: [
             {
@@ -76,7 +101,7 @@ const faqs = [
             },
             {
                 q: "Do you sell desserts by the dozen?",
-                a: "Yes! Cookies, cupcakes, chocolate strawberries and dessert cups, from $44 a dozen, plus 8\" cheesecakes sold whole. Each flavor is a 2 dozen minimum, and I need 10 days' notice. You can order them right on the Cakes & Desserts page or the Menu.",
+                a: "Yes! Cookies, cupcakes, chocolate strawberries and dessert cups, from $44 a dozen with a 2 dozen minimum per flavor, plus 8\" cheesecakes sold whole. I need 10 days' notice. You can order them right on the Cakes & Desserts page or the Menu.",
             },
         ],
     },

@@ -20,11 +20,11 @@ import { toast } from "sonner"
 import { apiRequest } from "@/lib/apiRequest"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import AccountGate from "./account-gate"
+import EmailCodeNote from "@/components/account/email-code-note"
 
 const Checkout = () => {
     const dispatch = useDispatch()
-    const router = useRouter()
     const mapboxAccessToken = process.env.NEXT_PUBLIC_MAP_BOX_ACCESS_TOKEN
     const mapRef = useRef(null)
     const [step, setStep] = useState(1)
@@ -103,12 +103,10 @@ const Checkout = () => {
     }, [dispatch])
 
     // Desserts, cakes and custom items can check out without an account;
-    // weekly meal prep still needs one (for picks and subscriptions).
+    // weekly meal prep still needs one (for picks and subscriptions). Signing in or
+    // making an account comes right back here, with the cart.
     const special = cartIsSpecial(items)
     const needsLogin = !isLoggedIn && !cartLoading && cart && items?.length > 0 && !special
-    useEffect(() => {
-        if (needsLogin) router.replace('/login?redirect=' + encodeURIComponent('/checkout'))
-    }, [needsLogin, router])
 
     useEffect(() => {
         if (cart?.id) {
@@ -342,12 +340,13 @@ const Checkout = () => {
         )
     }
 
-    if (needsLogin) return null
+    if (needsLogin) return <AccountGate />
 
     return (
         <div className="container mx-auto px-4 pt-8">
             <h1 className="text-4xl font-semibold mb-8">Checkout</h1>
             <CheckoutProgress currentStep={step} />
+            {step === 1 && <EmailCodeNote newOnly redirect="/checkout" className="mb-8" />}
 
             <div className="grid lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2">

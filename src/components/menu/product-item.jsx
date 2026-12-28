@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { useDispatch, useSelector } from "react-redux"
-import { addToCart } from "@/store/cartSlice"
+import { addToCart, fetchCart } from "@/store/cartSlice"
 import { useState } from "react"
 import { ShoppingCart, Loader2, Check } from "lucide-react"
 import { toast } from "sonner"
@@ -24,16 +24,13 @@ const ProductItem = ({ product }) => {
         e.preventDefault() // Prevent navigation to product page
         e.stopPropagation() // Stop event bubbling
 
-        if (!cart?.id) {
-            // toast.error("Cart not initialized")
-            return
-        }
-
         setIsAdding(true)
 
         try {
-            const result = await dispatch(addToCart({
-                cart_id: cart.id,
+            // The cart may still be loading on a slow phone, so fetch it before adding
+            const cartId = cart?.id || (await dispatch(fetchCart()).unwrap())?.id
+            await dispatch(addToCart({
+                cart_id: cartId,
                 product_id: product.id,
                 quantity: 1
             })).unwrap()

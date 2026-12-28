@@ -63,11 +63,11 @@ const ActiveSubscription = ({
                 </div>
 
                 {/* Pause/Resume */}
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                     {subscription.status === "active" ? (
                         <Button
                             variant="outline"
-                            className="flex-1 bg-transparent"
+                            className="sm:flex-1 bg-transparent"
                             onClick={() => onPause(subscription.id)}
                         >
                             Pause Subscription
@@ -75,14 +75,14 @@ const ActiveSubscription = ({
                     ) : subscription.status === "paused" ? (
                         <Button
                             variant="outline"
-                            className="flex-1 bg-transparent"
+                            className="sm:flex-1 bg-transparent"
                             onClick={() => onResume(subscription.id)}
                         >
                             Resume Subscription
                         </Button>
                     ) : null}
                     {subscription.status === "active" && (
-                        <Button className="flex-1" asChild>
+                        <Button className="sm:flex-1" asChild>
                             <Link href="/account/subscriptions">
                                 <UtensilsCrossed className="h-4 w-4 mr-2" />
                                 Pick Your Meals

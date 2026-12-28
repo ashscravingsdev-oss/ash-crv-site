@@ -17,6 +17,7 @@ import { z } from "zod";
 import { useDispatch } from "react-redux";
 import { useState } from "react";
 import { sendOtp } from "@/store/authSlice";
+import { useRedirect, withRedirect } from "@/lib/after-login";
 import { AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
@@ -31,6 +32,7 @@ const forgotPasswordSchema = z.object({
 function ForgotPassword() {
     const router = useRouter();
     const dispatch = useDispatch();
+    const redirect = useRedirect();
     const [isLoading, setIsLoading] = useState(false);
     const [apiError, setApiError] = useState(null);
 
@@ -55,7 +57,7 @@ function ForgotPassword() {
             // Using unwrap() to get the fulfilled value or throw the rejected value
             await dispatch(sendOtp(data.email)).unwrap();
 
-            router.push(`/reset-password?email=${encodeURIComponent(data.email)}`);
+            router.push(withRedirect(`/reset-password?email=${encodeURIComponent(data.email)}`, redirect));
         } catch (error) {
             let errorMessage = "Failed to send reset code. Please try again.";
 
@@ -97,7 +99,7 @@ function ForgotPassword() {
                 <CardHeader className="text-center">
                     <CardTitle className="font-serif text-4xl font-semibold leading-tight text-brand-heading">Forgot your <em className="italic font-medium text-brand-tobacco">password?</em></CardTitle>
                     <CardDescription>
-                        No worries. Enter the email on your account and I&apos;ll send you a code to reset it.
+                        No worries. Enter your email and I&apos;ll send you a code to choose a new one. This works if you&apos;ve ordered without a password, too.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -150,7 +152,7 @@ function ForgotPassword() {
                             Remember your password?{" "}
                         </span>
                         <Link
-                            href="/login"
+                            href={withRedirect("/login", redirect)}
                             className="text-primary font-medium hover:underline"
                         >
                             Back to login

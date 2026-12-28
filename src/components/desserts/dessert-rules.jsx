@@ -10,6 +10,7 @@ const RULES = [
     "10 days’ notice",
     "50% deposit holds your date",
     "Delivery or pickup",
+    "Allergies? Message me before you order",
 ]
 
 // cheesecakes={false} where the cheesecakes have their own card (Cakes & Desserts page)

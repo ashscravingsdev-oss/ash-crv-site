@@ -8,7 +8,7 @@ const PAGES = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/menu", priority: 0.9, changeFrequency: "weekly" },
     { path: "/custom-cakes", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/christmas", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/boards", priority: 0.9, changeFrequency: "weekly" },
     { path: "/events", priority: 0.8, changeFrequency: "monthly" },
     { path: "/bundles", priority: 0.7, changeFrequency: "weekly" },
     { path: "/subscriptions", priority: 0.7, changeFrequency: "monthly" },

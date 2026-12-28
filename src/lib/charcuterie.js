@@ -1,9 +1,5 @@
-"use client"
-
-import { useEffect, useState } from "react"
-
 // Charcuterie boards: one item per size ("Charcuterie Board · Small"), ordered
-// ahead for a day like the desserts. They live on the Events page.
+// ahead for a day like the desserts. They're on /boards and the Events page.
 export const BOARDS_CATEGORY = "Charcuterie Boards"
 
 export const isBoard = (p) =>
@@ -42,28 +38,21 @@ export const boardAllergens = (boards) => {
     return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`
 }
 
-/** The board sizes Ash has on, smallest first. null while loading. */
-export function useBoards() {
-    const [boards, setBoards] = useState(null)
+/** The sizes that are on, smallest first, from a list of products */
+export const pickBoards = (products = []) =>
+    products
+        .filter((p) => p.is_active && p.visibility !== "private" && p.order_type === "special_order" && isBoard(p))
+        .sort((a, b) => Number(a.price) - Number(b.price))
 
-    useEffect(() => {
-        let alive = true
-        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/products?order_type=special_order&limit=100`)
-            .then((r) => (r.ok ? r.json() : { products: [] }))
-            .then((data) => {
-                if (!alive) return
-                const all = data.products || data.data || data.rows || []
-                setBoards(
-                    all
-                        .filter((p) => p.is_active && p.visibility !== "private" && p.order_type === "special_order" && isBoard(p))
-                        .sort((a, b) => Number(a.price) - Number(b.price))
-                )
-            })
-            .catch(() => alive && setBoards([]))
-        return () => {
-            alive = false
-        }
-    }, [])
-
-    return boards
+// How the boards are paid for, from their payment plans in the admin:
+// "deposit", "full", or "mixed" when the sizes differ
+export const boardPlan = (boards = []) => {
+    const deposits = boards.filter((b) => b.payment_plan === "deposit").length
+    return deposits === 0 ? "full" : deposits === boards.length ? "deposit" : "mixed"
 }
+
+// Closer crops of the built-in board photo for the spots that aren't 4:3.
+// A photo picked in the admin is used as it is.
+const BUILT_IN = "/gallery/charcuterie/board-01.jpg"
+export const boardPhoto = (photo, crop) =>
+    photo?.url === BUILT_IN ? { ...photo, url: BUILT_IN.replace(".jpg", `-${crop}.jpg`) } : photo

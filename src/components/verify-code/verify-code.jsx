@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { sendOtp, verifyOtp } from "@/store/authSlice";
+import { safeRedirect } from "@/lib/after-login";
 
 // Zod validation schema
 const verifyCodeSchema = z.object({
@@ -42,6 +43,10 @@ function VerifyCodeContent() {
 
     // Get email from URL
     const email = searchParams.get("email");
+    // Where they were headed, like the checkout
+    const redirect = safeRedirect(searchParams.get("redirect"));
+    const next = redirect || "/account";
+    const nextLabel = redirect === "/checkout" ? "Back to checkout" : "Go to my account";
 
     // React Hook Form
     const {
@@ -94,6 +99,11 @@ function VerifyCodeContent() {
             if (typeof error === "string") errorMessage = error;
             else if (error?.message) errorMessage = error.message;
             else if (error?.error) errorMessage = error.error;
+
+            // The order server's own wording, said plainly
+            if (/invalid or expired/i.test(errorMessage)) {
+                errorMessage = "That code isn't right, or it has run out. Check it again, or resend a new one.";
+            }
 
             setApiError(errorMessage);
 
@@ -155,14 +165,14 @@ function VerifyCodeContent() {
                     </CardHeader>
                     <CardContent className="text-center space-y-4">
                         <p className="text-muted-foreground">
-                            Your account is all set.
+                            {redirect === "/checkout" ? "Your cart is right where you left it." : "Your account is all set."}
                         </p>
                         <Button
-                            onClick={() => router.push("/account")}
+                            onClick={() => router.push(next)}
                             className="w-full h-12 font-mono text-[13px] uppercase tracking-[0.16em]"
                             size="lg"
                         >
-                            Go to my account
+                            {nextLabel}
                         </Button>
                     </CardContent>
                 </Card>
@@ -203,7 +213,8 @@ function VerifyCodeContent() {
                             <Input
                                 id="code"
                                 type="text"
-                                placeholder="Enter verification code"
+                                inputMode="numeric"
+                                placeholder="6-digit code"
                                 maxLength={6}
                                 {...register("code", {
                                     onChange: () => handleInputChange(),
@@ -257,13 +268,13 @@ function VerifyCodeContent() {
 
                 <CardFooter className="flex justify-center">
                     <p className="text-center text-sm text-muted-foreground">
-                        Need to change email?{" "}
+                        You can order without this step.{" "}
                         <Button
                             variant="link"
                             className="p-0 h-auto font-medium"
-                            onClick={() => router.push("/register")}
+                            onClick={() => router.push(next)}
                         >
-                            Go back to registration
+                            Do it later
                         </Button>
                     </p>
                 </CardFooter>

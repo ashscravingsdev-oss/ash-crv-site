@@ -18,7 +18,7 @@ import ReheatCard from './reheat-card'
 import { fetchProductBySlug, fetchProducts } from '@/store/productSlice'
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart, updateCartItem, fetchCart } from '@/store/cartSlice'
-// import { toast } from 'react-hot-toast'
+import { toast } from 'sonner'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const Product = ({ slug }) => {
@@ -36,6 +36,7 @@ const Product = ({ slug }) => {
     const [selectedAddons, setSelectedAddons] = useState([])
     const [isAdding, setIsAdding] = useState(false)
     const [showSuccess, setShowSuccess] = useState(false)
+    const [tried, setTried] = useState(false)
 
     // Find if product is already in cart
     const cartItem = cart?.items?.find(item =>
@@ -59,7 +60,8 @@ const Product = ({ slug }) => {
 
     useEffect(() => {
         if (slug) {
-            dispatch(fetchProductBySlug(slug))
+            setTried(false)
+            dispatch(fetchProductBySlug(slug)).finally(() => setTried(true))
         }
     }, [dispatch, slug])
 
@@ -74,10 +76,10 @@ const Product = ({ slug }) => {
     }, [dispatch])
 
     // Dessert flavors are ordered by the dozen from the Desserts shop, and
-    // charcuterie boards by size on the Events page
+    // charcuterie boards by size on the Boards page
     useEffect(() => {
         if (product?.slug === slug && product?.order_type === 'special_order') {
-            router.replace(isBoard(product) ? '/events#charcuterie' : '/menu?tab=desserts')
+            router.replace(isBoard(product) ? '/boards' : '/menu?tab=desserts')
         }
     }, [product, slug, router])
 
@@ -117,18 +119,15 @@ const Product = ({ slug }) => {
     }
 
     const handleAddToCart = async () => {
-        if (!cart?.id) {
-            // toast.error("Cart not initialized")
-            return
-        }
-
         if (!product) return
 
         setIsAdding(true)
 
         try {
-            const result = await dispatch(addToCart({
-                cart_id: cart.id,
+            // The cart may still be loading on a slow phone, so fetch it before adding
+            const cartId = cart?.id || (await dispatch(fetchCart()).unwrap())?.id
+            await dispatch(addToCart({
+                cart_id: cartId,
                 product_id: product.id,
                 addon_ids: selectedAddons,
                 quantity: quantity
@@ -142,7 +141,7 @@ const Product = ({ slug }) => {
 
         } catch (error) {
             console.error("Failed to add to cart:", error)
-            // toast.error(error?.message || "Failed to add item to cart")
+            toast.error(typeof error === "string" ? error : error?.message || "I couldn't add that. Please try again.")
         } finally {
             setIsAdding(false)
         }
@@ -171,7 +170,7 @@ const Product = ({ slug }) => {
 
         } catch (error) {
             console.error("Failed to update cart:", error)
-            // toast.error(error?.message || "Failed to update cart")
+            toast.error(typeof error === "string" ? error : error?.message || "I couldn't update that. Please try again.")
         } finally {
             setIsAdding(false)
         }
@@ -181,7 +180,7 @@ const Product = ({ slug }) => {
         ? products.filter(p => p.id !== product?.id && p.is_active && isMenuProduct(p) && isAddOn(p))
         : []
 
-    if (productLoading) {
+    if (productLoading || (!product && !tried)) {
         return (
             <div className="flex justify-center items-center h-64">
                 <LoaderCircle className="w-12 h-12 text-primary animate-spin" />
@@ -192,9 +191,9 @@ const Product = ({ slug }) => {
     if (!product) {
         return (
             <div className="container mx-auto px-4 py-16 text-center">
-                <h2 className="text-2xl font-bold mb-4">Product Not Found</h2>
+                <h2 className="text-2xl font-bold mb-4">This one isn&apos;t on the menu right now</h2>
                 <Button asChild>
-                    <Link href="/menu">Browse Products</Link>
+                    <Link href="/menu">See what&apos;s on the menu</Link>
                 </Button>
             </div>
         )

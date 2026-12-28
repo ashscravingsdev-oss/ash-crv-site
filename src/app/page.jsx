@@ -3,6 +3,7 @@ import AnnouncementBar from "@/components/home/announcement-bar";
 import HeroSection from "@/components/home/hero";
 import Cravings from "@/components/home/cravings";
 import FeaturedProducts from "@/components/home/featured-products";
+import AccountNote from "@/components/home/account-note";
 import CakesFeature from "@/components/home/cakes-feature";
 import OurStory from "@/components/home/our-story";
 import Newsletter from "@/components/home/newsletter";
@@ -13,6 +14,8 @@ import SEO from "@/components/seo";
 import BusinessSchema from "@/components/business-schema";
 import WithSitePhotos from "@/components/with-site-photos";
 import { getWeekMeals } from "@/lib/week-meals-server";
+import { getBoards } from "@/lib/boards-server";
+import { nyeOpen } from "@/lib/nye-boards";
 
 
 // Refreshed from the order server once an hour (so its database can rest), and
@@ -20,7 +23,9 @@ import { getWeekMeals } from "@/lib/week-meals-server";
 export const revalidate = 3600
 
 export default async function HomePage() {
-  const meals = await getWeekMeals()
+  const [meals, sizes] = await Promise.all([getWeekMeals(), getBoards()])
+  // Only hide the boards when I know none are on (null means the server couldn't say)
+  const promo = { boards: sizes === null || sizes.length > 0, nye: nyeOpen() }
   return (
     <WithSitePhotos>
     <div className="min-h-screen">
@@ -30,11 +35,12 @@ export default async function HomePage() {
         keywords={["meal prep", "custom cakes", "desserts", "event food", "Eastvale"]}
       />
       <BusinessSchema />
-      <AnnouncementBar />
+      <AnnouncementBar {...promo} />
       <Navigation />
-      <HeroSection meals={meals} />
+      <HeroSection meals={meals} {...promo} />
       <Cravings />
       <FeaturedProducts />
+      <AccountNote />
       <Reviews />
       <CakesFeature />
       <OurStory />

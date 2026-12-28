@@ -77,6 +77,11 @@ export function Footer({ flush = false }) {
                 </Link>
               </li>
               <li>
+                <Link href="/boards" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Charcuterie Boards
+                </Link>
+              </li>
+              <li>
                 <Link href="/events" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Events
                 </Link>

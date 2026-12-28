@@ -10,6 +10,7 @@ import Layout from "./layout";
 import { fetchUserOrders } from "@/store/dashboardSlice";
 import { Loader2, RefreshCw, MapPin, Calendar, Clock } from "lucide-react";
 import { prettyMealDate } from "@/lib/meal-prep-dates";
+import { orderStatusLabel } from "@/lib/order-status";
 
 const Orders = () => {
     const dispatch = useDispatch();
@@ -76,7 +77,7 @@ const Orders = () => {
                                             <h3 className="text-xl font-semibold">#{order.order_number}</h3>
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <Badge variant={order.status === "completed" || order.status === "delivered" ? "secondary" : "default"}>
-                                                    {order.status}
+                                                    {orderStatusLabel(order.status)}
                                                 </Badge>
                                                 {order.subscription_id && (
                                                     <Badge variant="outline" className="text-xs gap-1">
